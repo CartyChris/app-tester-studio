@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>App Tester AI Agent Studio</title>
+<style>
+/* ============ THEME ENGINE VARIABLES ============ */
+:root{
+  color-scheme:dark;
+  /* customizable via Theme panel */
+  --a:#38e1c8;            /* accent */
+  --a-ink:#04211c;        /* text on accent */
+  --glass-blur:18px;      /* liquid glass slider */
+  --glass-alpha:.55;
+  --glass-sat:1.4;
+  --radius:16px;
+  --font-scale:1;
+  --anim-speed:1;
+  --density:1;
+  /* base palette (dark) */
+  --bg:#07090d;
+  --bg2:#0b0e14;
+  --panel:rgba(16,20,28,var(--glass-alpha));
+  --panel-solid:#10141c;
+  --raise:rgba(255,255,255,.035);
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#eef2f6;
+  --muted:#8b95a5;
+  --good:#4ade80;
+  --bad:#fb7185;
+  --warn:#fbbf24;
+  --shadow:0 24px 70px rgba(0,0,0,.55);
+  --glow:0 0 0 1px color-mix(in srgb,var(--a) 25%,transparent),0 8px 40px color-mix(in srgb,var(--a) 18%,transparent);
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#e9edf2;
+  --bg2:#f3f5f8;
+  --panel:rgba(255,255,255,calc(var(--glass-alpha) + .2));
+  --panel-solid:#ffffff;
+  --raise:rgba(10,20,40,.03);
+  --line:rgba(10,20,40,.12);
+  --line-strong:rgba(10,20,40,.22);
+  --text:#131b26;
+  --muted:#5a6575;
+  --shadow:0 24px 70px rgba(30,40,60,.18);
+}
+:root[data-motion="off"] *{animation:none!important;transition:none!important}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  overflow:hidden;background:var(--bg);color:var(--text);
+  font:calc(13.5px * var(--font-scale))/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
+
+/* ============ ANIMATED BACKGROUNDS ============ */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:0}
+[data-bganim="aurora"] .bgfx::before{
+  opacity:.5;width:60vw;height:60vw;top:-25vw;left:-15vw;
+  background:radial-gradient(circle,color-mix(in srgb,var(--a) 40%,transparent),transparent 65%);
+  animation:drift1 calc(26s / var(--anim-speed)) ease-in-out infinite alternate;
+}
+[data-bganim="aurora"] .bgfx::after{
+  opacity:.35;width:50vw;height:50vw;bottom:-20vw;right:-12vw;
+  background:radial-gradient(circle,color-mix(in srgb,var(--a) 26%,#2a3550),transparent 65%);
+  animation:drift2 calc(34s / var(--anim-speed)) ease-in-out infinite alternate;
+}
+[data-bganim="nebula"] .bgfx::before{
+  opacity:.45;width:70vw;height:45vw;top:8vh;left:10vw;border-radius:40%;
+  background:conic-gradient(from 90deg,color-mix(in srgb,var(--a) 35%,transparent),transparent,color-mix(in srgb,var(--a) 22%,#1c2a3a),transparent);
+  animation:spinSlow calc(48s / var(--anim-speed)) linear infinite;
+}
+[data-bganim="nebula"] .bgfx::after{
+  opacity:.3;width:36vw;height:36vw;bottom:-8vw;right:6vw;
+  background:radial-gradient(circle,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%);
+  animation:drift1 calc(30s / var(--anim-speed)) ease-in-out infinite alternate-reverse;
+}
+[data-bganim="grid"] .bgfx{
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 85%);
+  animation:gridPan calc(40s / var(--anim-speed)) linear infinite;
+}
+[data-bganim="grid"] .bgfx::before{
+  opacity:.35;width:55vw;height:40vw;top:-15vw;left:20vw;
+  background:radial-gradient(circle,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%);
+}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-8vw,-6vh) scale(.92)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes gridPan{to{background-position:44px 44px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes shimmer{to{background-position:200% 0}}
+
+/* ============ LAYOUT ============ */
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(460px,47%) 1fr;gap:12px;padding:12px}
+.side{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.glass{
+  background:var(--panel);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.top{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand b{color:var(--a);font-weight:800}
+.brand .dotpulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-right:8px;vertical-align:1px;animation:pulseDot calc(2.4s / var(--anim-speed)) ease-in-out infinite;box-shadow:0 0 10px var(--a)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;background:var(--raise)}
+.spacer{flex:1}
+
+.btn,.tab,.chip{
+  border:1px solid var(--line);background:var(--raise);border-radius:calc(var(--radius) * .6);
+  padding:calc(7px * var(--density)) calc(11px * var(--density));
+  transition:all .18s cubic-bezier(.2,.8,.3,1);font-weight:600;font-size:12.5px;color:var(--text)
+}
+.btn:hover,.tab:hover,.chip:hover{border-color:var(--line-strong);background:rgba(255,255,255,.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.primary{background:var(--a);border-color:transparent;color:var(--a-ink);font-weight:750;box-shadow:var(--glow)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.good{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:color-mix(in srgb,var(--good) 35%,transparent);color:var(--good)}
+.btn.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);border-color:color-mix(in srgb,var(--bad) 32%,transparent);color:var(--bad)}
+.btn.small{font-size:11px;padding:5px 9px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.iconbtn{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+
+.work{display:grid;grid-template-rows:auto minmax(0,1fr) 265px;min-height:0;flex:1;gap:10px}
+.tabs{display:flex;gap:4px;padding:6px;overflow:auto;flex:none;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;color:var(--muted);border-color:transparent;background:transparent;font-size:12px;letter-spacing:.01em}
+.tab:hover{color:var(--text);background:var(--raise);transform:none}
+.tab.active{background:var(--a);color:var(--a-ink);font-weight:750;box-shadow:var(--glow)}
+.main{min-height:0;overflow:hidden}
+.pane{height:100%;display:none;overflow:auto;padding:calc(14px * var(--density));animation:fadeUp .3s ease both}
+.pane.active{display:block}
+.pane::-webkit-scrollbar,.chat::-webkit-scrollbar,.termout::-webkit-scrollbar,.editor::-webkit-scrollbar{width:8px}
+.pane::-webkit-scrollbar-thumb,.chat::-webkit-scrollbar-thumb,.termout::-webkit-scrollbar-thumb,.editor::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:calc(11px * var(--density))}
+.field label,.st{font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800}
+.input,select,.editor,.systemarea,.promptarea{
+  background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:calc(var(--radius) * .55);
+  padding:calc(9px * var(--density)) 11px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%
+}
+:root[data-mode="light"] .input,:root[data-mode="light"] select,:root[data-mode="light"] .editor,:root[data-mode="light"] .systemarea,:root[data-mode="light"] .promptarea{background:rgba(255,255,255,.65)}
+.input:focus,select:focus,.editor:focus,.systemarea:focus,.promptarea:focus{border-color:color-mix(in srgb,var(--a) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 16%,transparent)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+select option{background:var(--panel-solid);color:var(--text)}
+.editor{min-height:220px;resize:vertical;font-size:12px;line-height:1.55;tab-size:2}
+.systemarea{min-height:70px;resize:vertical;font-size:12.5px}
+.promptarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.hint{color:var(--muted);font-size:11.5px;line-height:1.55}
+.hidden{display:none!important}
+.card{border:1px solid var(--line);border-radius:calc(var(--radius) * .7);background:var(--raise);padding:calc(12px * var(--density));margin-bottom:calc(11px * var(--density))}
+.card b{font-size:12.5px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.metric{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.metric.cyan{color:var(--a)}
+.metric.bad{color:var(--bad)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--raise)}
+.badge.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.badge.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none}
+.switch input{accent-color:var(--a);width:14px;height:14px}
+
+/* chat */
+.chat{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{border:1px solid var(--line);border-radius:calc(var(--radius) * .7);padding:10px 12px;font-size:12.5px;white-space:pre-wrap;word-break:break-word;animation:fadeUp .25s ease both;max-width:100%}
+.bubble.user{background:color-mix(in srgb,var(--a) 10%,transparent);border-color:color-mix(in srgb,var(--a) 30%,transparent);align-self:flex-end;max-width:88%}
+.bubble.assistant{background:var(--raise)}
+.bubble.tool{background:rgba(0,0,0,.25);font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted)}
+:root[data-mode="light"] .bubble.tool{background:rgba(10,20,40,.05)}
+
+/* terminal */
+.terminal{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.termhead{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line);flex:none;font-size:12px}
+.termhead b{font-weight:750}
+.termhead span{color:var(--muted);font-size:11px}
+.termout{flex:1;overflow:auto;padding:10px 13px;font-size:11.5px;line-height:1.7}
+.termout .line{white-space:pre-wrap;word-break:break-word}
+.termout .cmd{color:var(--a);font-weight:600}
+.termout .ok{color:var(--good)}
+.termout .err{color:var(--bad)}
+.termout .twarn{color:var(--warn)}
+.termout .muted{color:var(--muted)}
+.termout .ai{color:color-mix(in srgb,var(--a) 75%,var(--text))}
+.termin{display:flex;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid var(--line);flex:none}
+.termin .prompt{color:var(--a);font-weight:700;font-size:12px;font-family:"Geist Mono",ui-monospace,monospace}
+.termin input{flex:1;background:transparent;border:none;outline:none;font-size:12.5px}
+
+/* preview */
+.preview{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.ptop{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none}
+.address{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(0,0,0,.2);border-radius:999px;padding:6px 13px;min-width:0}
+:root[data-mode="light"] .address{background:rgba(255,255,255,.6)}
+.address input{flex:1;background:transparent;border:none;outline:none;color:var(--muted);font-size:11.5px;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);flex:none}
+.ptop select{width:auto;padding:6px 28px 6px 10px;font-size:11.5px;border-radius:999px}
+.viewport{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px;background:
+  radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--a) 5%,transparent),transparent 60%)}
+.device{transition:width .35s cubic-bezier(.2,.8,.3,1),height .35s cubic-bezier(.2,.8,.3,1);background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line-strong)}
+.device.desktop{width:100%;height:100%}
+.device.tablet{width:768px;max-width:100%;height:100%}
+.device.phone{width:390px;max-width:100%;height:100%;border-radius:28px;border-width:6px}
+.device iframe{width:100%;height:100%;border:0;background:#fff}
+.status{display:flex;gap:16px;padding:7px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:10.5px;flex:none;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+
+/* modals */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);z-index:60;padding:20px}
+.modal.show{display:flex}
+.modalbox{width:min(660px,100%);max-height:82vh;overflow:auto;padding:22px;animation:fadeUp .25s ease both}
+.modalbox h2{margin:0 0 6px;font-size:17px;letter-spacing:-.02em}
+.modalbox pre{font-size:11.5px}
+
+/* ============ THEME PANEL ============ */
+.themepanel{
+  position:fixed;top:12px;right:12px;bottom:12px;width:330px;z-index:50;
+  display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.themepanel.open{transform:none}
+.themehead{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+.themehead b{font-size:14px;letter-spacing:-.01em}
+.themebody{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
+.tsection{display:flex;flex-direction:column;gap:9px}
+.seg{display:flex;border:1px solid var(--line);border-radius:calc(var(--radius) * .6);overflow:hidden;background:var(--raise)}
+.seg button{flex:1;border:none;background:transparent;padding:8px 4px;font-size:11.5px;font-weight:650;color:var(--muted);transition:.15s}
+.seg button.on{background:var(--a);color:var(--a-ink)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;transition:.15s;position:relative}
+.swatch:hover{transform:scale(1.12)}
+.swatch.on{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+.swatchcustom{width:30px;height:30px;border-radius:50%;overflow:hidden;border:1px dashed var(--line-strong);position:relative;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.swatchcustom input{position:absolute;inset:-8px;opacity:0;cursor:pointer;width:150%;height:150%}
+
+/* ---- LIQUID GLASS SLIDER ---- */
+.lgslider{position:relative;height:40px;display:flex;align-items:center}
+.lgslider input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:transparent;cursor:pointer;position:relative;z-index:2
+}
+.lgtrack{
+  position:absolute;inset:3px 0;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.06);
+}
+.lgfill{
+  position:absolute;inset:0;width:var(--val,50%);border-radius:999px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--a) 30%,transparent),
+    color-mix(in srgb,var(--a) 72%,transparent));
+  transition:width .08s linear;
+}
+.lgfill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 46%,rgba(255,255,255,.08) 54%,transparent 70%);
+  background-size:200% 100%;
+  animation:shimmer calc(3.2s / var(--anim-speed)) linear infinite;
+}
+.lgslider input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.25) 42%,color-mix(in srgb,var(--a) 40%,rgba(255,255,255,.06)) 100%);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 -3px 6px color-mix(in srgb,var(--a) 45%,transparent),0 0 14px color-mix(in srgb,var(--a) 40%,transparent);
+  backdrop-filter:blur(6px);
+  transition:transform .15s cubic-bezier(.2,.8,.3,1);
+}
+.lgslider input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.lgslider input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22)}
+.lgslider input[type=range]::-moz-range-thumb{
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.25) 42%,color-mix(in srgb,var(--a) 40%,rgba(255,255,255,.06)) 100%);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 14px color-mix(in srgb,var(--a) 40%,transparent);
+}
+.lgval{font-size:10.5px;color:var(--muted);font-weight:700;font-family:"Geist Mono",ui-monospace,monospace;min-width:38px;text-align:right}
+.lgrow{display:flex;align-items:center;gap:10px}
+.lgrow .lgslider{flex:1}
+
+/* command palette */
+.palette{position:fixed;inset:0;display:none;justify-content:center;background:rgba(0,0,0,.45);backdrop-filter:blur(5px);z-index:70;padding-top:12vh}
+.palette.show{display:flex}
+.palbox{width:min(560px,92%);height:fit-content;max-height:60vh;display:flex;flex-direction:column;overflow:hidden;animation:fadeUp .2s ease both}
+.palbox input{border:none;background:transparent;outline:none;padding:15px 18px;font-size:14.5px;border-bottom:1px solid var(--line);width:100%}
+.pallist{overflow:auto;padding:6px}
+.palitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:transparent;padding:9px 12px;border-radius:calc(var(--radius) * .5);font-size:12.5px}
+.palitem .k{margin-left:auto;font-size:10px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.palitem.sel,.palitem:hover{background:color-mix(in srgb,var(--a) 14%,transparent)}
+
+@media (max-width:1000px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .preview{height:80vh}
+  .themepanel{width:min(330px,90vw)}
+}
+</style>
+</head>
+<body data-bganim="aurora">
+<div class="bgfx" aria-hidden="true"></div>
+<div class="app">
+<section class="side">
+<header class="top glass">
+  <div class="brand"><span class="dotpulse"></span>App Tester <b>AI Agent Studio</b></div>
+  <span class="pill">local-first</span>
+  <div class="spacer"></div>
+  <button class="btn small" id="paletteBtn" title="Command palette (Ctrl+K)">⌘K</button>
+  <button class="btn small" id="goalBtn">Goal</button>
+  <button class="btn small" id="roadmapBtn">Roadmap</button>
+  <button class="btn small" id="helpBtn">Help</button>
+  <button class="btn small primary" id="themeBtn" title="Customize appearance">Theme</button>
+</header>
+<div class="work">
+<div class="glass" style="display:flex;flex-direction:column;min-height:0">
+<nav class="tabs"><button class="tab active" data-pane="source">Source</button><button class="tab" data-pane="ai">AI Agent</button><button class="tab" data-pane="providers">Providers</button><button class="tab" data-pane="tests">Tests</button><button class="tab" data-pane="inspect">Inspect</button><button class="tab" data-pane="bridge">CLI Bridge</button><button class="tab" data-pane="history">History</button></nav>
+<div class="main">
+<section class="pane active" id="pane-source">
+<div class="grid2"><div class="field"><label>Project</label><input id="projectName" class="input" value="AI-Test-App"></div><div class="field"><label>Load mode</label><select id="loadMode"><option value="html">Inline HTML</option><option value="url">External URL</option></select></div></div>
+<div id="htmlMode"><div class="field"><label>HTML / CSS / JavaScript</label><textarea id="htmlSource" class="editor"><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;padding:40px;background:linear-gradient(135deg,#eef2ff,#fff);color:#18213c}main{max-width:600px;margin:auto;background:white;padding:30px;border-radius:20px;box-shadow:0 20px 60px #33447722}input,button{padding:11px 14px;border:1px solid #ccd5ea;border-radius:9px}button{background:#526dff;color:white;cursor:pointer}</style></head><body><main><h1>AI App Tester Target</h1><p>Edit this app or ask the agent to improve and test it.</p><input id="name" placeholder="Your name"><button id="hello">Say hello</button><p id="output">Ready</p></main><script>hello.onclick=()=>output.textContent='Hello, '+(name.value||'world')+'!';console.log('Target initialized');<\/script></body></html></textarea></div><div class="row"><input id="filePicker" class="input grow" type="file" accept=".html,.htm"><button class="btn primary" id="loadBtn">Load Preview</button><button class="btn" id="snapshotBtn" title="Save a restorable snapshot of the current source">Snapshot</button></div></div>
+<div id="urlMode" class="hidden"><div class="field"><label>External URL</label><input id="urlInput" class="input" value="https://example.com"></div><button class="btn primary" id="openUrlBtn">Open URL</button><p class="hint">Many sites prevent iframe embedding or cross-origin DOM access. Use a local development URL for full testing.</p></div>
+</section>
+<section class="pane" id="pane-ai">
+<div class="card"><div class="row"><span class="badge" id="agentState">Idle</span><span class="badge" id="activeModelBadge">No model</span><div class="spacer"></div><button class="btn bad small" id="stopAiBtn" disabled>■ Stop model</button></div></div>
+<div class="grid2"><div class="field"><label>Provider</label><select id="providerSelect"></select></div><div class="field"><label>Model</label><select id="modelSelect"></select></div></div>
+<div class="grid3"><div class="field"><label>Temperature</label><input id="temperature" class="input" type="number" min="0" max="2" step="0.1" value="0.3"></div><div class="field"><label>Max output tokens</label><input id="maxTokens" class="input" type="number" min="64" max="65536" value="4096"></div><div class="field"><label>Max agent turns</label><input id="maxTurns" class="input" type="number" min="1" max="50" value="12"></div></div>
+<div class="field"><label>System instructions</label><textarea id="systemPrompt" class="systemarea">You are an expert browser app developer and QA agent operating inside App Tester AI Agent Studio. Inspect the current application, identify problems, improve its source, and validate changes. Use available tester commands. Prefer minimal, reversible changes. Never run shell commands unless necessary and explicitly approved. When finished, summarize changes and test results.</textarea></div>
+<div class="field"><label>Task / prompt</label><textarea id="aiPrompt" class="promptarea" placeholder="Example: Inspect the app, fix any bugs, improve mobile layout, then run smoke tests."></textarea></div>
+<div class="row" style="margin-bottom:9px"><span class="st" style="align-self:center">Presets</span><button class="chip" data-preset="Inspect the app, find and fix any bugs, then run the test suite to validate.">Fix bugs</button><button class="chip" data-preset="Improve the mobile layout and responsive behavior of the app, then verify with the DOM summary.">Mobile pass</button><button class="chip" data-preset="Audit the app for accessibility problems (labels, contrast, focus order) and fix them.">A11y audit</button><button class="chip" data-preset="Write a thorough test suite covering every interactive element, then run it.">Write tests</button></div>
+<div class="row"><button class="btn primary" id="sendAiBtn">Ask model</button><button class="btn good" id="startAgentBtn">Start autonomous agent</button><button class="btn" id="clearChatBtn">Clear chat</button></div>
+<div class="row" style="margin-top:9px"><label class="switch"><input type="checkbox" id="includeSource" checked> Include source</label><label class="switch"><input type="checkbox" id="includeDom" checked> Include DOM summary</label><label class="switch"><input type="checkbox" id="autoSafe" checked> Auto-run safe tools</label><label class="switch"><input type="checkbox" id="persistChat"> Persist chat locally</label></div>
+<p class="hint">Agent tool syntax uses a fenced <code>tool</code> JSON block. Safe browser commands may run automatically. Source replacement, network requests, and shell/CLI commands require approval unless you change the policy.</p>
+<div class="chat" id="chat"></div>
+</section>
+<section class="pane" id="pane-providers">
+<div class="card"><b>Connection profiles</b><p class="hint" style="margin:6px 0 0">Direct browser calls expose API keys to this page and can fail due to CORS. A local proxy is the recommended mode. Keys are kept in memory/session storage only unless you explicitly enable local persistence.</p></div>
+<div class="grid2"><div class="field"><label>Profile</label><select id="profileSelect"></select></div><div class="field"><label>Transport</label><select id="transport"><option value="direct">Direct browser API</option><option value="proxy">Local proxy</option><option value="ollama">Ollama local API</option><option value="cli">CLI bridge</option></select></div></div>
+<div class="field"><label>Base URL / endpoint</label><input id="baseUrl" class="input"></div>
+<div class="field"><label>API key</label><input id="apiKey" class="input" type="password" autocomplete="off" placeholder="Stored only for this session by default"></div>
+<div class="grid2"><div class="field"><label>Custom model ID</label><input id="customModel" class="input" placeholder="Optional exact model ID"></div><div class="field"><label>Organization / project header</label><input id="orgHeader" class="input" placeholder="Optional"></div></div>
+<div class="row"><button class="btn primary" id="saveProfileBtn">Save profile</button><button class="btn" id="testProviderBtn">Test connection</button><button class="btn" id="refreshModelsBtn">Discover models</button></div>
+<div class="row" style="margin-top:9px"><label class="switch"><input type="checkbox" id="persistKeys"> Persist keys in localStorage (not recommended)</label></div>
+<div id="providerStatus" class="card hint" style="margin-top:10px">Not tested.</div>
+<div class="card"><b>Supported adapters</b><div class="hint" style="margin-top:6px">OpenAI Responses/compatible chat, Anthropic Messages, Gemini generateContent, xAI OpenAI-compatible, Z.AI/GLM OpenAI-compatible, Ollama chat, custom OpenAI-compatible endpoints, and a local CLI bridge.</div></div>
+</section>
+<section class="pane" id="pane-tests">
+<div class="field"><label>JavaScript test script</label><textarea id="testSource" class="editor">test('Greeting flow', async () => {
+  typeValue('#name','Chris');
+  clickElement('#hello');
+  await sleep(50);
+  assertText('#output','Hello, Chris!');
+});</textarea></div>
+<div class="row"><button class="btn primary" id="runTestsBtn">Run tests</button><button class="btn bad" id="stopTestsBtn">Stop</button><button class="btn" id="clearTestsBtn">Clear</button></div><div id="testResults" class="chat" style="margin-top:10px"></div>
+</section>
+<section class="pane" id="pane-inspect">
+<div class="row"><input id="selector" class="input grow" value="body"><button class="btn primary" id="inspectBtn">Inspect</button></div><div class="cards" style="margin-top:10px"><div class="card" style="margin:0"><div class="st">Elements</div><div class="metric cyan" id="elementCount">0</div></div><div class="card" style="margin:0"><div class="st">Runtime errors</div><div class="metric bad" id="errorCount">0</div></div></div><div class="card"><pre id="inspectOut" class="hint" style="white-space:pre-wrap;margin:0"></pre></div>
+</section>
+<section class="pane" id="pane-bridge">
+<div class="card"><b>Local CLI bridge</b><p class="hint" style="margin:6px 0 0">A webpage cannot directly control your macOS shell. Run the generated Node bridge locally, then connect this page to it. The bridge uses an allowlist and asks the app for approval before shell execution.</p></div>
+<div class="grid2"><div class="field"><label>Bridge URL</label><input id="bridgeUrl" class="input" value="http://127.0.0.1:8787"></div><div class="field"><label>Bridge token</label><input id="bridgeToken" class="input" type="password" placeholder="Set the same token in the bridge"></div></div>
+<div class="field"><label>Allowed command prefixes</label><input id="allowedCommands" class="input" value="node,npm,npx,python3,git,ollama,codex,claude,gemini"></div>
+<div class="row"><button class="btn primary" id="downloadBridgeBtn">Download Node bridge</button><button class="btn" id="testBridgeBtn">Test bridge</button></div>
+<div class="card"><b>Typical setup</b><pre class="hint">node app-tester-cli-bridge.mjs
+# Then configure the same APP_TESTER_BRIDGE_TOKEN in your shell.
+# For cloud-backed CLIs, authenticate the CLI normally first.</pre></div>
+<div class="card"><b>CLI command template</b><input id="cliTemplate" class="input" style="margin-top:8px" value="codex exec --json {{prompt}}"><p class="hint" style="margin:8px 0 0">Use <code>{{prompt}}</code> as the escaped user prompt. CLI output is returned to the agent. Commands always require approval.</p></div>
+</section>
+<section class="pane" id="pane-history">
+<div class="card"><b>Source snapshots</b><p class="hint" style="margin:6px 0 0">Snapshots are taken automatically before the agent replaces the source, and manually via the Snapshot button or the <code>snapshot</code> command. Restore any point in time.</p></div>
+<div class="row" style="margin-bottom:10px"><button class="btn primary" id="takeSnapshotBtn">Take snapshot now</button><button class="btn" id="exportLogBtn">Export audit log</button><button class="btn bad" id="clearSnapshotsBtn">Clear snapshots</button></div>
+<div id="snapshotList" class="chat"></div>
+<div class="card" style="margin-top:12px"><b>Tool audit log</b><pre id="auditOut" class="hint" style="white-space:pre-wrap;margin:8px 0 0;max-height:220px;overflow:auto">No tool activity yet.</pre></div>
+</section>
+</div>
+</div>
+<section class="terminal glass"><div class="termhead"><b>Interactive terminal + AI</b><span>Type <code>help</code></span><div class="spacer"></div><button class="chip" id="clearTerminalBtn">Clear</button></div><div id="terminalOutput" class="termout"></div><div class="termin"><span class="prompt">studio $</span><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="help | ai fix the app | agent test and improve | ollama models | theme aurora"></div></section>
+</div>
+</section>
+<section class="preview glass"><div class="ptop"><button class="btn small iconbtn" id="reloadBtn" title="Reload preview">↻</button><div class="address"><span class="dot" id="statusDot"></span><input id="address" readonly></div><select id="deviceSelect"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="phone">Phone</option></select><select id="zoomSelect"><option value="1">100%</option><option value="0.8">80%</option><option value="0.6">60%</option></select></div><div class="viewport"><div id="device" class="device desktop"><iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" title="App preview"></iframe></div></div><div class="status"><span id="previewStatus">Ready</span><span id="viewportStatus">Desktop</span><span id="modelStatus">AI disconnected</span><span class="spacer"></span><span id="clockStatus"></span></div></section>
+</div>
+
+<!-- ============ THEME PANEL ============ -->
+<aside class="themepanel glass" id="themePanel" aria-label="Theme customization">
+  <div class="themehead"><b>Appearance</b><span class="pill">live</span><div class="spacer"></div><button class="btn small" id="themeResetBtn">Reset</button><button class="btn small" id="themeCloseBtn">✕</button></div>
+  <div class="themebody">
+    <div class="tsection"><span class="st">Mode</span>
+      <div class="seg" id="modeSeg"><button data-mode="dark" class="on">Dark</button><button data-mode="light">Light</button></div>
+    </div>
+    <div class="tsection"><span class="st">Accent color</span>
+      <div class="swatches" id="accentSwatches">
+        <button class="swatch on" data-accent="#38e1c8" style="background:#38e1c8" title="Glacier"></button>
+        <button class="swatch" data-accent="#4da3ff" style="background:#4da3ff" title="Signal blue"></button>
+        <button class="swatch" data-accent="#4ade80" style="background:#4ade80" title="Terminal green"></button>
+        <button class="swatch" data-accent="#fbbf24" style="background:#fbbf24" title="Amber"></button>
+        <button class="swatch" data-accent="#fb7185" style="background:#fb7185" title="Coral"></button>
+        <button class="swatch" data-accent="#e2e8f0" style="background:#e2e8f0" title="Mono"></button>
+        <span class="swatchcustom" title="Custom color"><input type="color" id="accentCustom" value="#38e1c8"></span>
+      </div>
+    </div>
+    <div class="tsection"><span class="st">Liquid glass</span>
+      <div class="lgrow"><div class="lgslider"><div class="lgtrack"><div class="lgfill" id="glassFill"></div></div><input type="range" id="glassSlider" min="0" max="100" value="55" aria-label="Liquid glass intensity"></div><span class="lgval" id="glassVal">55%</span></div>
+      <p class="hint" style="margin:0">Controls panel frost, blur depth, and translucency across the whole studio.</p>
+    </div>
+    <div class="tsection"><span class="st">Background animation</span>
+      <div class="seg" id="bgSeg"><button data-bg="aurora" class="on">Aurora</button><button data-bg="nebula">Nebula</button><button data-bg="grid">Grid</button><button data-bg="off">Off</button></div>
+    </div>
+    <div class="tsection"><span class="st">Animation speed</span>
+      <div class="lgrow"><div class="lgslider"><div class="lgtrack"><div class="lgfill" id="speedFill"></div></div><input type="range" id="speedSlider" min="25" max="250" value="100" aria-label="Animation speed"></div><span class="lgval" id="speedVal">1.0x</span></div>
+      <label class="switch"><input type="checkbox" id="motionOff"> Reduce motion (disable all animation)</label>
+    </div>
+    <div class="tsection"><span class="st">Corner radius</span>
+      <div class="lgrow"><div class="lgslider"><div class="lgtrack"><div class="lgfill" id="radiusFill"></div></div><input type="range" id="radiusSlider" min="0" max="28" value="16" aria-label="Corner radius"></div><span class="lgval" id="radiusVal">16px</span></div>
+    </div>
+    <div class="tsection"><span class="st">Font size</span>
+      <div class="lgrow"><div class="lgslider"><div class="lgtrack"><div class="lgfill" id="fontFill"></div></div><input type="range" id="fontSlider" min="85" max="120" value="100" aria-label="Font scale"></div><span class="lgval" id="fontVal">100%</span></div>
+    </div>
+    <div class="tsection"><span class="st">Density</span>
+      <div class="seg" id="densitySeg"><button data-density="1" class="on">Cozy</button><button data-density="0.82">Compact</button></div>
+    </div>
+    <p class="hint">All appearance settings persist locally on this device. Use terminal command <code>theme</code> to script it, e.g. <code>theme accent #4da3ff</code>, <code>theme glass 80</code>, <code>theme bg nebula</code>.</p>
+  </div>
+</aside>
+
+<!-- ============ COMMAND PALETTE ============ -->
+<div class="palette" id="palette"><div class="palbox glass"><input id="paletteInput" placeholder="Type a command or search actions…" autocomplete="off" spellcheck="false"><div class="pallist" id="paletteList"></div></div></div>
+
+<div class="modal" id="goalModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Implementation Goal</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><p id="goalText" class="hint" style="font-size:12.5px">Build App Tester AI Agent Studio into a secure, provider-agnostic development and QA environment that can connect to Anthropic, Google Gemini, OpenAI/ChatGPT, xAI/Grok, Z.AI/GLM, custom OpenAI-compatible APIs, local Ollama models, and approved cloud-backed CLI tools; let models converse inside the terminal, inspect and modify the loaded app, run browser tests, invoke safe commands autonomously, request approval for sensitive actions, recursively plan their next steps, stream results, preserve an auditable tool log, and stop immediately through a visible hard-stop control.</p></div></div>
+<div class="modal" id="approvalModal"><div class="modalbox glass"><h2>Approve agent action?</h2><pre id="approvalText" class="hint" style="white-space:pre-wrap"></pre><div class="row"><button class="btn good" id="approveBtn">Approve once</button><button class="btn bad" id="denyBtn">Deny</button></div></div></div>
+<div class="modal" id="roadmapModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Roadmap</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div>
+<p class="hint">Shipped in this release and planned for future versions:</p>
+<pre class="hint" style="white-space:pre-wrap">SHIPPED NOW
+  ✓ Full theme engine — liquid glass slider, accent colors, light/dark,
+    animated backgrounds (aurora / nebula / grid), motion + density controls
+  ✓ Command palette (Ctrl/⌘+K) for every studio action
+  ✓ Source snapshots + one-click restore (auto-snapshot before agent writes)
+  ✓ Tool audit log with JSON export
+  ✓ Prompt presets for common agent goals
+
+PLANNED — FUTURE VERSIONS
+  • Diff viewer: side-by-side diff before approving agent source replacement
+  • Multi-file projects with a virtual file tree and per-file editing
+  • Streaming token output in chat and terminal
+  • Visual test recorder: click through the preview to generate test scripts
+  • Network inspector for the preview iframe (fetch/XHR capture)
+  • Agent memory: persistent notes the agent can read/write across sessions
+  • Shareable theme presets (export/import JSON)
+  • Screenshot capture + visual regression comparison between snapshots
+  • Parallel agents with task hand-off and a supervisor loop
+  • Lighthouse-style performance & accessibility scoring of the loaded app</pre></div></div>
+<div class="modal" id="helpModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Terminal commands</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><pre class="hint">help
+load                         Load current HTML
+url &lt;https://...&gt;            Open external URL
+query &lt;selector&gt;             List matches
+inspect &lt;selector&gt;           Show element details
+click &lt;selector&gt;
+type &lt;selector&gt; &lt;text&gt;
+text &lt;selector&gt; [new text]
+js &lt;expression&gt;
+run                          Run test suite
+source                       Print current source
+replace-source &lt;base64&gt;      Replace entire app source
+ai &lt;prompt&gt;                  Ask selected model
+agent &lt;goal&gt;                 Start autonomous agent loop
+ai-stop                      Abort active model/agent
+provider &lt;id&gt;                Select provider
+model &lt;id&gt;                   Select exact model
+models                       Show configured/discovered models
+ollama models                Discover local Ollama models
+shell &lt;command&gt;              Send approved command to CLI bridge
+bridge-test                  Test CLI bridge
+snapshot                     Save a source snapshot
+snapshots                    List snapshots
+restore &lt;n&gt;                  Restore snapshot n
+export-log                   Download the tool audit log
+theme &lt;key&gt; &lt;value&gt;          Set theme (accent/glass/bg/mode/speed)
+palette                      Open command palette
+save / export / download
+clear</pre></div></div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const frame=$('#frame'),term=$('#terminalOutput'),termInput=$('#terminalInput');
+let mode='html',runtimeErrors=0,testStop=false,aiController=null,agentRunning=false,pendingApproval=null,history=[],historyIndex=0,conversation=[];
+const providers={
+ openai:{name:'OpenAI / ChatGPT',kind:'openai',base:'https://api.openai.com/v1',models:['gpt-5.6','gpt-5.4','gpt-5-mini']},
+ anthropic:{name:'Anthropic / Claude',kind:'anthropic',base:'https://api.anthropic.com/v1',models:['claude-sonnet-5','claude-opus-4-6','claude-sonnet-4-6']},
+ gemini:{name:'Google Gemini / AI Studio',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',models:['gemini-3.5-pro','gemini-3.5-flash','gemini-3.1-pro']},
+ xai:{name:'xAI / Grok',kind:'openai',base:'https://api.x.ai/v1',models:['grok-4','grok-4-fast']},
+ zai:{name:'Z.AI / GLM',kind:'openai',base:'https://api.z.ai/api/paas/v4',models:['glm-5.2','glm-5','glm-4.5']},
+ ollama:{name:'Ollama Local',kind:'ollama',base:'http://127.0.0.1:11434',models:['qwen3-coder','gpt-oss:20b','gemma3']},
+ custom:{name:'Custom OpenAI-compatible',kind:'openai',base:'http://127.0.0.1:8000/v1',models:['custom-model']},
+ cli:{name:'Local / Cloud CLI Bridge',kind:'cli',base:'http://127.0.0.1:8787',models:['codex-cli','claude-cli','gemini-cli','custom-cli']}
+};
+let profiles=JSON.parse(localStorage.getItem('appTesterProfiles')||'{}');
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function tlog(msg,type=''){const d=document.createElement('div');d.className='line '+({cmd:'cmd',ok:'ok',err:'err',warn:'twarn',muted:'muted',ai:'ai'}[type]||'');d.textContent=String(msg);term.appendChild(d);term.scrollTop=term.scrollHeight}
+function setState(s,type=''){ $('#agentState').textContent=s;$('#agentState').className='badge '+type;$('#previewStatus').textContent=s }
+function doc(){try{return frame.contentDocument}catch(e){throw Error('Preview DOM is cross-origin or restricted. Use inline HTML or a same-origin local URL.')}}
+function win(){try{return frame.contentWindow}catch(e){throw Error('Preview window is restricted.')}}
+function loadHtml(src=$('#htmlSource').value){mode='html';frame.srcdoc=src;$('#address').value='inline://'+$('#projectName').value;setState('Loading');}
+function openUrl(url=$('#urlInput').value){mode='url';frame.removeAttribute('srcdoc');frame.src=url;$('#address').value=url;setState('Loading')}
+function frameSummary(){try{const d=doc();return {title:d.title,url:frame.src||'inline',elements:d.querySelectorAll('*').length,text:d.body?.innerText.slice(0,4000),forms:[...d.forms].map(f=>({action:f.action,fields:[...f.elements].map(e=>({tag:e.tagName,id:e.id,name:e.name,type:e.type}))})),buttons:[...d.querySelectorAll('button,a,input[type=submit]')].slice(0,50).map(e=>({tag:e.tagName,id:e.id,text:(e.innerText||e.value||'').slice(0,100)}))}}catch(e){return {error:e.message}}}
+function selectPane(id){$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));$$('.pane').forEach(x=>x.classList.toggle('active',x.id==='pane-'+id))}
+function fillProviders(){const ps=$('#providerSelect'),pr=$('#profileSelect');ps.innerHTML=Object.entries(providers).map(([id,p])=>`<option value="${id}">${esc(p.name)}</option>`).join('');pr.innerHTML=ps.innerHTML;loadProvider('openai')}
+function loadProvider(id){const p=providers[id];$('#providerSelect').value=id;$('#profileSelect').value=id;const saved=profiles[id]||{};$('#transport').value=saved.transport||(id==='ollama'?'ollama':id==='cli'?'cli':'proxy');$('#baseUrl').value=saved.base||p.base;$('#apiKey').value=sessionStorage.getItem('key:'+id)||saved.key||'';$('#customModel').value=saved.model||'';$('#orgHeader').value=saved.org||'';fillModels(id);updateModelBadge()}
+function fillModels(id){const p=providers[id];const custom=profiles[id]?.discovered||[];const models=[...new Set([...(p.models||[]),...custom])];$('#modelSelect').innerHTML=models.map(m=>`<option>${esc(m)}</option>`).join('');if(profiles[id]?.model)$('#modelSelect').value=profiles[id].model}
+function updateModelBadge(){const txt=$('#providerSelect').selectedOptions[0]?.text+' / '+$('#modelSelect').value;$('#activeModelBadge').textContent=txt;$('#modelStatus').textContent=txt}
+function saveProfile(){const id=$('#profileSelect').value,key=$('#apiKey').value;profiles[id]={...(profiles[id]||{}),transport:$('#transport').value,base:$('#baseUrl').value.trim(),model:$('#customModel').value.trim()||$('#modelSelect').value,org:$('#orgHeader').value.trim()};sessionStorage.setItem('key:'+id,key);if($('#persistKeys').checked)profiles[id].key=key;else delete profiles[id].key;localStorage.setItem('appTesterProfiles',JSON.stringify(profiles));tlog('Provider profile saved.','ok');loadProvider(id)}
+function currentConfig(){const id=$('#providerSelect').value,p=providers[id],prof=profiles[id]||{};return{id,kind:p.kind,transport:$('#transport').value,base:($('#baseUrl').value||prof.base||p.base).replace(/\/$/,''),key:$('#apiKey').value||sessionStorage.getItem('key:'+id)||'',model:$('#customModel').value.trim()||$('#modelSelect').value,org:$('#orgHeader').value.trim(),temperature:+$('#temperature').value,maxTokens:+$('#maxTokens').value}}
+async function fetchJson(url,opts={}){const r=await fetch(url,opts);const text=await r.text();if(!r.ok)throw Error(`${r.status} ${r.statusText}: ${text.slice(0,1000)}`);try{return JSON.parse(text)}catch{return{text}}}
+async function discoverModels(){const c=currentConfig();setState('Discovering models','warn');let data,models=[];if(c.kind==='ollama'){data=await fetchJson(c.base+'/api/tags');models=(data.models||[]).map(x=>x.name)}else if(c.kind==='gemini'){data=await fetchJson(`${c.base}/models?key=${encodeURIComponent(c.key)}`);models=(data.models||[]).map(x=>x.name.replace(/^models\//,''))}else{data=await fetchJson(c.base+'/models',{headers:{Authorization:`Bearer ${c.key}`}});models=(data.data||[]).map(x=>x.id)}profiles[c.id]={...(profiles[c.id]||{}),discovered:models};localStorage.setItem('appTesterProfiles',JSON.stringify(profiles));fillModels(c.id);tlog(`Discovered ${models.length} model(s).`,'ok');setState('Idle','good')}
+function buildContext(prompt){let context='';if($('#includeSource').checked)context+=`\nCURRENT SOURCE:\n${$('#htmlSource').value.slice(0,50000)}`;if($('#includeDom').checked)context+=`\nCURRENT PREVIEW SUMMARY:\n${JSON.stringify(frameSummary(),null,2)}`;return prompt+context+`\n\nAvailable tool-call format:\n\`\`\`tool\n{"command":"query body"}\n\`\`\`\nYou may use one tool per turn. Safe commands: query, inspect, click, type, text, js-read, run-tests, source. Write actions replace-source and shell require user approval. Return DONE when the goal is complete.`}
+async function callModel(messages){const c=currentConfig();aiController=new AbortController();$('#stopAiBtn').disabled=false;setState('Model running','warn');updateModelBadge();let result='';
+ if(c.kind==='cli'){const prompt=messages.map(m=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n');const data=await callCliPrompt(prompt,c);result=data.output||data.text||JSON.stringify(data)}
+ else if(c.kind==='anthropic'){const body={model:c.model,max_tokens:c.maxTokens,temperature:c.temperature,system:$('#systemPrompt').value,messages:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))};const headers={'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};const url=c.transport==='proxy'?c.base+'/anthropic/v1/messages':c.base+'/messages';const data=await fetchJson(url,{method:'POST',headers,body:JSON.stringify(body),signal:aiController.signal});result=(data.content||[]).map(x=>x.text||'').join('')}
+ else if(c.kind==='gemini'){const body={systemInstruction:{parts:[{text:$('#systemPrompt').value}]},contents:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{temperature:c.temperature,maxOutputTokens:c.maxTokens}};const url=c.transport==='proxy'?`${c.base}/gemini/models/${c.model}:generateContent`:`${c.base}/models/${c.model}:generateContent?key=${encodeURIComponent(c.key)}`;const data=await fetchJson(url,{method:'POST',headers:{'content-type':'application/json',...(c.transport==='proxy'?{'x-api-key':c.key}:{})},body:JSON.stringify(body),signal:aiController.signal});result=(data.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')}
+ else if(c.kind==='ollama'){const body={model:c.model,messages:[{role:'system',content:$('#systemPrompt').value},...messages],stream:false,options:{temperature:c.temperature,num_predict:c.maxTokens}};const data=await fetchJson(c.base+'/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:aiController.signal});result=data.message?.content||''}
+ else {const body={model:c.model,messages:[{role:'system',content:$('#systemPrompt').value},...messages],temperature:c.temperature,max_tokens:c.maxTokens};const url=c.transport==='proxy'?c.base+'/v1/chat/completions':c.base+'/chat/completions';const headers={'content-type':'application/json',Authorization:`Bearer ${c.key}`};if(c.org)headers['OpenAI-Organization']=c.org;const data=await fetchJson(url,{method:'POST',headers,body:JSON.stringify(body),signal:aiController.signal});result=data.choices?.[0]?.message?.content||data.output_text||''}
+ $('#stopAiBtn').disabled=true;aiController=null;setState('Idle','good');return result}
+function addChat(role,text){const d=document.createElement('div');d.className='bubble '+role;d.textContent=text;$('#chat').appendChild(d);d.scrollIntoView({block:'end'});if($('#persistChat').checked)localStorage.setItem('appTesterChat',JSON.stringify(conversation))}
+async function askModel(prompt=$('#aiPrompt').value){if(!prompt.trim())throw Error('Enter a prompt.');conversation.push({role:'user',content:buildContext(prompt)});addChat('user',prompt);const out=await callModel(conversation);conversation.push({role:'assistant',content:out});addChat('assistant',out);tlog('[AI] '+out,'ai');return out}
+function parseTool(text){const m=text.match(/```tool\s*([\s\S]*?)```/i);if(!m)return null;try{return JSON.parse(m[1])}catch(e){throw Error('Invalid tool JSON: '+e.message)}}
+const safePrefixes=['query ','inspect ','click ','type ','text ','js-read ','run-tests','source','dom-summary','reload'];
+function needsApproval(command){return !safePrefixes.some(p=>command===p||command.startsWith(p))}
+function requestApproval(command){return new Promise(resolve=>{pendingApproval={command,resolve};$('#approvalText').textContent=command;$('#approvalModal').classList.add('show')})}
+async function executeTool(command,fromAgent=false){if(fromAgent&&needsApproval(command)){if(!$('#autoSafe').checked||needsApproval(command)){const ok=await requestApproval(command);if(!ok){audit(command,'DENIED');return 'DENIED by user'}}}const r=await exec(command,true);audit(command,String(r).slice(0,300));return r}
+async function startAgent(goal=$('#aiPrompt').value){if(agentRunning)throw Error('Agent already running.');if(!goal.trim())throw Error('Enter an agent goal.');agentRunning=true;$('#stopAiBtn').disabled=false;setState('Agent running','warn');conversation.push({role:'user',content:buildContext(goal)});addChat('user','AGENT GOAL: '+goal);const max=Math.max(1,+$('#maxTurns').value||12);try{for(let turn=1;turn<=max&&agentRunning;turn++){tlog(`[agent] turn ${turn}/${max}`,'ai');const out=await callModel(conversation);conversation.push({role:'assistant',content:out});addChat('assistant',out);if(/\bDONE\b/i.test(out)&&!parseTool(out)){tlog('Agent declared completion.','ok');break}const tool=parseTool(out);if(!tool?.command){conversation.push({role:'user',content:'Continue toward the goal. Use a tool call if action is needed, or say DONE with a final summary.'});continue}const result=await executeTool(tool.command,true);addChat('tool',`$ ${tool.command}\n${result}`);conversation.push({role:'user',content:`Tool result:\n${result}\nContinue toward the goal. Re-inspect after changes. Say DONE only when validated.`})}}catch(e){if(e.name!=='AbortError'){addChat('tool','ERROR: '+e.message);tlog(e.message,'err')}}finally{agentRunning=false;$('#stopAiBtn').disabled=true;aiController=null;setState('Idle','good')}}
+function stopAi(){agentRunning=false;aiController?.abort();aiController=null;$('#stopAiBtn').disabled=true;setState('Stopped','bad');tlog('AI/agent stopped.','warn')}
+async function callCliPrompt(prompt,c=currentConfig()){const url=$('#bridgeUrl').value.replace(/\/$/,'')+'/run';const template=$('#cliTemplate').value;const command=template.replace('{{prompt}}',JSON.stringify(prompt));return await fetchJson(url,{method:'POST',headers:{'content-type':'application/json','x-bridge-token':$('#bridgeToken').value},body:JSON.stringify({command}),signal:aiController?.signal})}
+async function shell(command){const ok=await requestApproval('shell '+command);if(!ok)return'DENIED';const data=await fetchJson($('#bridgeUrl').value.replace(/\/$/,'')+'/run',{method:'POST',headers:{'content-type':'application/json','x-bridge-token':$('#bridgeToken').value},body:JSON.stringify({command})});return data.output||JSON.stringify(data)}
+async function exec(raw,internal=false){raw=String(raw||'').trim();if(!raw)return'';if(!internal)tlog('$ '+raw,'cmd');const [cmd,...rest]=raw.split(' '),arg=rest.join(' ');let out='';try{switch(cmd){
+case'help':$('#helpModal').classList.add('show');out='Help opened.';break;
+case'clear':term.innerHTML='';return'';
+case'load':loadHtml();out='Preview loaded.';break;
+case'url':openUrl(arg);out='URL opened.';break;
+case'reload':mode==='html'?loadHtml(frame.srcdoc||$('#htmlSource').value):frame.contentWindow.location.reload();out='Reloaded.';break;
+case'query':{const es=[...doc().querySelectorAll(arg)];out=`${es.length} match(es)\n`+es.slice(0,30).map((e,i)=>`${i+1}. ${e.tagName.toLowerCase()}#${e.id}.${[...e.classList].join('.')}`).join('\n');break}
+case'inspect':{const e=doc().querySelector(arg);if(!e)throw Error('No match.');out=JSON.stringify({tag:e.tagName,id:e.id,class:[...e.classList],text:(e.innerText||'').slice(0,1000),html:e.outerHTML.slice(0,5000),rect:e.getBoundingClientRect().toJSON()},null,2);$('#inspectOut').textContent=out;selectPane('inspect');break}
+case'click':{const e=doc().querySelector(arg);if(!e)throw Error('No match.');e.click();out='Clicked.';break}
+case'type':{const m=arg.match(/^(\S+)\s+([\s\S]+)$/);if(!m)throw Error('Usage: type <selector> <text>');const e=doc().querySelector(m[1]);if(!e)throw Error('No match.');e.value=m[2];e.dispatchEvent(new Event('input',{bubbles:true}));out='Typed.';break}
+case'text':{const m=arg.match(/^(\S+)(?:\s+([\s\S]+))?$/);const e=doc().querySelector(m[1]);if(!e)throw Error('No match.');if(m[2]!==undefined){e.textContent=m[2];out='Text changed.'}else out=e.textContent;break}
+case'js':out=String(win().eval(arg));break;
+case'js-read':out=String(win().eval(arg));break;
+case'source':out=$('#htmlSource').value;break;
+case'dom-summary':out=JSON.stringify(frameSummary(),null,2);break;
+case'replace-source':{takeSnapshot('auto (before replace-source)');const src=atob(arg);$('#htmlSource').value=src;loadHtml(src);out='Source replaced and preview reloaded.';break}
+case'run':case'run-tests':out=await runTests();break;
+case'ai':out=await askModel(arg);break;
+case'agent':await startAgent(arg);out='Agent finished or stopped.';break;
+case'ai-stop':stopAi();out='Stop requested.';break;
+case'provider':if(!providers[arg])throw Error('Unknown provider.');loadProvider(arg);out='Provider selected.';break;
+case'model':$('#customModel').value=arg;updateModelBadge();out='Model selected.';break;
+case'models':out=$('#modelSelect').innerText;break;
+case'ollama':if(arg==='models'){loadProvider('ollama');await discoverModels();out=$('#modelSelect').innerText}else throw Error('Usage: ollama models');break;
+case'shell':out=await shell(arg);break;
+case'bridge-test':out=JSON.stringify(await fetchJson($('#bridgeUrl').value.replace(/\/$/,'')+'/health',{headers:{'x-bridge-token':$('#bridgeToken').value}}),null,2);break;
+case'save':localStorage.setItem('appProject:'+$('#projectName').value,JSON.stringify({html:$('#htmlSource').value,tests:$('#testSource').value}));out='Saved locally.';break;
+case'export':download($('#projectName').value+'.json',JSON.stringify({html:$('#htmlSource').value,tests:$('#testSource').value,profiles:Object.keys(profiles)},null,2),'application/json');out='Exported.';break;
+case'download':download($('#projectName').value+'.html',$('#htmlSource').value,'text/html');out='HTML downloaded.';break;
+case'snapshot':takeSnapshot('manual');out='Snapshot saved.';break;
+case'snapshots':out=snapshots.map((s,i)=>`${i+1}. ${s.label} — ${new Date(s.at).toLocaleTimeString()} (${s.html.length} chars)`).join('\n')||'No snapshots.';break;
+case'restore':{const n=parseInt(arg,10);if(!snapshots[n-1])throw Error('No snapshot '+arg);restoreSnapshot(n-1);out='Snapshot '+n+' restored.';break}
+case'export-log':exportAudit();out='Audit log downloaded.';break;
+case'theme':out=themeCommand(arg);break;
+case'palette':openPalette();out='Palette opened.';break;
+default:throw Error('Unknown command. Type help.')}
+if(out&&!internal)tlog(out,'ok');return out}catch(e){if(!internal)tlog(e.message,'err');throw e}}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function runTests(){testStop=false;const results=[];const tests=[];const test=(name,fn)=>tests.push({name,fn}),sleep=ms=>new Promise(r=>setTimeout(r,ms)),assert=(v,m='Assertion failed')=>{if(!v)throw Error(m)},q=s=>{const e=doc().querySelector(s);if(!e)throw Error('Missing '+s);return e},typeValue=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},clickElement=s=>q(s).click(),assertText=(s,v)=>assert((q(s).textContent||'').includes(v),`${s} does not contain ${v}`);try{new Function('test','sleep','assert','typeValue','clickElement','assertText','doc','win',$('#testSource').value)(test,sleep,assert,typeValue,clickElement,assertText,doc,win);for(const x of tests){if(testStop)break;try{await x.fn();results.push({name:x.name,pass:true})}catch(e){results.push({name:x.name,pass:false,error:e.message})}}}catch(e){results.push({name:'Test script',pass:false,error:e.message})}$('#testResults').innerHTML=results.map(r=>`<div class="bubble ${r.pass?'tool':'assistant'}">${r.pass?'PASS':'FAIL'} — ${esc(r.name)}${r.error?'\n'+esc(r.error):''}</div>`).join('');const summary=`${results.filter(x=>x.pass).length}/${results.length} tests passed`;tlog(summary,results.every(x=>x.pass)?'ok':'err');return summary+'\n'+JSON.stringify(results)}
+function bridgeScript(){const allowed=$('#allowedCommands').value.split(',').map(x=>x.trim()).filter(Boolean);return `import http from 'node:http';\nimport {execFile} from 'node:child_process';\nimport {promisify} from 'node:util';\nconst run=promisify(execFile);\nconst HOST='127.0.0.1',PORT=8787,TOKEN=process.env.APP_TESTER_BRIDGE_TOKEN||'change-me';\nconst ALLOWED=${JSON.stringify(allowed)};\nconst headers={'content-type':'application/json','access-control-allow-origin':'*','access-control-allow-headers':'content-type,x-bridge-token','access-control-allow-methods':'GET,POST,OPTIONS'};\nfunction send(res,status,data){res.writeHead(status,headers);res.end(JSON.stringify(data))}\nhttp.createServer(async(req,res)=>{if(req.method==='OPTIONS')return send(res,200,{ok:true});if(req.headers['x-bridge-token']!==TOKEN)return send(res,401,{error:'Invalid bridge token'});if(req.url==='/health')return send(res,200,{ok:true,allowed:ALLOWED});if(req.url!=='/run'||req.method!=='POST')return send(res,404,{error:'Not found'});let body='';for await(const c of req)body+=c;try{const {command}=JSON.parse(body);const parts=String(command).match(/(?:[^\\s\"]+|\"[^\"]*\")+/g)||[];const bin=(parts.shift()||'').replaceAll('"','');const args=parts.map(x=>x.replace(/^"|"$/g,''));if(!ALLOWED.includes(bin))return send(res,403,{error:'Command not allowed: '+bin});const {stdout,stderr}=await run(bin,args,{timeout:120000,maxBuffer:10_000_000,cwd:process.cwd(),env:process.env});send(res,200,{output:stdout+(stderr?'\\n[stderr]\\n'+stderr:'')})}catch(e){send(res,500,{error:e.message,output:e.stdout||'',stderr:e.stderr||''})}}).listen(PORT,HOST,()=>console.log('App Tester CLI bridge on http://'+HOST+':'+PORT));\n`;}
+function attachFrame(){try{const w=win(),d=doc();runtimeErrors=0;w.addEventListener('error',e=>{runtimeErrors++;$('#errorCount').textContent=runtimeErrors;tlog('[app error] '+e.message,'err')});const ol=w.console.log.bind(w.console),oe=w.console.error.bind(w.console);w.console.log=(...a)=>{ol(...a);tlog('[app] '+a.map(String).join(' '),'muted')};w.console.error=(...a)=>{oe(...a);runtimeErrors++;$('#errorCount').textContent=runtimeErrors;tlog('[app error] '+a.map(String).join(' '),'err')};$('#elementCount').textContent=d.querySelectorAll('*').length;setState('Ready','good')}catch(e){setState('Loaded restricted','warn')}}
+
+/* ============ SNAPSHOTS & AUDIT LOG ============ */
+let snapshots=[];try{snapshots=JSON.parse(localStorage.getItem('appTesterSnapshots')||'[]')}catch{}
+let auditLog=[];
+function audit(command,result){auditLog.push({at:Date.now(),command,result});renderAudit()}
+function renderAudit(){$('#auditOut').textContent=auditLog.length?auditLog.map(x=>`[${new Date(x.at).toLocaleTimeString()}] $ ${x.command}\n  → ${x.result}`).join('\n'):'No tool activity yet.'}
+function exportAudit(){download('agent-audit-log.json',JSON.stringify(auditLog,null,2),'application/json')}
+function takeSnapshot(label='manual'){snapshots.unshift({at:Date.now(),label,html:$('#htmlSource').value,tests:$('#testSource').value});snapshots=snapshots.slice(0,25);localStorage.setItem('appTesterSnapshots',JSON.stringify(snapshots));renderSnapshots();tlog('Snapshot saved ('+label+').','ok')}
+function restoreSnapshot(i){const s=snapshots[i];if(!s)return;$('#htmlSource').value=s.html;if(s.tests)$('#testSource').value=s.tests;loadHtml(s.html);tlog('Restored snapshot from '+new Date(s.at).toLocaleTimeString(),'ok')}
+function renderSnapshots(){const el=$('#snapshotList');el.innerHTML=snapshots.length?'':'<div class="hint">No snapshots yet.</div>';snapshots.forEach((s,i)=>{const d=document.createElement('div');d.className='bubble tool';d.innerHTML=`<div class="row"><b style="color:var(--text)">#${i+1} ${esc(s.label)}</b><span class="hint">${new Date(s.at).toLocaleString()} · ${s.html.length} chars</span><div class="spacer"></div></div>`;const btn=document.createElement('button');btn.className='btn small primary';btn.textContent='Restore';btn.onclick=()=>restoreSnapshot(i);const del=document.createElement('button');del.className='btn small bad';del.textContent='Delete';del.onclick=()=>{snapshots.splice(i,1);localStorage.setItem('appTesterSnapshots',JSON.stringify(snapshots));renderSnapshots()};d.querySelector('.row').append(btn,del);el.appendChild(d)})}
+
+/* ============ THEME ENGINE ============ */
+const themeDefaults={mode:'dark',accent:'#38e1c8',glass:55,bg:'aurora',speed:100,motion:true,radius:16,font:100,density:1};
+let theme={...themeDefaults};try{theme={...themeDefaults,...JSON.parse(localStorage.getItem('appTesterTheme')||'{}')}}catch{}
+function accentInk(hex){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>140?'#04211c':'#f4fffc'}
+function applyTheme(){
+  const r=document.documentElement;
+  r.dataset.mode=theme.mode;
+  document.body.dataset.bganim=theme.bg;
+  r.dataset.motion=theme.motion?'on':'off';
+  r.style.setProperty('--a',theme.accent);
+  r.style.setProperty('--a-ink',accentInk(theme.accent));
+  r.style.setProperty('--glass-blur',(theme.glass*0.32)+'px');
+  r.style.setProperty('--glass-alpha',String(0.25+theme.glass*0.006));
+  r.style.setProperty('--glass-sat',String(1+theme.glass*0.008));
+  r.style.setProperty('--radius',theme.radius+'px');
+  r.style.setProperty('--font-scale',String(theme.font/100));
+  r.style.setProperty('--anim-speed',String(theme.speed/100));
+  r.style.setProperty('--density',String(theme.density));
+  localStorage.setItem('appTesterTheme',JSON.stringify(theme));
+  syncThemeUI();
+}
+function syncThemeUI(){
+  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===theme.mode));
+  $$('#bgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.bg===theme.bg));
+  $$('#densitySeg button').forEach(b=>b.classList.toggle('on',+b.dataset.density===+theme.density));
+  $$('#accentSwatches .swatch').forEach(b=>b.classList.toggle('on',b.dataset.accent.toLowerCase()===theme.accent.toLowerCase()));
+  $('#accentCustom').value=theme.accent;
+  setSlider('glass',theme.glass,0,100,theme.glass+'%');
+  setSlider('speed',theme.speed,25,250,(theme.speed/100).toFixed(1)+'x');
+  setSlider('radius',theme.radius,0,28,theme.radius+'px');
+  setSlider('font',theme.font,85,120,theme.font+'%');
+  $('#motionOff').checked=!theme.motion;
+}
+function setSlider(name,val,min,max,label){$('#'+name+'Slider').value=val;$('#'+name+'Fill').style.setProperty('--val',((val-min)/(max-min)*100)+'%');$('#'+name+'Val').textContent=label}
+function themeCommand(arg){const [k,...v]=arg.split(' ');const val=v.join(' ').trim();
+ switch(k){
+  case'accent':if(!/^#[0-9a-f]{6}$/i.test(val))throw Error('Usage: theme accent #rrggbb');theme.accent=val;break;
+  case'glass':theme.glass=Math.max(0,Math.min(100,+val||0));break;
+  case'bg':if(!['aurora','nebula','grid','off'].includes(val))throw Error('bg: aurora | nebula | grid | off');theme.bg=val;break;
+  case'mode':if(!['dark','light'].includes(val))throw Error('mode: dark | light');theme.mode=val;break;
+  case'speed':theme.speed=Math.max(25,Math.min(250,+val||100));break;
+  case'reset':theme={...themeDefaults};break;
+  case'':case undefined:return 'theme <accent|glass|bg|mode|speed|reset> <value>\nCurrent: '+JSON.stringify(theme);
+  default:throw Error('Unknown theme key: '+k)}
+ applyTheme();return 'Theme updated: '+k+(val?' → '+val:'')}
+$('#themeBtn').onclick=()=>$('#themePanel').classList.toggle('open');
+$('#themeCloseBtn').onclick=()=>$('#themePanel').classList.remove('open');
+$('#themeResetBtn').onclick=()=>{theme={...themeDefaults};applyTheme();tlog('Theme reset to defaults.','ok')};
+$$('#modeSeg button').forEach(b=>b.onclick=()=>{theme.mode=b.dataset.mode;applyTheme()});
+$$('#bgSeg button').forEach(b=>b.onclick=()=>{theme.bg=b.dataset.bg;applyTheme()});
+$$('#densitySeg button').forEach(b=>b.onclick=()=>{theme.density=+b.dataset.density;applyTheme()});
+$$('#accentSwatches .swatch').forEach(b=>b.onclick=()=>{theme.accent=b.dataset.accent;applyTheme()});
+$('#accentCustom').oninput=e=>{theme.accent=e.target.value;applyTheme()};
+$('#glassSlider').oninput=e=>{theme.glass=+e.target.value;applyTheme()};
+$('#speedSlider').oninput=e=>{theme.speed=+e.target.value;applyTheme()};
+$('#radiusSlider').oninput=e=>{theme.radius=+e.target.value;applyTheme()};
+$('#fontSlider').oninput=e=>{theme.font=+e.target.value;applyTheme()};
+$('#motionOff').onchange=e=>{theme.motion=!e.target.checked;applyTheme()};
+
+/* ============ COMMAND PALETTE ============ */
+const actions=[
+ {label:'Load preview',run:()=>exec('load'),k:'load'},
+ {label:'Run test suite',run:()=>exec('run'),k:'run'},
+ {label:'Start autonomous agent',run:()=>startAgent().catch(e=>tlog(e.message,'err')),k:'agent'},
+ {label:'Ask model (current prompt)',run:()=>askModel().catch(e=>tlog(e.message,'err')),k:'ai'},
+ {label:'Stop AI / agent',run:stopAi,k:'ai-stop'},
+ {label:'Take source snapshot',run:()=>takeSnapshot('palette'),k:'snapshot'},
+ {label:'Reload preview',run:()=>exec('reload'),k:'reload'},
+ {label:'Open Theme panel',run:()=>$('#themePanel').classList.add('open'),k:'theme'},
+ {label:'Toggle light / dark mode',run:()=>{theme.mode=theme.mode==='dark'?'light':'dark';applyTheme()},k:'mode'},
+ {label:'Background: Aurora',run:()=>{theme.bg='aurora';applyTheme()},k:'bg'},
+ {label:'Background: Nebula',run:()=>{theme.bg='nebula';applyTheme()},k:'bg'},
+ {label:'Background: Grid',run:()=>{theme.bg='grid';applyTheme()},k:'bg'},
+ {label:'Background: Off',run:()=>{theme.bg='off';applyTheme()},k:'bg'},
+ {label:'Export audit log',run:exportAudit,k:'export-log'},
+ {label:'Export project JSON',run:()=>exec('export'),k:'export'},
+ {label:'Download HTML',run:()=>exec('download'),k:'download'},
+ {label:'Save project locally',run:()=>exec('save'),k:'save'},
+ {label:'Discover models',run:()=>discoverModels().catch(e=>tlog(e.message,'err')),k:'models'},
+ {label:'Test CLI bridge',run:()=>exec('bridge-test').catch(()=>{}),k:'bridge-test'},
+ {label:'Go to: Source',run:()=>selectPane('source')},
+ {label:'Go to: AI Agent',run:()=>selectPane('ai')},
+ {label:'Go to: Providers',run:()=>selectPane('providers')},
+ {label:'Go to: Tests',run:()=>selectPane('tests')},
+ {label:'Go to: Inspect',run:()=>selectPane('inspect')},
+ {label:'Go to: CLI Bridge',run:()=>selectPane('bridge')},
+ {label:'Go to: History',run:()=>selectPane('history')},
+ {label:'Open Roadmap',run:()=>$('#roadmapModal').classList.add('show')},
+ {label:'Open Help',run:()=>$('#helpModal').classList.add('show'),k:'help'},
+ {label:'Clear terminal',run:()=>term.innerHTML='',k:'clear'},
+];
+let palSel=0,palItems=[];
+function openPalette(){$('#palette').classList.add('show');$('#paletteInput').value='';renderPalette('');$('#paletteInput').focus()}
+function closePalette(){$('#palette').classList.remove('show')}
+function renderPalette(q){palItems=actions.filter(a=>a.label.toLowerCase().includes(q.toLowerCase()));palSel=0;$('#paletteList').innerHTML='';palItems.forEach((a,i)=>{const b=document.createElement('button');b.className='palitem'+(i===0?' sel':'');b.innerHTML=`<span>${esc(a.label)}</span>`+(a.k?`<span class="k">${esc(a.k)}</span>`:'');b.onclick=()=>{closePalette();a.run()};$('#paletteList').appendChild(b)})}
+$('#paletteBtn').onclick=openPalette;
+$('#paletteInput').addEventListener('input',e=>renderPalette(e.target.value));
+$('#paletteInput').addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePalette();
+ else if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palItems.length-1,palSel+1);updatePalSel()}
+ else if(e.key==='ArrowUp'){e.preventDefault();palSel=Math.max(0,palSel-1);updatePalSel()}
+ else if(e.key==='Enter'&&!(e.nativeEvent?e.nativeEvent.isComposing:e.isComposing)){const a=palItems[palSel];if(a){closePalette();a.run()}}});
+function updatePalSel(){$$('#paletteList .palitem').forEach((b,i)=>b.classList.toggle('sel',i===palSel));$$('#paletteList .palitem')[palSel]?.scrollIntoView({block:'nearest'})}
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')closePalette()});
+window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.contains('show')?closePalette():openPalette()}});
+
+/* ============ WIRING ============ */
+$$('.tab').forEach(b=>b.onclick=()=>selectPane(b.dataset.pane));
+$('#loadBtn').onclick=()=>loadHtml();
+$('#openUrlBtn').onclick=()=>openUrl();
+$('#loadMode').onchange=e=>{$('#htmlMode').classList.toggle('hidden',e.target.value!=='html');$('#urlMode').classList.toggle('hidden',e.target.value!=='url')};
+$('#filePicker').onchange=async e=>{const f=e.target.files[0];if(f){$('#htmlSource').value=await f.text();$('#projectName').value=f.name.replace(/\.html?$/i,'');loadHtml()}};
+$('#reloadBtn').onclick=()=>exec('reload');
+$('#runTestsBtn').onclick=runTests;
+$('#stopTestsBtn').onclick=()=>testStop=true;
+$('#clearTestsBtn').onclick=()=>$('#testResults').innerHTML='';
+$('#inspectBtn').onclick=()=>exec('inspect '+$('#selector').value);
+$('#providerSelect').onchange=e=>loadProvider(e.target.value);
+$('#profileSelect').onchange=e=>loadProvider(e.target.value);
+$('#modelSelect').onchange=updateModelBadge;
+$('#saveProfileBtn').onclick=saveProfile;
+$('#testProviderBtn').onclick=async()=>{try{const out=await callModel([{role:'user',content:'Reply with exactly: CONNECTION_OK'}]);$('#providerStatus').textContent=out;tlog('Provider connection succeeded.','ok')}catch(e){$('#providerStatus').textContent=e.message;tlog(e.message,'err')}};
+$('#refreshModelsBtn').onclick=()=>discoverModels().catch(e=>tlog(e.message,'err'));
+$('#sendAiBtn').onclick=()=>askModel().catch(e=>tlog(e.message,'err'));
+$('#startAgentBtn').onclick=()=>startAgent().catch(e=>tlog(e.message,'err'));
+$('#stopAiBtn').onclick=stopAi;
+$('#clearChatBtn').onclick=()=>{conversation=[];$('#chat').innerHTML='';localStorage.removeItem('appTesterChat')};
+$('#clearTerminalBtn').onclick=()=>term.innerHTML='';
+$('#downloadBridgeBtn').onclick=()=>download('app-tester-cli-bridge.mjs',bridgeScript(),'text/javascript');
+$('#testBridgeBtn').onclick=()=>exec('bridge-test');
+$('#deviceSelect').onchange=e=>{$('#device').className='device '+e.target.value;$('#viewportStatus').textContent=e.target.value};
+$('#zoomSelect').onchange=e=>{$('#device').style.transform=`scale(${e.target.value})`;$('#device').style.transformOrigin='top center'};
+$('#goalBtn').onclick=()=>$('#goalModal').classList.add('show');
+$('#helpBtn').onclick=()=>$('#helpModal').classList.add('show');
+$('#roadmapBtn').onclick=()=>$('#roadmapModal').classList.add('show');
+$('#snapshotBtn').onclick=()=>takeSnapshot('manual');
+$('#takeSnapshotBtn').onclick=()=>takeSnapshot('manual');
+$('#exportLogBtn').onclick=exportAudit;
+$('#clearSnapshotsBtn').onclick=()=>{snapshots=[];localStorage.setItem('appTesterSnapshots','[]');renderSnapshots()};
+$$('[data-preset]').forEach(b=>b.onclick=()=>{$('#aiPrompt').value=b.dataset.preset});
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('show'));
+$('#approveBtn').onclick=()=>{pendingApproval?.resolve(true);pendingApproval=null;$('#approvalModal').classList.remove('show')};
+$('#denyBtn').onclick=()=>{pendingApproval?.resolve(false);pendingApproval=null;$('#approvalModal').classList.remove('show')};
+termInput.addEventListener('keydown',async e=>{
+ if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;const v=termInput.value;history.push(v);historyIndex=history.length;termInput.value='';try{await exec(v)}catch{}}
+ else if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);termInput.value=history[historyIndex]||''}
+ else if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);termInput.value=history[historyIndex]||''}});
+frame.addEventListener('load',attachFrame);
+setInterval(()=>{$('#clockStatus').textContent=new Date().toLocaleTimeString()},1000);
+fillProviders();
+applyTheme();
+renderSnapshots();
+renderAudit();
+if(localStorage.getItem('appTesterChat')){try{conversation=JSON.parse(localStorage.getItem('appTesterChat'));conversation.forEach(m=>addChat(m.role==='assistant'?'assistant':'user',m.content))}catch{}}
+tlog('App Tester AI Agent Studio ready. Type help. Press Ctrl+K for the command palette.','ok');
+loadHtml();
+})();
+</script>
+</body></html>
