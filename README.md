@@ -10,6 +10,13 @@ This repository is linked to a [v0](https://v0.app) project. You can continue de
 
 ## Getting Started
 
+With pnpm, install dependencies from the existing `pnpm-lock.yaml` before starting the development server:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
 First, run the development server:
 
 ```bash
