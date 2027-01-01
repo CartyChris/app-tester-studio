@@ -25,7 +25,7 @@ async function open(t,{phone=false,stored={},session={}}={}){
   page.cmd=async c=>{await page.evaluate(c=>{const i=document.querySelector('#terminalInput');i.value=c;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))},c)};
   page.term=text=>page.waitForFunction(t=>document.querySelector('#terminalOutput').textContent.includes(t),text);
   page.load=async html=>{await page.evaluate(h=>{const e=document.querySelector('#htmlSource');e.value=h;e.dispatchEvent(new Event('input'))},html);await page.cmd('load');await page.term('Preview loaded.')};
-  page.api=async(glob,answers)=>{const seen=[];await page.route(glob,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill(preflight);seen.push({url:q.url(),headers:q.headers(),body:q.postDataJSON?.()});const a=answers[Math.min(seen.length,answers.length)-1];return a==='drop'?r.abort():a==='hang'?undefined:r.fulfill(a)});return seen};
+  page.api=async(glob,answers)=>{const seen=[];await page.route(glob,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill(preflight);seen.push({url:q.url(),headers:q.headers(),body:q.postDataJSON?.()});const a=answers[Math.min(seen.length,answers.length)-1];return r.fulfill(a)});return seen};
   return page}
 const key={session:{'key:openai':'sk-test'}},OPENAI='https://api.openai.com/**';
 const agent=async(page,goal='Go')=>{await page.pane('ai');await page.fill('#aiPrompt',goal);await page.click('#startAgentBtn')};
@@ -84,7 +84,7 @@ test('another provider is used only after you choose a backup',async t=>{const p
   await p.pane('ai');await p.fill('#aiPrompt','Hi');await p.click('#sendAiBtn');await p.locator('.bubble.tool',{hasText:'out of credit'}).waitFor();assert.equal(x.length,0);
   await p.pane('providers');assert.equal(await p.inputValue('#backupProvider'),'');await p.selectOption('#backupProvider','xai');await p.pane('ai');await p.click('#sendAiBtn');await p.locator('.bubble.assistant:not(.live)',{hasText:'Grok here'}).waitFor();assert.equal(x.length,1)});
 
-test('stop works while the model is silent',async t=>{const p=await open(t,key);await p.api(OPENAI,['hang']);await p.pane('ai');await p.fill('#aiPrompt','Hi');await p.click('#sendAiBtn');await p.click('#stopAiBtn');await p.locator('.bubble.tool',{hasText:'Stopped.'}).waitFor();assert.equal(await p.inputValue('#aiPrompt'),'Hi')});
+test('stop works while the model is silent',async t=>{/* A real silent server: aborting a request that the test tool itself holds back can crash its WebKit. */const p=await open(t,{stored:{appTesterProfiles:{custom:{transport:'direct',base:new URL('/silent/v1',server.url).href}},appTesterLastProvider:'custom'}});await p.pane('ai');await p.fill('#aiPrompt','Hi');await p.click('#sendAiBtn');await p.click('#stopAiBtn');await p.locator('.bubble.tool',{hasText:'Stopped.'}).waitFor();assert.equal(await p.inputValue('#aiPrompt'),'Hi')});
 
 test('agent: survives mistakes, shows a diff, edits, tests and finishes',async t=>{const p=await open(t,key),T=o=>'```tool\n'+JSON.stringify(o)+'\n```',seen=await p.api(OPENAI,[say(T({command:'click #missing'})),say('```tool\n{broken\n```'),say(T({command:'edit-source',edits:[{find:'>Ready<',replace:'>Set<'}]})),say(T({command:'write-tests'})+"\n```js\ntest('set',()=>assertText('#output','Set'))\n```"),say(T({command:'run-tests'})),say('Changed it. DONE')]);
   await agent(p);await p.locator('#approvalDiff .dadd',{hasText:'Set'}).waitFor();assert.equal(await p.locator('#approvalDiff .dadd').count(),1);await p.click('#approveAllBtn');await ended(p);
