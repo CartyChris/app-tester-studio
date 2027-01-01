@@ -32,6 +32,7 @@
   --bad:#fb7185;
   --warn:#fbbf24;
   --shadow:0 24px 70px rgba(0,0,0,.55);
+  --a-text:var(--a);
   --glow:0 0 0 1px color-mix(in srgb,var(--a) 25%,transparent),0 8px 40px color-mix(in srgb,var(--a) 18%,transparent);
 }
 :root[data-mode="light"]{
@@ -44,7 +45,11 @@
   --line:rgba(10,20,40,.12);
   --line-strong:rgba(10,20,40,.22);
   --text:#131b26;
-  --muted:#5a6575;
+  --muted:#4f5a69;
+  --good:#15803d;
+  --bad:#be123c;
+  --warn:#8a5800;
+  --a-text:color-mix(in srgb,var(--a) 38%,#06201c);
   --shadow:0 24px 70px rgba(30,40,60,.18);
 }
 :root[data-motion="off"] *{animation:none!important;transition:none!important}
@@ -66,22 +71,22 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
 [data-bganim="aurora"] .bgfx::before{
   opacity:.5;width:60vw;height:60vw;top:-25vw;left:-15vw;
   background:radial-gradient(circle,color-mix(in srgb,var(--a) 40%,transparent),transparent 65%);
-  animation:drift1 calc(26s / var(--anim-speed)) ease-in-out infinite alternate;
+  animation:drift1 calc(26s / var(--anim-speed)) steps(300) infinite alternate;
 }
 [data-bganim="aurora"] .bgfx::after{
   opacity:.35;width:50vw;height:50vw;bottom:-20vw;right:-12vw;
   background:radial-gradient(circle,color-mix(in srgb,var(--a) 26%,#2a3550),transparent 65%);
-  animation:drift2 calc(34s / var(--anim-speed)) ease-in-out infinite alternate;
+  animation:drift2 calc(34s / var(--anim-speed)) steps(300) infinite alternate;
 }
 [data-bganim="nebula"] .bgfx::before{
   opacity:.45;width:70vw;height:45vw;top:8vh;left:10vw;border-radius:40%;
   background:conic-gradient(from 90deg,color-mix(in srgb,var(--a) 35%,transparent),transparent,color-mix(in srgb,var(--a) 22%,#1c2a3a),transparent);
-  animation:spinSlow calc(48s / var(--anim-speed)) linear infinite;
+  animation:spinSlow calc(48s / var(--anim-speed)) steps(600) infinite;
 }
 [data-bganim="nebula"] .bgfx::after{
   opacity:.3;width:36vw;height:36vw;bottom:-8vw;right:6vw;
   background:radial-gradient(circle,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%);
-  animation:drift1 calc(30s / var(--anim-speed)) ease-in-out infinite alternate-reverse;
+  animation:drift1 calc(30s / var(--anim-speed)) steps(300) infinite alternate-reverse;
 }
 [data-bganim="grid"] .bgfx{
   background:
@@ -89,7 +94,7 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
     linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:44px 44px;
   mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 85%);
-  animation:gridPan calc(40s / var(--anim-speed)) linear infinite;
+  animation:gridPan calc(40s / var(--anim-speed)) steps(88) infinite;
 }
 [data-bganim="grid"] .bgfx::before{
   opacity:.35;width:55vw;height:40vw;top:-15vw;left:20vw;
@@ -116,7 +121,7 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
 }
 .top{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none}
 .brand{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.brand b{color:var(--a);font-weight:800}
+.brand b{color:var(--a-text);font-weight:800}
 .brand .dotpulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-right:8px;vertical-align:1px;animation:pulseDot calc(2.4s / var(--anim-speed)) ease-in-out infinite;box-shadow:0 0 10px var(--a)}
 .pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;background:var(--raise)}
 .spacer{flex:1}
@@ -126,7 +131,7 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
   padding:calc(7px * var(--density)) calc(11px * var(--density));
   transition:all .18s cubic-bezier(.2,.8,.3,1);font-weight:600;font-size:12.5px;color:var(--text)
 }
-.btn:hover,.tab:hover,.chip:hover{border-color:var(--line-strong);background:rgba(255,255,255,.07);transform:translateY(-1px)}
+.btn:hover,.tab:hover,.chip:hover{border-color:var(--line-strong);background:color-mix(in srgb,var(--text) 8%,transparent);transform:translateY(-1px)}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn.primary{background:var(--a);border-color:transparent;color:var(--a-ink);font-weight:750;box-shadow:var(--glow)}
 .btn.primary:hover{filter:brightness(1.08)}
@@ -136,7 +141,7 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .iconbtn{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 
-.work{display:grid;grid-template-rows:auto minmax(0,1fr) 265px;min-height:0;flex:1;gap:10px}
+.work{display:grid;grid-template-rows:minmax(0,1fr) 265px;min-height:0;flex:1;gap:10px}
 .tabs{display:flex;gap:4px;padding:6px;overflow:auto;flex:none;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{white-space:nowrap;color:var(--muted);border-color:transparent;background:transparent;font-size:12px;letter-spacing:.01em}
@@ -154,7 +159,7 @@ code,pre,.editor,.termout,.termin input,.address input{font-family:"Geist Mono",
   background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:calc(var(--radius) * .55);
   padding:calc(9px * var(--density)) 11px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%
 }
-:root[data-mode="light"] .input,:root[data-mode="light"] select,:root[data-mode="light"] .editor,:root[data-mode="light"] .systemarea,:root[data-mode="light"] .promptarea{background:rgba(255,255,255,.65)}
+:root[data-mode="light"] .input,:root[data-mode="light"] .editor,:root[data-mode="light"] .systemarea,:root[data-mode="light"] .promptarea{background:rgba(255,255,255,.65)}
 .input:focus,select:focus,.editor:focus,.systemarea:focus,.promptarea:focus{border-color:color-mix(in srgb,var(--a) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 16%,transparent)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
 select option{background:var(--panel-solid);color:var(--text)}
@@ -171,7 +176,7 @@ select option{background:var(--panel-solid);color:var(--text)}
 .card b{font-size:12.5px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
 .metric{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
-.metric.cyan{color:var(--a)}
+.metric.cyan{color:var(--a-text)}
 .metric.bad{color:var(--bad)}
 .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--raise)}
 .badge.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,transparent)}
@@ -195,14 +200,14 @@ select option{background:var(--panel-solid);color:var(--text)}
 .termhead span{color:var(--muted);font-size:11px}
 .termout{flex:1;overflow:auto;padding:10px 13px;font-size:11.5px;line-height:1.7}
 .termout .line{white-space:pre-wrap;word-break:break-word}
-.termout .cmd{color:var(--a);font-weight:600}
+.termout .cmd{color:var(--a-text);font-weight:600}
 .termout .ok{color:var(--good)}
 .termout .err{color:var(--bad)}
 .termout .twarn{color:var(--warn)}
 .termout .muted{color:var(--muted)}
-.termout .ai{color:color-mix(in srgb,var(--a) 75%,var(--text))}
+.termout .ai{color:color-mix(in srgb,var(--a-text) 75%,var(--text))}
 .termin{display:flex;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid var(--line);flex:none}
-.termin .prompt{color:var(--a);font-weight:700;font-size:12px;font-family:"Geist Mono",ui-monospace,monospace}
+.termin .prompt{color:var(--a-text);font-weight:700;font-size:12px;font-family:"Geist Mono",ui-monospace,monospace}
 .termin input{flex:1;background:transparent;border:none;outline:none;font-size:12.5px}
 
 /* preview */
@@ -215,10 +220,10 @@ select option{background:var(--panel-solid);color:var(--text)}
 .ptop select{width:auto;padding:6px 28px 6px 10px;font-size:11.5px;border-radius:999px}
 .viewport{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px;background:
   radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--a) 5%,transparent),transparent 60%)}
-.device{transition:width .35s cubic-bezier(.2,.8,.3,1),height .35s cubic-bezier(.2,.8,.3,1);background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line-strong)}
+.device{flex:none;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line-strong)}
 .device.desktop{width:100%;height:100%}
-.device.tablet{width:768px;max-width:100%;height:100%}
-.device.phone{width:390px;max-width:100%;height:100%;border-radius:28px;border-width:6px}
+.device.tablet{width:768px;height:100%}
+.device.phone{width:390px;height:100%;border-radius:28px;border-width:6px}
 .device iframe{width:100%;height:100%;border:0;background:#fff}
 .status{display:flex;gap:16px;padding:7px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:10.5px;flex:none;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 
@@ -232,10 +237,10 @@ select option{background:var(--panel-solid);color:var(--text)}
 /* ============ THEME PANEL ============ */
 .themepanel{
   position:fixed;top:12px;right:12px;bottom:12px;width:330px;z-index:50;
-  display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));
-  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;
 }
-.themepanel.open{transform:none}
+.themepanel.open{transform:none;visibility:visible;transition-delay:0s}
 .themehead{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
 .themehead b{font-size:14px;letter-spacing:-.01em}
 .themebody{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
@@ -304,58 +309,152 @@ select option{background:var(--panel-solid);color:var(--text)}
 .palitem .k{margin-left:auto;font-size:10px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 .palitem.sel,.palitem:hover{background:color-mix(in srgb,var(--a) 14%,transparent)}
 
-@media (max-width:1000px){
-  body{overflow:auto}
-  .app{grid-template-columns:1fr;height:auto}
-  .preview{height:80vh}
-  .themepanel{width:min(330px,90vw)}
+/* ============ STUDIO 2: focus, toasts, diffs, test report ============ */
+:focus-visible{outline:2px solid var(--a-text);outline-offset:2px}
+.editor:focus-visible,.input:focus-visible,select:focus-visible,.systemarea:focus-visible,.promptarea:focus-visible,.termin input:focus-visible,.address input:focus-visible,.palbox input:focus-visible{outline:none}
+.termin:focus-within{box-shadow:inset 0 1px 0 var(--a-text)}
+[hidden]{display:none!important}
+.studio{display:flex;flex-direction:column;min-height:0;min-width:0}
+.main{flex:1}
+.short,.mnav,.mstop{display:none}
+.field label,.st{font-size:10.5px;letter-spacing:.1em}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));align-items:end}
+.presets{margin-bottom:11px}
+:root[data-mode="light"] select{background-color:rgba(255,255,255,.65)}
+.more{margin-bottom:calc(11px*var(--density))}
+.more summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--muted);padding:3px 0 9px}
+#reportRow{margin-bottom:10px;scroll-margin-top:8px}
+.projects{margin-top:10px}
+.projects select{flex:1 1 180px;width:auto;min-width:0}
+.bubble pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font-size:11.5px}
+.bubble details{margin-top:6px}
+.bubble summary{cursor:pointer;color:var(--muted)}
+.bubble.live{border-style:dashed}
+.result .row{flex-wrap:nowrap}
+.result b{font-size:12.5px;min-width:0}
+.result.fail{border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.runsum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0}
+.runsum.good b{color:var(--good)}.runsum.bad b{color:var(--bad)}
+.runsum b{font-size:15px}
+.runbar{flex-basis:100%;height:5px;border-radius:9px;background:var(--bad);overflow:hidden;margin-top:5px}
+.runbar i{display:block;height:100%;background:var(--good)}
+#testProgress{margin:7px 0;min-height:1.5em}
+.diff{max-height:46vh;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;font:11.5px/1.6 "Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;background:rgba(0,0,0,.18);padding:6px 0}
+:root[data-mode="light"] .diff{background:rgba(255,255,255,.6)}
+.diff>div{padding:0 10px;white-space:pre-wrap;word-break:break-word}
+.dadd{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.ddel{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.dctx,.dgap,.dsum{color:var(--muted)}
+.modalbox{background:color-mix(in srgb,var(--panel-solid) 94%,transparent)}
+.palbox{background:color-mix(in srgb,var(--panel-solid) 94%,transparent)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));padding:9px 10px 9px 15px;background:var(--panel-solid);font-size:13px;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.toast>span{flex:1;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+.toast.bad{border-color:var(--bad)}.toast.good{border-color:var(--good)}
+
+@media (max-width:1100px){.app{grid-template-columns:minmax(380px,46%) 1fr}.pill{display:none}.top .long:not(span){padding-inline:7px}}
+
+/* ============ PHONE AND SMALL TABLET: one view at a time ============ */
+@media (max-width:820px),(max-height:500px){
+  .long{display:none!important}
+  .short{display:inline}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px}
+  .side,.work{display:contents}
+  .top{grid-row:1;height:50px;padding:0 10px 0 12px}
+  .studio,.terminal,.preview{grid-row:2;grid-column:1;min-height:0}
+  /* Hidden views keep their size, so tests still measure a real page. */
+  .app[data-view="studio"] :is(.terminal,.preview),.app[data-view="preview"] :is(.terminal,.studio),.app[data-view="terminal"] :is(.studio,.preview){visibility:hidden}
+  .glass{box-shadow:none}
+  .mnav{grid-row:3;display:flex;padding:4px;gap:4px}
+  .mnav button{flex:1;min-height:44px;border:0;border-radius:calc(var(--radius)*.7);background:none;color:var(--muted);font-weight:700;font-size:13px}
+  .mnav button[aria-pressed="true"]{background:var(--a);color:var(--a-ink)}
+  .count:not(:empty){display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px}
+  .mstop{display:block;position:fixed;right:16px;bottom:74px;z-index:40;min-height:44px;background:var(--panel-solid);border-color:var(--bad)}
+  .toast{bottom:70px;width:calc(100vw - 24px)}
+  .btn,.tab,.chip,.btn.small,.seg button{min-height:42px;font-size:13px}
+  .iconbtn{width:42px;height:42px}
+  .top .btn{min-height:38px;padding-inline:13px}
+  .pane{padding:12px;overscroll-behavior:contain}
+  .pane .hint{font-size:12.5px}
+  .field label,.st{font-size:11px;letter-spacing:.06em}
+  .switch{min-height:34px;font-size:13px}
+  .switch input{width:18px;height:18px}
+  .input,select,.systemarea,.promptarea,.termin input,.palbox input{min-height:44px;font-size:16px}
+  .editor{min-height:42vh;font-size:13px}
+  .systemarea{min-height:110px}.promptarea{min-height:96px}
+  @supports (-webkit-touch-callout:none){.editor{font-size:16px}} /* iOS zooms in on anything smaller */
+  .more summary{min-height:42px;padding:10px 0;font-size:13.5px}
+  #filePicker,.projects select{flex:1 0 100%}
+  #filePicker~.btn,.projects .btn{flex:1}
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}
+  .presets>*{flex:none}
+  .tab{scroll-margin-inline:32px}
+  .tabs{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);padding-right:26px}
+  .ptop{flex-wrap:wrap;padding:8px}
+  .ptop .address{order:3;flex:1 0 100%;padding-block:7px}
+  .ptop select{flex:1;min-height:42px;font-size:16px}
+  .viewport{padding:0;overflow:hidden}
+  .device.desktop{border:0;border-radius:0}
+  .status{gap:10px;letter-spacing:.03em;text-transform:none;font-size:11px;white-space:nowrap;overflow:hidden}
+  #modelStatus{overflow:hidden;text-overflow:ellipsis}#clockStatus{display:none}
+  .termhead span{display:none}
+  .termout{font-size:12.5px}
+  .modal{padding:10px;align-items:flex-end}
+  .modalbox{max-height:88vh;padding:16px}
+  .actions .btn{flex:1 1 40%}
+  .palette{padding-top:10px}.palbox{max-height:calc(100% - 20px)}
+  .palitem{min-height:44px;font-size:14px}
+  .themepanel{top:8px;right:8px;bottom:8px;width:min(340px,calc(100vw - 16px))}
+  .swatch,.swatchcustom{width:38px;height:38px}
 }
 </style>
 </head>
 <body data-bganim="aurora">
 <div class="bgfx" aria-hidden="true"></div>
-<div class="app">
+<div class="app" id="app" data-view="studio">
 <section class="side">
 <header class="top glass">
-  <div class="brand"><span class="dotpulse"></span>App Tester <b>AI Agent Studio</b></div>
+  <div class="brand"><span class="dotpulse"></span><span class="long">App Tester </span><b>AI Agent Studio</b></div>
   <span class="pill">local-first</span>
   <div class="spacer"></div>
-  <button class="btn small" id="paletteBtn" title="Command palette (Ctrl+K)">⌘K</button>
-  <button class="btn small" id="goalBtn">Goal</button>
-  <button class="btn small" id="roadmapBtn">Roadmap</button>
-  <button class="btn small" id="helpBtn">Help</button>
-  <button class="btn small primary" id="themeBtn" title="Customize appearance">Theme</button>
+  <button class="btn small" id="paletteBtn" title="Command palette (Ctrl+K)" aria-label="All commands"><span class="long">⌘K</span><span class="short">Menu</span></button>
+  <button class="btn small long" id="goalBtn">Goal</button>
+  <button class="btn small long" id="roadmapBtn">Roadmap</button>
+  <button class="btn small long" id="helpBtn">Help</button>
+  <button class="btn small primary" id="themeBtn" title="Customize appearance" aria-expanded="false" aria-controls="themePanel">Theme</button>
 </header>
 <div class="work">
-<div class="glass" style="display:flex;flex-direction:column;min-height:0">
-<nav class="tabs"><button class="tab active" data-pane="source">Source</button><button class="tab" data-pane="ai">AI Agent</button><button class="tab" data-pane="providers">Providers</button><button class="tab" data-pane="tests">Tests</button><button class="tab" data-pane="inspect">Inspect</button><button class="tab" data-pane="bridge">CLI Bridge</button><button class="tab" data-pane="history">History</button></nav>
+<div class="glass studio">
+<nav class="tabs" role="tablist" aria-label="Studio tools"><button class="tab active" data-pane="source">Source</button><button class="tab" data-pane="ai">AI Agent</button><button class="tab" data-pane="providers">Providers</button><button class="tab" data-pane="tests">Tests</button><button class="tab" data-pane="inspect">Inspect</button><button class="tab" data-pane="bridge">CLI Bridge</button><button class="tab" data-pane="history">History</button></nav>
 <div class="main">
 <section class="pane active" id="pane-source">
 <div class="grid2"><div class="field"><label>Project</label><input id="projectName" class="input" value="AI-Test-App"></div><div class="field"><label>Load mode</label><select id="loadMode"><option value="html">Inline HTML</option><option value="url">External URL</option></select></div></div>
-<div id="htmlMode"><div class="field"><label>HTML / CSS / JavaScript</label><textarea id="htmlSource" class="editor"><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;padding:40px;background:linear-gradient(135deg,#eef2ff,#fff);color:#18213c}main{max-width:600px;margin:auto;background:white;padding:30px;border-radius:20px;box-shadow:0 20px 60px #33447722}input,button{padding:11px 14px;border:1px solid #ccd5ea;border-radius:9px}button{background:#526dff;color:white;cursor:pointer}</style></head><body><main><h1>AI App Tester Target</h1><p>Edit this app or ask the agent to improve and test it.</p><input id="name" placeholder="Your name"><button id="hello">Say hello</button><p id="output">Ready</p></main><script>hello.onclick=()=>output.textContent='Hello, '+(name.value||'world')+'!';console.log('Target initialized');<\/script></body></html></textarea></div><div class="row"><input id="filePicker" class="input grow" type="file" accept=".html,.htm"><button class="btn primary" id="loadBtn">Load Preview</button><button class="btn" id="snapshotBtn" title="Save a restorable snapshot of the current source">Snapshot</button></div></div>
+<div id="htmlMode"><div class="field"><label>HTML / CSS / JavaScript</label><textarea id="htmlSource" class="editor"><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;padding:40px;background:linear-gradient(135deg,#eef2ff,#fff);color:#18213c}main{max-width:600px;margin:auto;background:white;padding:30px;border-radius:20px;box-shadow:0 20px 60px #33447722}input,button{padding:11px 14px;border:1px solid #ccd5ea;border-radius:9px}button{background:#526dff;color:white;cursor:pointer}</style></head><body><main><h1>AI App Tester Target</h1><p>Edit this app or ask the agent to improve and test it.</p><input id="name" placeholder="Your name"><button id="hello">Say hello</button><p id="output">Ready</p></main><script>hello.onclick=()=>output.textContent='Hello, '+(document.querySelector('#name').value||'world')+'!';console.log('Target initialized');</script></body></html></textarea></div><div class="row"><input id="filePicker" class="input grow" type="file" accept=".html,.htm,.json" aria-label="Open an HTML file or an exported project"><button class="btn primary" id="loadBtn">Load Preview</button><button class="btn" id="snapshotBtn" title="Save a restorable snapshot of the current source">Snapshot</button></div>
+<div class="row projects"><select id="savedProjects" class="grow" aria-label="Saved projects"></select><button class="btn" id="saveProjectBtn">Save</button><button class="btn" id="newProjectBtn">New</button><button class="btn" id="deleteProjectBtn">Delete</button></div><p class="hint">Your work is kept in this browser as you type. Save keeps a named copy.</p></div>
 <div id="urlMode" class="hidden"><div class="field"><label>External URL</label><input id="urlInput" class="input" value="https://example.com"></div><button class="btn primary" id="openUrlBtn">Open URL</button><p class="hint">Many sites prevent iframe embedding or cross-origin DOM access. Use a local development URL for full testing.</p></div>
 </section>
 <section class="pane" id="pane-ai">
 <div class="card"><div class="row"><span class="badge" id="agentState">Idle</span><span class="badge" id="activeModelBadge">No model</span><div class="spacer"></div><button class="btn bad small" id="stopAiBtn" disabled>■ Stop model</button></div></div>
 <div class="grid2"><div class="field"><label>Provider</label><select id="providerSelect"></select></div><div class="field"><label>Model</label><select id="modelSelect"></select></div></div>
-<div class="grid3"><div class="field"><label>Temperature</label><input id="temperature" class="input" type="number" min="0" max="2" step="0.1" value="0.3"></div><div class="field"><label>Max output tokens</label><input id="maxTokens" class="input" type="number" min="64" max="65536" value="4096"></div><div class="field"><label>Max agent turns</label><input id="maxTurns" class="input" type="number" min="1" max="50" value="12"></div></div>
-<div class="field"><label>System instructions</label><textarea id="systemPrompt" class="systemarea">You are an expert browser app developer and QA agent operating inside App Tester AI Agent Studio. Inspect the current application, identify problems, improve its source, and validate changes. Use available tester commands. Prefer minimal, reversible changes. Never run shell commands unless necessary and explicitly approved. When finished, summarize changes and test results.</textarea></div>
+<details class="more" id="agentSettings"><summary>Model and agent settings</summary><div class="grid3"><div class="field"><label>Temperature</label><input id="temperature" class="input" type="number" min="0" max="2" step="0.1" value="0.3"></div><div class="field"><label>Max output tokens</label><input id="maxTokens" class="input" type="number" min="64" max="65536" value="8192"></div><div class="field"><label>Max agent turns</label><input id="maxTurns" class="input" type="number" min="1" max="50" value="12"></div></div>
+<div class="field"><label>System instructions</label><textarea id="systemPrompt" class="systemarea">You are an expert browser app developer and QA agent operating inside App Tester AI Agent Studio. Inspect the current application, identify problems, improve its source, and validate changes. Use available tester commands. Prefer minimal, reversible changes. Never run shell commands unless necessary and explicitly approved. When finished, summarize changes and test results.</textarea></div></details>
 <div class="field"><label>Task / prompt</label><textarea id="aiPrompt" class="promptarea" placeholder="Example: Inspect the app, fix any bugs, improve mobile layout, then run smoke tests."></textarea></div>
-<div class="row" style="margin-bottom:9px"><span class="st" style="align-self:center">Presets</span><button class="chip" data-preset="Inspect the app, find and fix any bugs, then run the test suite to validate.">Fix bugs</button><button class="chip" data-preset="Improve the mobile layout and responsive behavior of the app, then verify with the DOM summary.">Mobile pass</button><button class="chip" data-preset="Audit the app for accessibility problems (labels, contrast, focus order) and fix them.">A11y audit</button><button class="chip" data-preset="Write a thorough test suite covering every interactive element, then run it.">Write tests</button></div>
+<div class="row presets"><span class="st">Presets</span><button class="chip" data-preset="Inspect the app, find and fix any bugs, then run the test suite to validate.">Fix bugs</button><button class="chip" data-preset="Improve the mobile layout and responsive behavior of the app, then verify with the DOM summary.">Mobile pass</button><button class="chip" data-preset="Audit the app for accessibility problems (labels, contrast, focus order) and fix them.">A11y audit</button><button class="chip" data-preset="Write a thorough test suite covering every interactive element, then run it.">Write tests</button></div>
 <div class="row"><button class="btn primary" id="sendAiBtn">Ask model</button><button class="btn good" id="startAgentBtn">Start autonomous agent</button><button class="btn" id="clearChatBtn">Clear chat</button></div>
 <div class="row" style="margin-top:9px"><label class="switch"><input type="checkbox" id="includeSource" checked> Include source</label><label class="switch"><input type="checkbox" id="includeDom" checked> Include DOM summary</label><label class="switch"><input type="checkbox" id="autoSafe" checked> Auto-run safe tools</label><label class="switch"><input type="checkbox" id="persistChat"> Persist chat locally</label></div>
-<p class="hint">Agent tool syntax uses a fenced <code>tool</code> JSON block. Safe browser commands may run automatically. Source replacement, network requests, and shell/CLI commands require approval unless you change the policy.</p>
+<p class="hint">Agent tool syntax uses a fenced <code>tool</code> JSON block. Safe browser commands may run automatically. Source and test changes show you a diff first, and a snapshot is kept each time. Shell/CLI commands always ask.</p>
 <div class="chat" id="chat"></div>
 </section>
 <section class="pane" id="pane-providers">
-<div class="card"><b>Connection profiles</b><p class="hint" style="margin:6px 0 0">Direct browser calls expose API keys to this page and can fail due to CORS. A local proxy is the recommended mode. Keys are kept in memory/session storage only unless you explicitly enable local persistence.</p></div>
+<div class="card"><b>Connection profiles</b><p class="hint" style="margin:6px 0 0">Direct calls are the quickest start, but this page, and any app you open in it, can then read the key. For the safer route, run the CLI bridge on your computer and choose Local proxy: the bridge can hold the keys itself. Keys last until you close the tab unless you turn on local persistence.</p></div>
 <div class="grid2"><div class="field"><label>Profile</label><select id="profileSelect"></select></div><div class="field"><label>Transport</label><select id="transport"><option value="direct">Direct browser API</option><option value="proxy">Local proxy</option><option value="ollama">Ollama local API</option><option value="cli">CLI bridge</option></select></div></div>
 <div class="field"><label>Base URL / endpoint</label><input id="baseUrl" class="input"></div>
 <div class="field"><label>API key</label><input id="apiKey" class="input" type="password" autocomplete="off" placeholder="Stored only for this session by default"></div>
 <div class="grid2"><div class="field"><label>Custom model ID</label><input id="customModel" class="input" placeholder="Optional exact model ID"></div><div class="field"><label>Organization / project header</label><input id="orgHeader" class="input" placeholder="Optional"></div></div>
 <div class="row"><button class="btn primary" id="saveProfileBtn">Save profile</button><button class="btn" id="testProviderBtn">Test connection</button><button class="btn" id="refreshModelsBtn">Discover models</button></div>
 <div class="row" style="margin-top:9px"><label class="switch"><input type="checkbox" id="persistKeys"> Persist keys in localStorage (not recommended)</label></div>
-<div id="providerStatus" class="card hint" style="margin-top:10px">Not tested.</div>
+<div id="providerStatus" class="card hint" role="status" style="margin-top:10px">Not tested.</div>
+<div class="field"><label>If this provider keeps failing</label><select id="backupProvider"></select><p class="hint" style="margin:0">A backup uses that provider's saved profile and its credit, so it is off until you choose one.</p></div>
 <div class="card"><b>Supported adapters</b><div class="hint" style="margin-top:6px">OpenAI Responses/compatible chat, Anthropic Messages, Gemini generateContent, xAI OpenAI-compatible, Z.AI/GLM OpenAI-compatible, Ollama chat, custom OpenAI-compatible endpoints, and a local CLI bridge.</div></div>
 </section>
 <section class="pane" id="pane-tests">
@@ -365,20 +464,23 @@ select option{background:var(--panel-solid);color:var(--text)}
   await sleep(50);
   assertText('#output','Hello, Chris!');
 });</textarea></div>
-<div class="row"><button class="btn primary" id="runTestsBtn">Run tests</button><button class="btn bad" id="stopTestsBtn">Stop</button><button class="btn" id="clearTestsBtn">Clear</button></div><div id="testResults" class="chat" style="margin-top:10px"></div>
+<div class="row"><button class="btn primary" id="runTestsBtn">Run tests</button><button class="btn" id="checkBtn" title="Ten checks for errors, phone layout and accessibility">Quick check, no AI</button><button class="btn bad" id="stopTestsBtn" disabled>Stop</button><button class="btn" id="clearTestsBtn">Clear</button><label class="switch"><input type="checkbox" id="freshEach"> Reload the app before each test</label></div>
+<p class="hint" id="testProgress" role="status"></p>
+<div class="row" id="reportRow" hidden><button class="btn good" id="fixTestsBtn">Ask the agent to fix these</button><button class="btn" id="copyReportBtn">Copy report</button><button class="btn" id="htmlReportBtn">HTML report</button><button class="btn" id="jsonReportBtn">JSON</button></div><div id="testResults" class="chat" style="margin-top:10px"></div>
 </section>
 <section class="pane" id="pane-inspect">
-<div class="row"><input id="selector" class="input grow" value="body"><button class="btn primary" id="inspectBtn">Inspect</button></div><div class="cards" style="margin-top:10px"><div class="card" style="margin:0"><div class="st">Elements</div><div class="metric cyan" id="elementCount">0</div></div><div class="card" style="margin:0"><div class="st">Runtime errors</div><div class="metric bad" id="errorCount">0</div></div></div><div class="card"><pre id="inspectOut" class="hint" style="white-space:pre-wrap;margin:0"></pre></div>
+<div class="row"><input id="selector" class="input grow" value="body" aria-label="CSS selector"><button class="btn primary" id="inspectBtn">Inspect</button></div><div class="cards" style="margin-top:10px"><div class="card" style="margin:0"><div class="st">Elements</div><div class="metric cyan" id="elementCount">0</div></div><div class="card" style="margin:0"><div class="st">Runtime errors</div><div class="metric bad" id="errorCount">0</div></div></div><div class="card"><pre id="errorList" class="hint" style="white-space:pre-wrap;margin:0"></pre></div><div class="card"><pre id="inspectOut" class="hint" style="white-space:pre-wrap;margin:0">Enter a CSS selector and press Inspect.</pre></div>
 </section>
 <section class="pane" id="pane-bridge">
-<div class="card"><b>Local CLI bridge</b><p class="hint" style="margin:6px 0 0">A webpage cannot directly control your macOS shell. Run the generated Node bridge locally, then connect this page to it. The bridge uses an allowlist and asks the app for approval before shell execution.</p></div>
-<div class="grid2"><div class="field"><label>Bridge URL</label><input id="bridgeUrl" class="input" value="http://127.0.0.1:8787"></div><div class="field"><label>Bridge token</label><input id="bridgeToken" class="input" type="password" placeholder="Set the same token in the bridge"></div></div>
+<div class="card"><b>Local CLI bridge</b><p class="hint" style="margin:6px 0 0">A webpage cannot directly control your macOS shell. Run the generated Node bridge locally, then connect this page to it. It only runs the commands you allow, this page asks you before each one, and it can also pass model calls through (Local proxy in Providers).</p></div>
+<div class="grid2"><div class="field"><label>Bridge URL</label><input id="bridgeUrl" class="input" value="http://127.0.0.1:8787"></div><div class="field"><label>Bridge token</label><input id="bridgeToken" class="input" type="password" autocomplete="off" placeholder="The bridge prints it when it starts"></div></div>
 <div class="field"><label>Allowed command prefixes</label><input id="allowedCommands" class="input" value="node,npm,npx,python3,git,ollama,codex,claude,gemini"></div>
 <div class="row"><button class="btn primary" id="downloadBridgeBtn">Download Node bridge</button><button class="btn" id="testBridgeBtn">Test bridge</button></div>
 <div class="card"><b>Typical setup</b><pre class="hint">node app-tester-cli-bridge.mjs
-# Then configure the same APP_TESTER_BRIDGE_TOKEN in your shell.
+# Paste the token it prints into Bridge token above.
+# To keep one token, set APP_TESTER_BRIDGE_TOKEN (16+ characters) first.
 # For cloud-backed CLIs, authenticate the CLI normally first.</pre></div>
-<div class="card"><b>CLI command template</b><input id="cliTemplate" class="input" style="margin-top:8px" value="codex exec --json {{prompt}}"><p class="hint" style="margin:8px 0 0">Use <code>{{prompt}}</code> as the escaped user prompt. CLI output is returned to the agent. Commands always require approval.</p></div>
+<div class="card"><b>CLI command template</b><input id="cliTemplate" aria-label="CLI command template" class="input" style="margin-top:8px" value="codex exec --json {{prompt}}"><p class="hint" style="margin:8px 0 0">Use <code>{{prompt}}</code> as the escaped user prompt. CLI output is returned to the agent. Commands always require approval.</p></div>
 </section>
 <section class="pane" id="pane-history">
 <div class="card"><b>Source snapshots</b><p class="hint" style="margin:6px 0 0">Snapshots are taken automatically before the agent replaces the source, and manually via the Snapshot button or the <code>snapshot</code> command. Restore any point in time.</p></div>
@@ -388,28 +490,31 @@ select option{background:var(--panel-solid);color:var(--text)}
 </section>
 </div>
 </div>
-<section class="terminal glass"><div class="termhead"><b>Interactive terminal + AI</b><span>Type <code>help</code></span><div class="spacer"></div><button class="chip" id="clearTerminalBtn">Clear</button></div><div id="terminalOutput" class="termout"></div><div class="termin"><span class="prompt">studio $</span><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="help | ai fix the app | agent test and improve | ollama models | theme aurora"></div></section>
+<section class="terminal glass"><div class="termhead"><b>Interactive terminal + AI</b><span>Type <code>help</code></span><div class="spacer"></div><button class="chip" id="clearTerminalBtn">Clear</button></div><div id="terminalOutput" class="termout" role="log" tabindex="0" aria-label="Terminal output"></div><div class="termin"><span class="prompt">studio $</span><input id="terminalInput" aria-label="Terminal command" autocapitalize="off" autocorrect="off" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="help | ai fix the app | agent test and improve | ollama models | theme aurora"></div></section>
 </div>
 </section>
-<section class="preview glass"><div class="ptop"><button class="btn small iconbtn" id="reloadBtn" title="Reload preview">↻</button><div class="address"><span class="dot" id="statusDot"></span><input id="address" readonly></div><select id="deviceSelect"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="phone">Phone</option></select><select id="zoomSelect"><option value="1">100%</option><option value="0.8">80%</option><option value="0.6">60%</option></select></div><div class="viewport"><div id="device" class="device desktop"><iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" title="App preview"></iframe></div></div><div class="status"><span id="previewStatus">Ready</span><span id="viewportStatus">Desktop</span><span id="modelStatus">AI disconnected</span><span class="spacer"></span><span id="clockStatus"></span></div></section>
+<section class="preview glass"><div class="ptop"><button class="btn small iconbtn" id="reloadBtn" title="Reload preview" aria-label="Reload preview">↻</button><div class="address"><span class="dot" id="statusDot"></span><input id="address" readonly aria-label="Preview address"></div><select id="deviceSelect" aria-label="Screen size"><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="tablet">Tablet</option><option value="phone">Phone</option></select><select id="zoomSelect" aria-label="Zoom"><option value="1">100%</option><option value="0.8">80%</option><option value="0.6">60%</option></select></div><div class="viewport"><div id="device" class="device desktop"><iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" title="App preview"></iframe></div></div><div class="status"><span id="previewStatus">Ready</span><span id="viewportStatus">Desktop</span><span id="modelStatus">AI disconnected</span><span class="spacer"></span><span id="clockStatus"></span></div></section>
+<nav class="mnav glass" id="mnav" aria-label="Switch view"><button data-view="studio" aria-pressed="true">Studio</button><button data-view="preview" aria-pressed="false">Preview<span class="count" id="mErrors"></span></button><button data-view="terminal" aria-pressed="false">Terminal</button></nav>
 </div>
+<button class="btn bad mstop" id="mStop" hidden>■ Stop model</button>
+<div class="toast glass" id="toast" role="status"></div>
 
 <!-- ============ THEME PANEL ============ -->
 <aside class="themepanel glass" id="themePanel" aria-label="Theme customization">
-  <div class="themehead"><b>Appearance</b><span class="pill">live</span><div class="spacer"></div><button class="btn small" id="themeResetBtn">Reset</button><button class="btn small" id="themeCloseBtn">✕</button></div>
+  <div class="themehead"><b>Appearance</b><span class="pill">live</span><div class="spacer"></div><button class="btn small" id="themeResetBtn">Reset</button><button class="btn small" id="themeCloseBtn" aria-label="Close appearance">✕</button></div>
   <div class="themebody">
     <div class="tsection"><span class="st">Mode</span>
       <div class="seg" id="modeSeg"><button data-mode="dark" class="on">Dark</button><button data-mode="light">Light</button></div>
     </div>
     <div class="tsection"><span class="st">Accent color</span>
       <div class="swatches" id="accentSwatches">
-        <button class="swatch on" data-accent="#38e1c8" style="background:#38e1c8" title="Glacier"></button>
-        <button class="swatch" data-accent="#4da3ff" style="background:#4da3ff" title="Signal blue"></button>
-        <button class="swatch" data-accent="#4ade80" style="background:#4ade80" title="Terminal green"></button>
-        <button class="swatch" data-accent="#fbbf24" style="background:#fbbf24" title="Amber"></button>
-        <button class="swatch" data-accent="#fb7185" style="background:#fb7185" title="Coral"></button>
-        <button class="swatch" data-accent="#e2e8f0" style="background:#e2e8f0" title="Mono"></button>
-        <span class="swatchcustom" title="Custom color"><input type="color" id="accentCustom" value="#38e1c8"></span>
+        <button class="swatch on" data-accent="#38e1c8" style="background:#38e1c8" title="Glacier" aria-label="Glacier"></button>
+        <button class="swatch" data-accent="#4da3ff" style="background:#4da3ff" title="Signal blue" aria-label="Signal blue"></button>
+        <button class="swatch" data-accent="#4ade80" style="background:#4ade80" title="Terminal green" aria-label="Terminal green"></button>
+        <button class="swatch" data-accent="#fbbf24" style="background:#fbbf24" title="Amber" aria-label="Amber"></button>
+        <button class="swatch" data-accent="#fb7185" style="background:#fb7185" title="Coral" aria-label="Coral"></button>
+        <button class="swatch" data-accent="#e2e8f0" style="background:#e2e8f0" title="Mono" aria-label="Mono"></button>
+        <span class="swatchcustom" title="Custom color"><input type="color" id="accentCustom" value="#38e1c8" aria-label="Custom accent color"></span>
       </div>
     </div>
     <div class="tsection"><span class="st">Liquid glass</span>
@@ -437,11 +542,11 @@ select option{background:var(--panel-solid);color:var(--text)}
 </aside>
 
 <!-- ============ COMMAND PALETTE ============ -->
-<div class="palette" id="palette"><div class="palbox glass"><input id="paletteInput" placeholder="Type a command or search actions…" autocomplete="off" spellcheck="false"><div class="pallist" id="paletteList"></div></div></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="All commands"><div class="palbox glass"><input id="paletteInput" aria-label="Search commands" placeholder="Type a command or search actions…" autocomplete="off" spellcheck="false"><div class="pallist" id="paletteList"></div></div></div>
 
-<div class="modal" id="goalModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Implementation Goal</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><p id="goalText" class="hint" style="font-size:12.5px">Build App Tester AI Agent Studio into a secure, provider-agnostic development and QA environment that can connect to Anthropic, Google Gemini, OpenAI/ChatGPT, xAI/Grok, Z.AI/GLM, custom OpenAI-compatible APIs, local Ollama models, and approved cloud-backed CLI tools; let models converse inside the terminal, inspect and modify the loaded app, run browser tests, invoke safe commands autonomously, request approval for sensitive actions, recursively plan their next steps, stream results, preserve an auditable tool log, and stop immediately through a visible hard-stop control.</p></div></div>
-<div class="modal" id="approvalModal"><div class="modalbox glass"><h2>Approve agent action?</h2><pre id="approvalText" class="hint" style="white-space:pre-wrap"></pre><div class="row"><button class="btn good" id="approveBtn">Approve once</button><button class="btn bad" id="denyBtn">Deny</button></div></div></div>
-<div class="modal" id="roadmapModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Roadmap</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div>
+<div class="modal" id="goalModal" role="dialog" aria-modal="true" aria-label="Implementation goal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Implementation Goal</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><p id="goalText" class="hint" style="font-size:12.5px">Build App Tester AI Agent Studio into a secure, provider-agnostic development and QA environment that can connect to Anthropic, Google Gemini, OpenAI/ChatGPT, xAI/Grok, Z.AI/GLM, custom OpenAI-compatible APIs, local Ollama models, and approved cloud-backed CLI tools; let models converse inside the terminal, inspect and modify the loaded app, run browser tests, invoke safe commands autonomously, request approval for sensitive actions, recursively plan their next steps, stream results, preserve an auditable tool log, and stop immediately through a visible hard-stop control.</p></div></div>
+<div class="modal" id="approvalModal" role="dialog" aria-modal="true" aria-label="Approve agent action"><div class="modalbox glass"><h2>Approve agent action?</h2><pre id="approvalText" class="hint" style="white-space:pre-wrap"></pre><div class="diff" id="approvalDiff" tabindex="0" hidden></div><div class="row actions"><button class="btn bad" id="denyBtn">Deny</button><button class="btn good" id="approveBtn">Approve once</button><button class="btn" id="approveAllBtn" hidden>Approve edits for this run</button></div></div></div>
+<div class="modal" id="roadmapModal" role="dialog" aria-modal="true" aria-label="Roadmap"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Roadmap</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div>
 <p class="hint">Shipped in this release and planned for future versions:</p>
 <pre class="hint" style="white-space:pre-wrap">SHIPPED NOW
   ✓ Full theme engine — liquid glass slider, accent colors, light/dark,
@@ -450,11 +555,17 @@ select option{background:var(--panel-solid);color:var(--text)}
   ✓ Source snapshots + one-click restore (auto-snapshot before agent writes)
   ✓ Tool audit log with JSON export
   ✓ Prompt presets for common agent goals
+  ✓ Line-by-line diff before the agent changes your source or tests
+  ✓ Small agent edits, so it no longer has to resend the whole file
+  ✓ Streaming replies, automatic retries and clear provider errors
+  ✓ Quick check without AI: errors, phone layout, accessibility
+  ✓ Test reports with timing, new failures, HTML / JSON / copy
+  ✓ Saved projects you can reopen, and work that survives a reload
+  ✓ Phone layout with Studio, Preview and Terminal one tap apart
+  ✓ CLI bridge 2: strong token and a proxy that keeps keys off the page
 
 PLANNED — FUTURE VERSIONS
-  • Diff viewer: side-by-side diff before approving agent source replacement
   • Multi-file projects with a virtual file tree and per-file editing
-  • Streaming token output in chat and terminal
   • Visual test recorder: click through the preview to generate test scripts
   • Network inspector for the preview iframe (fetch/XHR capture)
   • Agent memory: persistent notes the agent can read/write across sessions
@@ -462,7 +573,7 @@ PLANNED — FUTURE VERSIONS
   • Screenshot capture + visual regression comparison between snapshots
   • Parallel agents with task hand-off and a supervisor loop
   • Lighthouse-style performance & accessibility scoring of the loaded app</pre></div></div>
-<div class="modal" id="helpModal"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Terminal commands</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><pre class="hint">help
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Terminal commands"><div class="modalbox glass"><div class="row"><h2 style="margin:0">Terminal commands</h2><div class="spacer"></div><button class="btn" data-close>Close</button></div><pre class="hint">help
 load                         Load current HTML
 url &lt;https://...&gt;            Open external URL
 query &lt;selector&gt;             List matches
@@ -472,6 +583,9 @@ type &lt;selector&gt; &lt;text&gt;
 text &lt;selector&gt; [new text]
 js &lt;expression&gt;
 run                          Run test suite
+check                        Quick check: errors, phone layout, accessibility
+report [html|json]           Download the last test report
+errors                       Show the app's runtime errors
 source                       Print current source
 replace-source &lt;base64&gt;      Replace entire app source
 ai &lt;prompt&gt;                  Ask selected model
@@ -489,14 +603,18 @@ restore &lt;n&gt;                  Restore snapshot n
 export-log                   Download the tool audit log
 theme &lt;key&gt; &lt;value&gt;          Set theme (accent/glass/bg/mode/speed)
 palette                      Open command palette
-save / export / download
+save                         Save the project in this browser
+projects                     List saved projects
+open &lt;name&gt;                  Open a saved project
+new                          Start again from the sample app
+export / download            Save a project file / the HTML file
 clear</pre></div></div>
 <script>
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const frame=$('#frame'),term=$('#terminalOutput'),termInput=$('#terminalInput');
-let mode='html',runtimeErrors=0,testStop=false,aiController=null,agentRunning=false,pendingApproval=null,history=[],historyIndex=0,conversation=[];
+let mode='html',runtimeErrors=0,appErrors=[],lastHtml='',testStop=null,aiController=null,agentRunning=false,approveEdits=false,pendingApproval=null,history=[],historyIndex=0,conversation=[];
 const providers={
  openai:{name:'OpenAI / ChatGPT',kind:'openai',base:'https://api.openai.com/v1',models:['gpt-5.6','gpt-5.4','gpt-5-mini']},
  anthropic:{name:'Anthropic / Claude',kind:'anthropic',base:'https://api.anthropic.com/v1',models:['claude-sonnet-5','claude-opus-4-6','claude-sonnet-4-6']},
@@ -507,98 +625,401 @@ const providers={
  custom:{name:'Custom OpenAI-compatible',kind:'openai',base:'http://127.0.0.1:8000/v1',models:['custom-model']},
  cli:{name:'Local / Cloud CLI Bridge',kind:'cli',base:'http://127.0.0.1:8787',models:['codex-cli','claude-cli','gemini-cli','custom-cli']}
 };
-let profiles=JSON.parse(localStorage.getItem('appTesterProfiles')||'{}');
-function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-function tlog(msg,type=''){const d=document.createElement('div');d.className='line '+({cmd:'cmd',ok:'ok',err:'err',warn:'twarn',muted:'muted',ai:'ai'}[type]||'');d.textContent=String(msg);term.appendChild(d);term.scrollTop=term.scrollHeight}
+const NEEDS_KEY=['openai','anthropic','gemini','xai','zai'];
+
+/* ============ STORAGE (never throws: private mode and full storage are normal) ============ */
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v==null?d:(JSON.parse(v)??d)}catch{return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},
+ del(k){try{localStorage.removeItem(k)}catch{}},
+ keys(prefix){try{return Object.keys(localStorage).filter(k=>k.startsWith(prefix))}catch{return[]}}
+};
+const secret={get(k){try{return sessionStorage.getItem(k)||''}catch{return''}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
+let profiles=store.get('appTesterProfiles',{});
+
+/* ============ SMALL HELPERS ============ */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function el(tag,cls,text){const d=document.createElement(tag);if(cls)d.className=cls;if(text!=null)d.textContent=text;return d}
+const small=matchMedia('(max-width:820px),(max-height:500px)');
+function showView(v){$('#app').dataset.view=v;$$('#mnav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)))}
+
+/* Terminal lines are queued and drawn once per frame, so an app that logs in a loop can't freeze the studio. */
+const TERM_MAX=800;let termQueue=[],termFrame=0;
+const termTypes={cmd:'cmd',ok:'ok',err:'err',warn:'twarn',muted:'muted',ai:'ai'};
+function tlog(msg,type=''){termQueue.push([String(msg),type]);if(termQueue.length>TERM_MAX)termQueue.splice(0,termQueue.length-TERM_MAX);if(!termFrame)termFrame=requestAnimationFrame(flushTerm)}
+function flushTerm(){termFrame=0;const stick=term.scrollHeight-term.scrollTop-term.clientHeight<60,f=document.createDocumentFragment();for(const[m,t]of termQueue)f.append(el('div','line '+(termTypes[t]||''),m));const asked=termQueue.some(x=>x[1]==='cmd');termQueue=[];term.append(f);while(term.childElementCount>TERM_MAX)term.firstElementChild.remove();if(stick||asked)term.scrollTop=term.scrollHeight}
+function clearTerm(){termQueue=[];term.innerHTML=''}
+
+let toastTimer=0;
+function toast(msg,type='',action){const t=$('#toast');t.className='toast glass show '+type;t.textContent='';t.append(el('span','',msg));if(action){const b=el('button','btn small',action.label);b.onclick=()=>{hideToast();action.run()};t.append(b)}const x=el('button','btn small iconbtn','✕');x.setAttribute('aria-label','Dismiss');x.onclick=hideToast;t.append(x);clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,action?9000:type==='bad'?8000:3500)}
+function hideToast(){$('#toast').classList.remove('show')}
+/* Every button runs through ui(), so a failure is always shown where the person is looking. */
+function fail(e,logged){if(e?.name==='AbortError')return;if(!logged)tlog(e.message,'err');toast(e.message,'bad')}
+const ui=(fn,logged)=>async(...a)=>{try{return await fn(...a)}catch(e){fail(e,logged)}};
+async function copyText(text,what='Copied.'){try{await navigator.clipboard.writeText(text)}catch{const t=el('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('This browser blocked copying.')}toast(what,'good')}
 function setState(s,type=''){ $('#agentState').textContent=s;$('#agentState').className='badge '+type;$('#previewStatus').textContent=s }
-function doc(){try{return frame.contentDocument}catch(e){throw Error('Preview DOM is cross-origin or restricted. Use inline HTML or a same-origin local URL.')}}
-function win(){try{return frame.contentWindow}catch(e){throw Error('Preview window is restricted.')}}
-function loadHtml(src=$('#htmlSource').value){mode='html';frame.srcdoc=src;$('#address').value='inline://'+$('#projectName').value;setState('Loading');}
-function openUrl(url=$('#urlInput').value){mode='url';frame.removeAttribute('srcdoc');frame.src=url;$('#address').value=url;setState('Loading')}
-function frameSummary(){try{const d=doc();return {title:d.title,url:frame.src||'inline',elements:d.querySelectorAll('*').length,text:d.body?.innerText.slice(0,4000),forms:[...d.forms].map(f=>({action:f.action,fields:[...f.elements].map(e=>({tag:e.tagName,id:e.id,name:e.name,type:e.type}))})),buttons:[...d.querySelectorAll('button,a,input[type=submit]')].slice(0,50).map(e=>({tag:e.tagName,id:e.id,text:(e.innerText||e.value||'').slice(0,100)}))}}catch(e){return {error:e.message}}}
-function selectPane(id){$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));$$('.pane').forEach(x=>x.classList.toggle('active',x.id==='pane-'+id))}
-function fillProviders(){const ps=$('#providerSelect'),pr=$('#profileSelect');ps.innerHTML=Object.entries(providers).map(([id,p])=>`<option value="${id}">${esc(p.name)}</option>`).join('');pr.innerHTML=ps.innerHTML;loadProvider('openai')}
-function loadProvider(id){const p=providers[id];$('#providerSelect').value=id;$('#profileSelect').value=id;const saved=profiles[id]||{};$('#transport').value=saved.transport||(id==='ollama'?'ollama':id==='cli'?'cli':'proxy');$('#baseUrl').value=saved.base||p.base;$('#apiKey').value=sessionStorage.getItem('key:'+id)||saved.key||'';$('#customModel').value=saved.model||'';$('#orgHeader').value=saved.org||'';fillModels(id);updateModelBadge()}
-function fillModels(id){const p=providers[id];const custom=profiles[id]?.discovered||[];const models=[...new Set([...(p.models||[]),...custom])];$('#modelSelect').innerHTML=models.map(m=>`<option>${esc(m)}</option>`).join('');if(profiles[id]?.model)$('#modelSelect').value=profiles[id].model}
-function updateModelBadge(){const txt=$('#providerSelect').selectedOptions[0]?.text+' / '+$('#modelSelect').value;$('#activeModelBadge').textContent=txt;$('#modelStatus').textContent=txt}
-function saveProfile(){const id=$('#profileSelect').value,key=$('#apiKey').value;profiles[id]={...(profiles[id]||{}),transport:$('#transport').value,base:$('#baseUrl').value.trim(),model:$('#customModel').value.trim()||$('#modelSelect').value,org:$('#orgHeader').value.trim()};sessionStorage.setItem('key:'+id,key);if($('#persistKeys').checked)profiles[id].key=key;else delete profiles[id].key;localStorage.setItem('appTesterProfiles',JSON.stringify(profiles));tlog('Provider profile saved.','ok');loadProvider(id)}
-function currentConfig(){const id=$('#providerSelect').value,p=providers[id],prof=profiles[id]||{};return{id,kind:p.kind,transport:$('#transport').value,base:($('#baseUrl').value||prof.base||p.base).replace(/\/$/,''),key:$('#apiKey').value||sessionStorage.getItem('key:'+id)||'',model:$('#customModel').value.trim()||$('#modelSelect').value,org:$('#orgHeader').value.trim(),temperature:+$('#temperature').value,maxTokens:+$('#maxTokens').value}}
-async function fetchJson(url,opts={}){const r=await fetch(url,opts);const text=await r.text();if(!r.ok)throw Error(`${r.status} ${r.statusText}: ${text.slice(0,1000)}`);try{return JSON.parse(text)}catch{return{text}}}
-async function discoverModels(){const c=currentConfig();setState('Discovering models','warn');let data,models=[];if(c.kind==='ollama'){data=await fetchJson(c.base+'/api/tags');models=(data.models||[]).map(x=>x.name)}else if(c.kind==='gemini'){data=await fetchJson(`${c.base}/models?key=${encodeURIComponent(c.key)}`);models=(data.models||[]).map(x=>x.name.replace(/^models\//,''))}else{data=await fetchJson(c.base+'/models',{headers:{Authorization:`Bearer ${c.key}`}});models=(data.data||[]).map(x=>x.id)}profiles[c.id]={...(profiles[c.id]||{}),discovered:models};localStorage.setItem('appTesterProfiles',JSON.stringify(profiles));fillModels(c.id);tlog(`Discovered ${models.length} model(s).`,'ok');setState('Idle','good')}
-function buildContext(prompt){let context='';if($('#includeSource').checked)context+=`\nCURRENT SOURCE:\n${$('#htmlSource').value.slice(0,50000)}`;if($('#includeDom').checked)context+=`\nCURRENT PREVIEW SUMMARY:\n${JSON.stringify(frameSummary(),null,2)}`;return prompt+context+`\n\nAvailable tool-call format:\n\`\`\`tool\n{"command":"query body"}\n\`\`\`\nYou may use one tool per turn. Safe commands: query, inspect, click, type, text, js-read, run-tests, source. Write actions replace-source and shell require user approval. Return DONE when the goal is complete.`}
-async function callModel(messages){const c=currentConfig();aiController=new AbortController();$('#stopAiBtn').disabled=false;setState('Model running','warn');updateModelBadge();let result='';
- if(c.kind==='cli'){const prompt=messages.map(m=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n');const data=await callCliPrompt(prompt,c);result=data.output||data.text||JSON.stringify(data)}
- else if(c.kind==='anthropic'){const body={model:c.model,max_tokens:c.maxTokens,temperature:c.temperature,system:$('#systemPrompt').value,messages:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))};const headers={'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};const url=c.transport==='proxy'?c.base+'/anthropic/v1/messages':c.base+'/messages';const data=await fetchJson(url,{method:'POST',headers,body:JSON.stringify(body),signal:aiController.signal});result=(data.content||[]).map(x=>x.text||'').join('')}
- else if(c.kind==='gemini'){const body={systemInstruction:{parts:[{text:$('#systemPrompt').value}]},contents:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{temperature:c.temperature,maxOutputTokens:c.maxTokens}};const url=c.transport==='proxy'?`${c.base}/gemini/models/${c.model}:generateContent`:`${c.base}/models/${c.model}:generateContent?key=${encodeURIComponent(c.key)}`;const data=await fetchJson(url,{method:'POST',headers:{'content-type':'application/json',...(c.transport==='proxy'?{'x-api-key':c.key}:{})},body:JSON.stringify(body),signal:aiController.signal});result=(data.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')}
- else if(c.kind==='ollama'){const body={model:c.model,messages:[{role:'system',content:$('#systemPrompt').value},...messages],stream:false,options:{temperature:c.temperature,num_predict:c.maxTokens}};const data=await fetchJson(c.base+'/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:aiController.signal});result=data.message?.content||''}
- else {const body={model:c.model,messages:[{role:'system',content:$('#systemPrompt').value},...messages],temperature:c.temperature,max_tokens:c.maxTokens};const url=c.transport==='proxy'?c.base+'/v1/chat/completions':c.base+'/chat/completions';const headers={'content-type':'application/json',Authorization:`Bearer ${c.key}`};if(c.org)headers['OpenAI-Organization']=c.org;const data=await fetchJson(url,{method:'POST',headers,body:JSON.stringify(body),signal:aiController.signal});result=data.choices?.[0]?.message?.content||data.output_text||''}
- $('#stopAiBtn').disabled=true;aiController=null;setState('Idle','good');return result}
-function addChat(role,text){const d=document.createElement('div');d.className='bubble '+role;d.textContent=text;$('#chat').appendChild(d);d.scrollIntoView({block:'end'});if($('#persistChat').checked)localStorage.setItem('appTesterChat',JSON.stringify(conversation))}
-async function askModel(prompt=$('#aiPrompt').value){if(!prompt.trim())throw Error('Enter a prompt.');conversation.push({role:'user',content:buildContext(prompt)});addChat('user',prompt);const out=await callModel(conversation);conversation.push({role:'assistant',content:out});addChat('assistant',out);tlog('[AI] '+out,'ai');return out}
-function parseTool(text){const m=text.match(/```tool\s*([\s\S]*?)```/i);if(!m)return null;try{return JSON.parse(m[1])}catch(e){throw Error('Invalid tool JSON: '+e.message)}}
-const safePrefixes=['query ','inspect ','click ','type ','text ','js-read ','run-tests','source','dom-summary','reload'];
-function needsApproval(command){return !safePrefixes.some(p=>command===p||command.startsWith(p))}
-function requestApproval(command){return new Promise(resolve=>{pendingApproval={command,resolve};$('#approvalText').textContent=command;$('#approvalModal').classList.add('show')})}
-async function executeTool(command,fromAgent=false){if(fromAgent&&needsApproval(command)){if(!$('#autoSafe').checked||needsApproval(command)){const ok=await requestApproval(command);if(!ok){audit(command,'DENIED');return 'DENIED by user'}}}const r=await exec(command,true);audit(command,String(r).slice(0,300));return r}
-async function startAgent(goal=$('#aiPrompt').value){if(agentRunning)throw Error('Agent already running.');if(!goal.trim())throw Error('Enter an agent goal.');agentRunning=true;$('#stopAiBtn').disabled=false;setState('Agent running','warn');conversation.push({role:'user',content:buildContext(goal)});addChat('user','AGENT GOAL: '+goal);const max=Math.max(1,+$('#maxTurns').value||12);try{for(let turn=1;turn<=max&&agentRunning;turn++){tlog(`[agent] turn ${turn}/${max}`,'ai');const out=await callModel(conversation);conversation.push({role:'assistant',content:out});addChat('assistant',out);if(/\bDONE\b/i.test(out)&&!parseTool(out)){tlog('Agent declared completion.','ok');break}const tool=parseTool(out);if(!tool?.command){conversation.push({role:'user',content:'Continue toward the goal. Use a tool call if action is needed, or say DONE with a final summary.'});continue}const result=await executeTool(tool.command,true);addChat('tool',`$ ${tool.command}\n${result}`);conversation.push({role:'user',content:`Tool result:\n${result}\nContinue toward the goal. Re-inspect after changes. Say DONE only when validated.`})}}catch(e){if(e.name!=='AbortError'){addChat('tool','ERROR: '+e.message);tlog(e.message,'err')}}finally{agentRunning=false;$('#stopAiBtn').disabled=true;aiController=null;setState('Idle','good')}}
-function stopAi(){agentRunning=false;aiController?.abort();aiController=null;$('#stopAiBtn').disabled=true;setState('Stopped','bad');tlog('AI/agent stopped.','warn')}
-async function callCliPrompt(prompt,c=currentConfig()){const url=$('#bridgeUrl').value.replace(/\/$/,'')+'/run';const template=$('#cliTemplate').value;const command=template.replace('{{prompt}}',JSON.stringify(prompt));return await fetchJson(url,{method:'POST',headers:{'content-type':'application/json','x-bridge-token':$('#bridgeToken').value},body:JSON.stringify({command}),signal:aiController?.signal})}
-async function shell(command){const ok=await requestApproval('shell '+command);if(!ok)return'DENIED';const data=await fetchJson($('#bridgeUrl').value.replace(/\/$/,'')+'/run',{method:'POST',headers:{'content-type':'application/json','x-bridge-token':$('#bridgeToken').value},body:JSON.stringify({command})});return data.output||JSON.stringify(data)}
-async function exec(raw,internal=false){raw=String(raw||'').trim();if(!raw)return'';if(!internal)tlog('$ '+raw,'cmd');const [cmd,...rest]=raw.split(' '),arg=rest.join(' ');let out='';try{switch(cmd){
-case'help':$('#helpModal').classList.add('show');out='Help opened.';break;
-case'clear':term.innerHTML='';return'';
-case'load':loadHtml();out='Preview loaded.';break;
-case'url':openUrl(arg);out='URL opened.';break;
-case'reload':mode==='html'?loadHtml(frame.srcdoc||$('#htmlSource').value):frame.contentWindow.location.reload();out='Reloaded.';break;
+function busy(s){setState(s,'warn');$('#stopAiBtn').disabled=false;$('#mStop').hidden=false}
+function idle(s='Idle',type='good'){setState(s,type);$('#stopAiBtn').disabled=true;$('#mStop').hidden=true}
+function selectPane(id){$$('.tab').forEach(x=>{const on=x.dataset.pane===id;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;if(on)x.scrollIntoView?.({block:'nearest',inline:'nearest'})});$$('.pane').forEach(x=>x.classList.toggle('active',x.id==='pane-'+id))}
+let modalReturn=null;
+function openModal(id){modalReturn=document.activeElement;$(id).classList.add('show');$(id).querySelector('button')?.focus()}
+function closeModal(m){if(!m.classList.contains('show'))return;if(m.id==='approvalModal'){answerApproval(false);return}m.classList.remove('show');modalReturn?.focus?.()}
+
+/* ============ PREVIEW ============ */
+function doc(){let d=null;try{d=frame.contentDocument}catch{}if(!d)throw Error('Preview DOM is cross-origin or restricted. Use inline HTML or a same-origin local URL.');return d}
+function win(){doc();return frame.contentWindow}
+/* Runs before the app's own scripts, on the same line, so early errors are caught and line numbers stay right. */
+const PROBE='<script>(function(){var s=document.currentScript;try{parent.__studioProbe(window)}catch(e){}if(s)s.remove()})()<\/script>';
+function withProbe(src){const m=src.match(/<head(\s[^>]*)?>/i)||src.match(/<html(\s[^>]*)?>/i)||src.match(/<!doctype[^>]*>/i);if(!m)return PROBE+src;const at=m.index+m[0].length;return src.slice(0,at)+PROBE+src.slice(at)}
+function nextLoad(ms=8000){return new Promise(r=>{const done=()=>{clearTimeout(t);frame.removeEventListener('load',done);r()},t=setTimeout(done,ms);frame.addEventListener('load',done)})}
+function resetErrors(){runtimeErrors=0;appErrors=[];renderErrors()}
+function loadHtml(src=$('#htmlSource').value){mode='html';lastHtml=src;resetErrors();const p=nextLoad();frame.srcdoc=withProbe(src);$('#address').value='inline://'+$('#projectName').value;if(!agentRunning)setState('Loading');return p}
+function openUrl(url=$('#urlInput').value){url=String(url).trim();if(!url)throw Error('Enter a web address.');if(!/^[a-z][\w+.-]*:\/\//i.test(url)&&!/^(about|javascript|data|blob|file):/i.test(url))url=(/^(localhost|127\.|\[::1\])/i.test(url)?'http://':'https://')+url.replace(/^\/+/,'');if(!/^https?:\/\//i.test(url))throw Error('Only http and https addresses can be opened.');mode='url';resetErrors();const p=nextLoad();frame.removeAttribute('srcdoc');frame.src=url;$('#address').value=url;if(!agentRunning)setState('Loading');return p}
+function reload(){if(mode==='html')return loadHtml(lastHtml||$('#htmlSource').value);resetErrors();const p=nextLoad();try{frame.contentWindow.location.reload()}catch{frame.src=frame.src}return p}
+function show(a){if(typeof a==='string')return a;if(a instanceof Error||(a&&a.stack&&a.message))return a.message;try{const s=JSON.stringify(a);return s===undefined?String(a):s.slice(0,2000)}catch{return String(a)}}
+function recordError(msg){runtimeErrors++;appErrors.push({at:Date.now(),message:String(msg).slice(0,1000)});if(appErrors.length>50)appErrors.shift();tlog('[app error] '+msg,'err');renderErrors()}
+let errorFrame=0;
+function renderErrors(){if(errorFrame)return;errorFrame=requestAnimationFrame(()=>{errorFrame=0;$('#errorCount').textContent=runtimeErrors;$('#mErrors').textContent=runtimeErrors>99?'99+':runtimeErrors||'';$('#errorList').textContent=appErrors.length?appErrors.slice(-20).map(e=>new Date(e.at).toLocaleTimeString()+'  '+e.message).join('\n'):'No runtime errors since the last load.'})}
+function hookWindow(w){if(w.__studioHooked)return;try{Object.defineProperty(w,'__studioHooked',{value:true})}catch{w.__studioHooked=true}
+ w.addEventListener('error',e=>{if(e.target&&e.target!==w&&e.target.tagName){tlog('[app] Could not load '+(e.target.src||e.target.href||e.target.tagName.toLowerCase()),'warn');return}recordError(/^Script error\.?$/.test(e.message)?'Script error. Safari hides the details here; Chrome shows them.':(e.message||'Error')+(e.lineno?` (line ${e.lineno})`:''))},true);
+ w.addEventListener('unhandledrejection',e=>recordError('Unhandled promise rejection: '+show(e.reason)));
+ for(const[name,type]of[['log','muted'],['info','muted'],['warn','warn'],['error','err']]){const real=w.console[name]?.bind(w.console);w.console[name]=(...a)=>{real?.(...a);const line=a.map(show).join(' ');if(name==='error')recordError(line);else tlog('[app] '+line,type)}}}
+window.__studioProbe=w=>{if(w===frame.contentWindow)hookWindow(w)};
+function attachFrame(){if(!agentRunning&&!aiController)setState('Ready','good');try{const d=doc();hookWindow(win());$('#elementCount').textContent=d.querySelectorAll('*').length}catch{if(!agentRunning&&!aiController)setState('Loaded restricted','warn')}renderErrors()}
+function frameSummary(){try{const d=doc(),w=win(),field=e=>({tag:e.tagName,id:e.id,name:e.name,type:e.type,placeholder:e.placeholder||undefined});return{title:d.title,url:frame.src||'inline',viewport:`${w.innerWidth}x${w.innerHeight}`,elements:d.querySelectorAll('*').length,text:(d.body?.innerText??d.body?.textContent??'').slice(0,4000),forms:[...d.forms].map(f=>({action:f.action,fields:[...f.elements].map(field)})),fields:[...d.querySelectorAll('input,select,textarea')].filter(e=>!e.form).slice(0,50).map(field),buttons:[...d.querySelectorAll('button,a,input[type=submit]')].slice(0,50).map(e=>({tag:e.tagName,id:e.id,text:(e.innerText||e.textContent||e.value||'').slice(0,100)})),recentErrors:appErrors.slice(-8).map(e=>e.message)}}catch(e){return{error:e.message}}}
+const DEVICES={phone:{w:402,name:'Phone 390'},tablet:{w:768,name:'Tablet 768'},laptop:{w:1280,name:'Laptop 1280'}};
+function fitDevice(){const box=$('.viewport'),d=$('#device'),type=$('#deviceSelect').value,pad=small.matches?0:28,W=box.clientWidth-pad,H=box.clientHeight-pad;if(W<50||H<50)return;let z=+$('#zoomSelect').value||1;const size=DEVICES[type];if(size)z=Math.min(z,W/size.w);d.className='device '+type;d.style.width=(size?size.w:W/z)+'px';d.style.height=H/z+'px';d.style.transform=z===1?'':`scale(${z})`;d.style.transformOrigin='top center';$('#viewportStatus').textContent=(size?size.name:'Full width '+Math.round(W/z))+(z===1?'':' · '+Math.round(z*100)+'%')}
+
+/* ============ PROJECT: current work, saved projects, draft ============ */
+const sample={html:$('#htmlSource').value,tests:$('#testSource').value,name:$('#projectName').value};
+let draftTimer=0;
+const project=()=>({name:$('#projectName').value,html:$('#htmlSource').value,tests:$('#testSource').value});
+function saveDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(flushDraft,500)}
+function flushDraft(){clearTimeout(draftTimer);draftTimer=0;store.set('appTesterDraft',{...project(),at:Date.now()})}
+function setProject(p){if(p.name!=null)$('#projectName').value=p.name;if(p.html!=null)$('#htmlSource').value=p.html;if(p.tests!=null)$('#testSource').value=p.tests;flushDraft();return loadHtml()}
+/* Before anything replaces the editor, keep what was there. */
+function keepCurrent(label){const now=project();if(now.html===sample.html&&now.tests===sample.tests)return;if(snapshots.some(s=>s.html===now.html&&s.tests===now.tests))return;takeSnapshot(label)}
+function savedNames(){return store.keys('appProject:').map(k=>k.slice(11)).sort((a,b)=>a.localeCompare(b))}
+function renderProjects(){const s=$('#savedProjects'),names=savedNames();s.innerHTML=`<option value="">${names.length?'Open a saved project…':'No saved projects yet'}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');s.disabled=!names.length}
+function saveProject(){const p=project(),name=p.name.trim();if(!name)throw Error('Give the project a name first.');if(!store.set('appProject:'+name,{html:p.html,tests:p.tests}))throw Error('This browser has no room left to save. Delete some snapshots in History, or use Export.');renderProjects();return'Saved locally.'}
+async function openProject(name){const p=store.get('appProject:'+name,null);if(!p)throw Error('No saved project called '+name+'.');keepCurrent('auto (before opening '+name+')');await setProject({name,...p});return'Opened '+name+'.'}
+function deleteProject(name){const p=store.get('appProject:'+name,null);if(!p)throw Error('Choose a saved project first.');store.del('appProject:'+name);renderProjects();toast('Deleted '+name+'.','',{label:'Undo',run:()=>{store.set('appProject:'+name,p);renderProjects()}})}
+async function openFile(f){const text=await f.text();if(/\.json$/i.test(f.name)){let d;try{d=JSON.parse(text)}catch{throw Error(f.name+' is not a readable project file.')}if(typeof d.html!=='string')throw Error(f.name+' has no app source in it.');keepCurrent('auto (before import)');return setProject({name:f.name.replace(/\.json$/i,''),html:d.html,tests:typeof d.tests==='string'?d.tests:undefined})}keepCurrent('auto (before import)');return setProject({name:f.name.replace(/\.html?$/i,''),html:text})}
+
+/* ============ PROVIDERS ============ */
+const trimUrl=u=>String(u||'').trim().replace(/\/+$/,'');
+const bridgeBase=()=>trimUrl($('#bridgeUrl').value);
+function fillProviders(){const ps=$('#providerSelect'),pr=$('#profileSelect');ps.innerHTML=Object.entries(providers).map(([id,p])=>`<option value="${id}">${esc(p.name)}</option>`).join('');pr.innerHTML=ps.innerHTML;$('#backupProvider').innerHTML='<option value="">Off: stop and show the error</option>'+ps.innerHTML;const last=store.get('appTesterLastProvider','openai');loadProvider(providers[last]?last:'openai')}
+/* "Local proxy" used to be the default with the provider's own address, which could never work; those profiles now go direct. */
+function realTransport(id,transport,base){return transport==='proxy'&&trimUrl(base)===trimUrl(providers[id].base)?'direct':transport}
+function loadProvider(id){const p=providers[id],saved=profiles[id]||{},base=saved.base||p.base;$('#providerSelect').value=id;$('#profileSelect').value=id;$('#transport').value=realTransport(id,saved.transport||(id==='ollama'?'ollama':id==='cli'?'cli':'direct'),base);$('#baseUrl').value=base;$('#apiKey').value=secret.get('key:'+id)||saved.key||'';$('#persistKeys').checked=!!saved.key;$('#orgHeader').value=saved.org||'';fillModels(id);const known=[...$('#modelSelect').options].some(o=>o.value===saved.model);$('#customModel').value=saved.model&&!known?saved.model:'';updateModelBadge();store.set('appTesterLastProvider',id)}
+function modelsOf(id){return[...new Set([...(providers[id].models||[]),...(profiles[id]?.discovered||[])])]}
+function fillModels(id,keep){const models=modelsOf(id),s=$('#modelSelect');s.innerHTML=models.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');const want=keep||profiles[id]?.model;if(want&&models.includes(want))s.value=want}
+function updateModelBadge(){const txt=$('#providerSelect').selectedOptions[0]?.text+' / '+($('#customModel').value.trim()||$('#modelSelect').value);$('#activeModelBadge').textContent=txt;$('#modelStatus').textContent=txt}
+function saveProfile(){const id=$('#profileSelect').value,key=$('#apiKey').value.trim();profiles[id]={...(profiles[id]||{}),transport:$('#transport').value,base:$('#baseUrl').value.trim(),model:$('#customModel').value.trim()||$('#modelSelect').value,org:$('#orgHeader').value.trim()};secret.set('key:'+id,key);if($('#persistKeys').checked)profiles[id].key=key;else delete profiles[id].key;const ok=store.set('appTesterProfiles',profiles);loadProvider(id);if(!ok)throw Error('This browser would not save the profile. It works until you close the page.');tlog('Provider profile saved.','ok');toast('Profile saved.','good')}
+/* No id: what the form shows. With an id: that provider's saved profile, for the backup. */
+function currentConfig(id){const live=!id;id=id||$('#providerSelect').value;const p=providers[id],prof=profiles[id]||{},base=trimUrl((live&&$('#baseUrl').value)||prof.base||p.base);return{id,name:p.name,kind:p.kind,transport:realTransport(id,live?$('#transport').value:prof.transport||'direct',base),base,key:((live&&$('#apiKey').value)||secret.get('key:'+id)||prof.key||'').trim(),model:live?$('#customModel').value.trim()||$('#modelSelect').value:prof.model||modelsOf(id)[0],org:live?$('#orgHeader').value.trim():prof.org||'',temperature:+$('#temperature').value,maxTokens:+$('#maxTokens').value||4096}}
+const viaBridge=c=>c.transport==='proxy'&&c.base===bridgeBase();
+function authHeaders(c){const h={};if(c.kind==='anthropic'){if(c.key)h['x-api-key']=c.key;h['anthropic-version']='2023-06-01';h['anthropic-dangerous-direct-browser-access']='true'}else if(c.kind==='gemini'){if(c.key)h[c.transport==='proxy'?'x-api-key':'x-goog-api-key']=c.key}else if(c.kind==='openai'){if(c.key)h.Authorization='Bearer '+c.key;if(c.org)h['OpenAI-Organization']=c.org}if(viaBridge(c)){h['x-bridge-token']=$('#bridgeToken').value;if(c.kind==='openai')h['x-upstream-base']=providers[c.id].base}return h}
+function endpoint(c,path){if(c.transport!=='proxy'||c.kind==='ollama')return c.base+path;if(c.kind==='anthropic')return c.base+'/anthropic/v1'+path;if(c.kind==='gemini')return c.base+'/gemini'+path;return c.base+(/\/v\d+$/.test(c.base)?'':'/v1')+path}
+function needKey(c){if(NEEDS_KEY.includes(c.id)&&c.transport==='direct'&&c.base===trimUrl(providers[c.id].base)&&!c.key)throw Error(`Add your ${c.name} API key in Providers first.`)}
+
+class ApiError extends Error{constructor(message,status,extra={}){super(message);this.name='ApiError';this.status=status;Object.assign(this,extra)}}
+function detail(text){try{const d=JSON.parse(text),e=Array.isArray(d)?d[0]?.error:d.error;return String(e?.message||e||d.message||text)}catch{return text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}}
+function explain(status,text,where){const d=detail(text||'').trim().slice(0,600),lead={400:'The provider did not accept the request',401:'The API key was refused',403:'This key is not allowed to do that',404:'Nothing answers at that address, or the model name is wrong',413:'The request is too large',429:/quota|billing|credit|balance/i.test(d)?'The account is out of credit or quota':'Too many requests right now'}[status]||(status>=500?'The provider is having trouble':'The request failed');return`${lead} (${status}, ${where})${d?': '+d:'.'}`}
+const host=u=>{try{return new URL(u).host}catch{return u}};
+function unreachable(url,c){let why='Check the address and your connection.';if(c?.kind==='ollama')why=`Is Ollama running? It must also allow this page: start it with OLLAMA_ORIGINS=${location.origin}`;else if(/^(127\.|localhost)/.test(host(url)))why='Is the local server running, and does it allow requests from this page?';else if(c)why='Check your connection. If it is fine, this provider blocks calls from web pages: choose Local proxy in Providers to go through the bridge on your computer.';return new ApiError(`Could not reach ${host(url)}. ${why}`,0,{retry:true})}
+function retryAfter(r){const v=r.headers.get('retry-after');if(!v)return 0;const n=+v;return Math.max(0,Number.isFinite(n)?n*1000:Date.parse(v)-Date.now())||0}
+/* One fetch with a limit on silence: the clock restarts whenever data arrives. */
+async function request(url,opts={},{c,signal,quiet=60000,read}={}){const ctl=new AbortController();let slow=false,timer=0;const touch=()=>{clearTimeout(timer);timer=setTimeout(()=>{slow=true;ctl.abort()},quiet)};const stop=()=>ctl.abort();if(signal?.aborted)throw new DOMException('Stopped','AbortError');signal?.addEventListener('abort',stop);touch();
+ try{let r;try{r=await fetch(url,{...opts,signal:ctl.signal})}catch(e){if(ctl.signal.aborted)throw e;throw unreachable(url,c)}touch();
+  if(!r.ok){const text=await r.text().catch(()=>''),wait=retryAfter(r),broke=r.status===429&&/insufficient_quota|billing|credit balance/i.test(text);throw new ApiError(explain(r.status,text,host(url)),r.status,{wait,raw:text,retry:!broke&&[408,429,500,502,503,504,529].includes(r.status)})}
+  try{return await read(r,touch)}catch(e){if(e instanceof ApiError||ctl.signal.aborted)throw e;throw new ApiError(`The connection to ${host(url)} dropped before the reply was complete.`,0,{retry:true})}}
+ catch(e){if(slow)throw new ApiError(`${host(url)} sent nothing for ${Math.round(quiet/1000)} seconds.`,0,{retry:false});if(signal?.aborted)throw new DOMException('Stopped','AbortError');throw e}
+ finally{clearTimeout(timer);signal?.removeEventListener('abort',stop)}}
+async function fetchJson(url,opts={},extra={}){return request(url,opts,{quiet:20000,signal:opts.signal,...extra,read:async r=>{const text=await r.text();try{return JSON.parse(text)}catch{return{text}}}})}
+async function discoverModels(){const c=currentConfig();if(c.kind==='cli')throw Error('CLI tools choose their own models. Type the one you want under Custom model ID.');needKey(c);setState('Discovering models','warn');try{let models;if(c.kind==='ollama'){const d=await fetchJson(c.base+'/api/tags',{},{c});models=(d.models||[]).map(x=>x.name)}else{const d=await fetchJson(endpoint(c,'/models')+(c.kind==='anthropic'?'?limit=100':c.kind==='gemini'?'?pageSize=200':''),{headers:authHeaders(c)},{c});models=c.kind==='gemini'?(d.models||[]).filter(x=>!x.supportedGenerationMethods||x.supportedGenerationMethods.includes('generateContent')).map(x=>x.name.replace(/^models\//,'')):(d.data||[]).map(x=>x.id)}models=models.filter(Boolean);if(!models.length)throw Error(`${host(c.base)} answered but listed no models.`);profiles[c.id]={...(profiles[c.id]||{}),discovered:models};store.set('appTesterProfiles',profiles);fillModels(c.id,$('#modelSelect').value);updateModelBadge();const msg=`Discovered ${models.length} model(s).`;$('#providerStatus').textContent=msg;tlog(msg,'ok');return msg}finally{idle()}}
+
+/* What a provider turned down once (temperature, a token setting, streaming) is left out from then on. */
+const quirks={};
+const quirkOf=c=>quirks[c.base+'|'+c.model]??={tokens:/(^|\.)openai\.com$/.test(host(c.base))||providers[c.id].base.includes('api.openai.com')?'max_completion_tokens':'max_tokens'};
+function adapt(e,q,c){if(e.status!==400&&e.status!==422)return'';const t=detail(e.raw||'');if(!q.noTemp&&/temperature/i.test(t)){q.noTemp=true;return`${c.model} sets its own temperature, so that setting is left out.`}if(c.kind==='openai'&&!q.flipped&&/max_(completion_)?tokens/.test(t)&&/unsupported|not supported|instead|unrecognized|unknown|extra/i.test(t)){q.flipped=true;q.tokens=q.tokens==='max_tokens'?'max_completion_tokens':'max_tokens';return'Switched to the token setting this model expects.'}if(!q.noStream&&/stream/i.test(t)){q.noStream=true;return'This model does not stream, so its reply arrives in one piece.'}return''}
+function buildRequest(c,messages,q){const system=$('#systemPrompt').value,turns=messages.filter(m=>m.role!=='system'),stream=!q.noStream,temp=q.noTemp?{}:{temperature:c.temperature};let path,body;
+ if(c.kind==='anthropic'){path='/messages';body={model:c.model,max_tokens:c.maxTokens,...temp,system,messages:turns.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content})),stream}}
+ else if(c.kind==='gemini'){path=`/models/${c.model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;body={systemInstruction:{parts:[{text:system}]},contents:turns.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{...temp,maxOutputTokens:c.maxTokens}}}
+ else if(c.kind==='ollama'){path='/api/chat';body={model:c.model,messages:[{role:'system',content:system},...turns.map(({role,content})=>({role,content}))],stream,options:{...temp,num_predict:c.maxTokens}}}
+ else{path='/chat/completions';body={model:c.model,messages:[{role:'system',content:system},...turns.map(({role,content})=>({role,content}))],...temp,[q.tokens]:c.maxTokens,stream}}
+ return{url:endpoint(c,path),opts:{method:'POST',headers:{'content-type':'application/json',...authHeaders(c)},body:JSON.stringify(body)}}}
+/* Reads one JSON object, whole reply or stream piece, from any of the supported providers. */
+function readPiece(c,d){if(d.error){const e=d.error,status=+(e.code||e.status)||(/overload/i.test(e.type||'')?529:/rate/i.test(e.type||'')?429:500);throw new ApiError(explain(status,JSON.stringify(d),host(c.base)),status,{retry:status>=429})}
+ if(c.kind==='anthropic'){if(d.type==='content_block_delta')return{text:d.delta?.text||''};if(d.type==='message_delta')return{end:d.delta?.stop_reason};if(d.content)return{text:d.content.map(x=>x.text||'').join(''),end:d.stop_reason};return{}}
+ if(c.kind==='gemini'){const k=d.candidates?.[0];return{text:(k?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''),end:k?.finishReason||(d.promptFeedback?.blockReason&&'blocked: '+d.promptFeedback.blockReason)}}
+ if(c.kind==='ollama')return{text:d.message?.content||'',end:d.done?d.done_reason||'stop':undefined};
+ const k=d.choices?.[0],v=k?.delta?.content??k?.message?.content??d.output_text??'';return{text:Array.isArray(v)?v.map(x=>x.text||'').join(''):v||'',end:k?.finish_reason}}
+async function readReply(r,c,onText,touch){const type=r.headers.get('content-type')||'',sse=/event-stream/.test(type),lines=/ndjson/.test(type);let text='',end;const take=d=>{const p=readPiece(c,d);if(p.text){text+=p.text;onText?.(text)}if(p.end)end=p.end};
+ if(!r.body||!(sse||lines)){const raw=await r.text();let d;try{d=JSON.parse(raw)}catch{throw new ApiError(`${host(c.base)} answered with a web page or plain text, not a model reply. Check the base URL.`,0,{retry:false})}take(d);return{text,end}}
+ const reader=r.body.getReader(),dec=new TextDecoder();let buf='';const line=s=>{s=s.trim();if(sse){if(!s.startsWith('data:'))return;s=s.slice(5).trim()}if(!s)return;if(s==='[DONE]'){end??='stop';return}let d;try{d=JSON.parse(s)}catch{return}take(d)};
+ for(;;){const{done,value}=await reader.read();if(done)break;touch();buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){line(buf.slice(0,i));buf=buf.slice(i+1)}}line(buf+dec.decode());return{text,end:end||'dropped'}}
+let lastReply={cut:false};
+const MAX_TRIES=4;
+async function pause(ms,signal){return new Promise((res,rej)=>{const t=setTimeout(()=>{signal?.removeEventListener('abort',no);res()},ms),no=()=>{clearTimeout(t);rej(new DOMException('Stopped','AbortError'))};signal?.addEventListener('abort',no,{once:true})})}
+async function askProvider(c,messages,signal,onText){needKey(c);if(c.kind==='cli'){const data=await callCliPrompt('SYSTEM: '+$('#systemPrompt').value+'\n\n'+messages.map(m=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n'),c,signal);return{text:data.output||data.text||(data.error?'':JSON.stringify(data)),end:'stop'}}
+ const q=quirkOf(c);let drops=0;
+ for(let attempt=1;;){const{url,opts}=buildRequest(c,messages,q);try{return await request(url,opts,{c,signal,quiet:c.kind==='ollama'||c.transport==='proxy'?300000:120000,read:(r,touch)=>readReply(r,c,onText,touch)})}
+  catch(e){if(e.name==='AbortError'||signal.aborted)throw e;const change=adapt(e,q,c);if(change){tlog(change,'muted');continue}
+   if(!e.retry||attempt>=MAX_TRIES||(e.status===0&&++drops>1)||e.wait>60000)throw e;
+   const ms=Math.max(e.wait||0,1000*2**(attempt-1)*(.8+Math.random()*.4));attempt++;tlog(`${e.message} Trying again in ${Math.max(1,Math.round(ms/1000))}s (${attempt} of ${MAX_TRIES}).`,'warn');setState(`Waiting to retry (${attempt}/${MAX_TRIES})`,'warn');onText?.('');await pause(ms,signal);setState(agentRunning?'Agent running':'Model running','warn')}}}
+async function callModel(messages,onText){const c=currentConfig(),ctl=aiController=new AbortController();busy(agentRunning?'Agent running':'Model running');updateModelBadge();let end='Idle',type='good';
+ try{const sent=forModel(messages);let out;try{out=await askProvider(c,sent,ctl.signal,onText)}catch(e){const b=$('#backupProvider').value;if(e.name==='AbortError'||!b||b===c.id||!(e.retry||e.status===0||e.status===429))throw e;const bc=currentConfig(b);tlog(`${c.name} failed: ${e.message}\nYou allowed a backup, so ${bc.name} (${bc.model}) answers this one.`,'warn');toast(`${c.name} failed. ${bc.name} is answering.`);onText?.('');out=await askProvider(bc,sent,ctl.signal,onText)}
+  lastReply={cut:/^(length|max_tokens|MAX_TOKENS)$/.test(out.end||''),dropped:out.end==='dropped'};
+  if(!out.text.trim())throw Error(lastReply.cut?'The model used its whole output limit before answering. Raise Max output tokens.':`The model returned an empty reply${out.end&&!/^(stop|end_turn|STOP)$/.test(out.end)?' ('+out.end+')':''}.`);
+  if(lastReply.cut)tlog(`The reply was cut off at the output limit (${c.maxTokens} tokens). Raise Max output tokens if something is missing.`,'warn');
+  return out.text}
+ catch(e){end=e.name==='AbortError'?'Stopped':'Failed';type='bad';throw e}
+ finally{if(aiController===ctl)aiController=null;if(!agentRunning)idle(end,type)}}
+
+/* ============ WHAT THE MODEL IS SENT ============ */
+const SRC_LIMIT=50000,SRC_MARK='\nCURRENT SOURCE',SUM_MARK='\nCURRENT PREVIEW SUMMARY:\n',TOOLS_MARK='\n\nAvailable tool-call format:';
+const TOOL_GUIDE=`${TOOLS_MARK}
+\`\`\`tool
+{"command":"query body"}
+\`\`\`
+You may use one tool per turn.
+Safe commands: query <css>, inspect <css>, click <css>, type <css> <text>, text <css>, js-read <expression>, source [offset], dom-summary, errors, check, run-tests, reload.
+Changes the user approves:
+- Small edit, preferred: {"command":"edit-source","edits":[{"find":"exact text that occurs once","replace":"new text"}]}
+- Whole file: {"command":"replace-source"} followed right after the tool block by one \`\`\`html block with the complete file.
+- Test suite: {"command":"write-tests"} followed right after by one \`\`\`js block using test(name, async () => {...}) with typeValue, clickElement, assertText, assertVisible, assertCount, waitFor, pressKey, assert, sleep, doc(), win().
+- shell <command> through the user's CLI bridge.
+Return DONE when the goal is complete.`;
+function buildContext(prompt){let context='';if($('#includeSource').checked){const src=$('#htmlSource').value;context+=src.length>SRC_LIMIT?`${SRC_MARK} (first ${SRC_LIMIT} of ${src.length} characters; read on with "source ${SRC_LIMIT}", and change it with edit-source only):\n${src.slice(0,SRC_LIMIT)}`:`${SRC_MARK}:\n${src}`}if($('#includeDom').checked)context+=SUM_MARK+JSON.stringify(frameSummary(),null,2);return prompt+context+TOOL_GUIDE}
+function bare(text){const at=[SRC_MARK,SUM_MARK,TOOLS_MARK].map(m=>text.indexOf(m)).filter(i=>i>=0);return at.length?text.slice(0,Math.min(...at)):text}
+/* Only the newest message carries the source, so a long chat doesn't pay for old copies again and again. */
+function forModel(messages){let last=-1;messages.forEach((m,i)=>{if(m.role==='user'&&m.content.includes(TOOLS_MARK))last=i});return messages.map((m,i)=>m.role==='user'&&i<last&&m.content.includes(TOOLS_MARK)?{role:m.role,content:bare(m.content)}:{role:m.role,content:m.content})}
+
+/* ============ CHAT ============ */
+function fillBubble(d,text){d.textContent='';text.split(/(```[\s\S]*?(?:```|$))/).forEach((part,i)=>{if(!part)return;if(i%2){const m=part.match(/^```([^\n`]*)\n?([\s\S]*?)(?:```)?$/),code=m?m[2]:part,n=code.split('\n').length;if(n>12||code.length>900){const x=el('details'),s=el('summary','',`${m?.[1].trim()||'code'}, ${plural(n,'line')}`);x.append(s,el('pre','',code));d.append(x)}else d.append(el('pre','',code))}else d.append(el('span','',i?part.replace(/^\n/,''):part))})}
+function addChat(role,text){const d=el('div','bubble '+role);fillBubble(d,text);$('#chat').appendChild(d);d.scrollIntoView?.({block:'nearest'});if($('#persistChat').checked&&!store.set('appTesterChat',conversation)){$('#persistChat').checked=false;savePrefs();toast('The chat is too big to keep in this browser, so saving it is now off.','bad')}return d}
+function liveBubble(){let d=null,next='',f=0;return{text(t){next=t;if(f)return;f=requestAnimationFrame(()=>{f=0;if(!next){d?.remove();d=null;return}if(!d){d=el('div','bubble assistant live');$('#chat').append(d)}d.textContent=next.length>4000?'… '+next.slice(-4000):next;const p=$('#pane-ai');if(p.scrollHeight-p.scrollTop-p.clientHeight<160)p.scrollTop=p.scrollHeight})},done(){cancelAnimationFrame(f);f=1;d?.remove()}}}
+async function ask(){const live=liveBubble();try{return await callModel(conversation,live.text)}finally{live.done()}}
+async function askModel(prompt=$('#aiPrompt').value){if(!prompt.trim())throw Error('Enter a prompt.');if(aiController||agentRunning)throw Error('The model is still working. Stop it first.');const shown=prompt.trim(),mine={role:'user',content:buildContext(prompt),show:shown};conversation.push(mine);addChat('user',shown);let out;try{out=await ask()}catch(e){conversation=conversation.filter(m=>m!==mine);addChat('tool',e.name==='AbortError'?'Stopped.':'ERROR: '+e.message);throw e}conversation.push({role:'assistant',content:out});addChat('assistant',out);tlog('[AI] '+out,'ai');return out}
+
+/* ============ AGENT ============ */
+function fenceAfter(text,from){const m=text.slice(from).match(/```([\w-]*)[^\n]*\n([\s\S]*?)(```|$)/);if(!m||!m[3])return null;return m[2].replace(/\n$/,'')}
+function parseTool(text){const m=text.match(/```tool\s*([\s\S]*?)```/i)||text.match(/```json\s*(\{\s*"command"[\s\S]*?\})\s*```/i);if(!m){if(/```tool/i.test(text))throw Error('Invalid tool JSON: the block was never closed.');return null}let t;try{t=JSON.parse(m[1])}catch(e){throw Error('Invalid tool JSON: '+e.message)}const name=String(t.command||'').trim();if(name==='replace-source'&&t.html==null){t.html=fenceAfter(text,m.index+m[0].length);if(t.html==null)throw Error('replace-source needs the complete file in one ```html block right after the tool block.')}if(name==='write-tests'&&t.tests==null){t.tests=fenceAfter(text,m.index+m[0].length);if(t.tests==null)throw Error('write-tests needs the script in one ```js block right after the tool block.')}return t}
+const safePrefixes=['query ','inspect ','click ','type ','text ','js-read ','run-tests','source','dom-summary','reload','errors','check'];
+/* The preview shares this page's origin, so "read" code could reach your keys. Only plain reads run unasked. */
+const READ_CALLS=new Set('querySelector querySelectorAll getElementById getElementsByClassName getElementsByTagName getComputedStyle getBoundingClientRect getAttribute hasAttribute getAttributeNames matches closest contains item toJSON from isArray map filter find findIndex some every includes indexOf startsWith endsWith slice substring split join trim toLowerCase toUpperCase toString toFixed stringify String Number Boolean parseInt parseFloat round floor ceil abs min max keys values entries concat flat at sort reverse'.split(' '));
+function plainRead(code){const c=code.replace(/'[^'\\\n]*'|"[^"\\\n]*"/g,'""').replace(/\[\.\.\./g,'(');
+ if(/[`\\;]|\/[*/]|\+\+|--|(^|[^=!<>])=(?![=>])|\[\s*[^\]\d\s]|[)\]]\s*(\?\.)?\s*\(/.test(c))return false;
+ if(/\b(parent|top|opener|frameElement|frames|self|globalThis|constructor|prototype|__proto__|localStorage|sessionStorage|indexedDB|cookie|Reflect|Function|eval|import|new|delete|function|void|throw|fetch|open|navigator|setTimeout|setInterval|write|writeln|postMessage)\b/.test(c))return false;
+ return[...c.matchAll(/([\w$]+)\s*(?:\?\.)?\s*\(/g)].every(m=>READ_CALLS.has(m[1]))}
+function needsApproval(command){if(command.startsWith('js-read '))return!plainRead(command.slice(8));return!safePrefixes.some(p=>command===p.trim()||command.startsWith(p.endsWith(' ')?p:p+' '))}
+function answerApproval(ok,all){const p=pendingApproval;pendingApproval=null;if(all)approveEdits=true;$('#approvalModal').classList.remove('show');p?.resolve(ok);modalReturn?.focus?.()}
+function requestApproval(command,{diff,edits}={}){if(pendingApproval)return Promise.reject(Error('Another action is waiting for your approval.'));if(edits&&approveEdits)return Promise.resolve(true);return new Promise(resolve=>{pendingApproval={command,resolve};$('#approvalText').textContent=command;const d=$('#approvalDiff');d.textContent='';d.hidden=!diff;if(diff)d.append(diff);$('#approveAllBtn').hidden=!edits||!agentRunning;openModal('#approvalModal')})}
+/* Line diff for approvals: common start and end are skipped, the middle is matched line by line. */
+/* Files written as one long line are split at tags and statements, or the diff would show nothing useful. */
+const splitLong=t=>t.split('\n').flatMap(l=>l.length>400?l.replace(/>(?=<)|[;{}](?=\S)/g,'$&\n').split('\n'):[l]);
+function lineDiff(a,b){a=splitLong(a);b=splitLong(b);let s=0,ea=a.length,eb=b.length;while(s<ea&&s<eb&&a[s]===b[s])s++;while(ea>s&&eb>s&&a[ea-1]===b[eb-1]){ea--;eb--}const A=a.slice(s,ea),B=b.slice(s,eb),out=a.slice(0,s).map(t=>[' ',t]);if(A.length*B.length>4e6){A.forEach(t=>out.push(['-',t]));B.forEach(t=>out.push(['+',t]))}else{const n=A.length,m=B.length,w=m+1,L=new Uint32Array((n+1)*w);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*w+j]=A[i]===B[j]?L[(i+1)*w+j+1]+1:Math.max(L[(i+1)*w+j],L[i*w+j+1]);let i=0,j=0;while(i<n||j<m)if(i<n&&j<m&&A[i]===B[j]){out.push([' ',A[i]]);i++;j++}else if(j>=m||(i<n&&L[(i+1)*w+j]>=L[i*w+j+1]))out.push(['-',A[i++]]);else out.push(['+',B[j++]])}a.slice(ea).forEach(t=>out.push([' ',t]));return{lines:out,added:out.filter(x=>x[0]==='+').length,removed:out.filter(x=>x[0]==='-').length}}
+function diffView(d){const f=document.createDocumentFragment(),keep=d.lines.map((_,i)=>d.lines.slice(Math.max(0,i-2),i+3).some(x=>x[0]!==' '));let gap=false,n=0;f.append(el('div','dsum',`${plural(d.added,'line')} added, ${d.removed} removed`));d.lines.forEach(([k,t],i)=>{if(!keep[i]){if(!gap)f.append(el('div','dgap','⋯'));gap=true;return}gap=false;if(++n>600){if(n===601)f.append(el('div','dgap','The rest is not shown here.'));return}f.append(el('div','d'+(k==='+'?'add':k==='-'?'del':'ctx'),k+' '+(t.length>600?t.slice(0,600)+' …':t)))});return f}
+async function afterChange(){await sleep(120);return runtimeErrors?`${plural(runtimeErrors,'runtime error')} after the reload:\n${appErrors.slice(-5).map(e=>'- '+e.message).join('\n')}`:'No runtime errors after the reload.'}
+async function changeSource(next,what,ask=true){const now=$('#htmlSource').value;if(next===now)return'Nothing changed: the new source is the same as the current one.';if(!next.trim())throw Error('The new source is empty.');const d=lineDiff(now,next);if(ask&&!await requestApproval(what+': '+$('#projectName').value,{diff:diffView(d),edits:true}))return'DENIED by user';takeSnapshot('auto (before '+what+')');$('#htmlSource').value=next;flushDraft();await loadHtml(next);return`Source replaced and preview reloaded (+${d.added} -${d.removed} lines). ${await afterChange()}`}
+function applyEdits(src,edits){if(!Array.isArray(edits)||!edits.length)throw Error('edit-source needs "edits":[{"find":"…","replace":"…"}].');edits.forEach((e,i)=>{const find=String(e.find??''),n=find?src.split(find).length-1:0,which=edits.length>1?`Edit ${i+1}: `:'';if(!find)throw Error(which+'"find" is empty.');if(n!==1)throw Error(`${which}"find" occurs ${n} times in the source, and it has to occur exactly once. Nothing was changed. ${n?'Include more of the text around it.':'Check it against the source command.'}`);src=src.replace(find,()=>String(e.replace??''))});return src}
+async function runTool(t){const command=String(t.command||'').trim(),name=command.split(/\s/)[0];let r;
+ const asked=async()=>$('#autoSafe').checked&&!needsApproval(command)||await requestApproval(command);
+ if(name==='edit-source')r=await changeSource(applyEdits($('#htmlSource').value,t.edits||(t.find!=null?[t]:null)),'edit-source');
+ else if(name==='replace-source')r=await changeSource(t.html!=null?String(t.html):decodeSource(command.slice(14).trim()),'replace-source');
+ else if(name==='write-tests'){const now=$('#testSource').value,next=String(t.tests);if(!await requestApproval('write-tests: '+$('#projectName').value,{diff:diffView(lineDiff(now,next)),edits:true}))r='DENIED by user';else{takeSnapshot('auto (before write-tests)');$('#testSource').value=next;flushDraft();r='Test suite saved. Run it with run-tests.'}}
+ else if(name==='agent'||name==='ai')throw Error('That command is not available to the agent.');
+ else if(!await asked())r='DENIED by user';
+ else r=name==='shell'?await shell(command.slice(6).trim(),true):await exec(command,true);
+ audit(name==='edit-source'?'edit-source ('+(t.edits?.length||1)+')':command.slice(0,500),/^DENIED/.test(r)?'DENIED':String(r).slice(0,300));return r}
+async function executeTool(command){return runTool(typeof command==='string'?{command}:command)}
+const saysDone=t=>/\bDONE\b/.test(t)||/(^|\n)\W*done\W*$/i.test(t.trim());
+const clip=(s,n=20000)=>s.length>n?s.slice(0,n)+`\n… (${s.length-n} more characters left out)`:s;
+async function startAgent(goal=$('#aiPrompt').value){if(agentRunning)throw Error('Agent already running.');if(aiController)throw Error('The model is still working. Stop it first.');if(!goal.trim())throw Error('Enter an agent goal.');
+ agentRunning=true;approveEdits=false;busy('Agent running');const first={role:'user',content:buildContext(goal),show:'AGENT GOAL: '+goal};conversation.push(first);addChat('user',first.show);
+ const max=Math.max(1,+$('#maxTurns').value||12);let why='',type='good',quiet=0,bad=0,seen='',same=0,turn=1;const tell=(content,show)=>conversation.push({role:'user',content,show:show||''});
+ try{for(;;turn++){if(!agentRunning){why='Stopped';break}if(turn>max){why=`Paused after ${max} turns`;type='warn';break}
+  tlog(`[agent] turn ${turn}/${max}`,'ai');setState(`Agent turn ${turn}/${max}`,'warn');const out=await ask();conversation.push({role:'assistant',content:out});addChat('assistant',out);if(!agentRunning){why='Stopped';break}
+  let tool=null;try{tool=parseTool(out);bad=0}catch(e){if(++bad>=3)throw Error('The model sent three unreadable tool calls in a row, so the agent stopped. Try a stronger model.');tell(`${e.message}\n${lastReply.cut?'Your reply was cut off at the output limit. Make the change in smaller steps with edit-source.':'Send one valid tool block.'}`);addChat('tool','Unreadable tool call, asking again: '+e.message);continue}
+  if(!tool?.command){if(saysDone(out)){why='Done';tlog('Agent declared completion.','ok');break}if(++quiet>=3){why='Stopped: the model is no longer using tools';type='warn';break}tell(lastReply.cut?'Your reply was cut off at the output limit. Continue, in smaller steps.':'Continue toward the goal. Use a tool call if action is needed, or say DONE with a final summary.');continue}
+  quiet=0;let result;try{result=String(await runTool(tool))}catch(e){if(e.name==='AbortError')throw e;result='ERROR: '+e.message;audit(String(tool.command).slice(0,500),result.slice(0,300))}
+  if(!agentRunning){why='Stopped';break}
+  addChat('tool',`$ ${tool.command}\n${clip(result,4000)}`);const key=JSON.stringify(tool)+result;same=key===seen?same+1:0;seen=key;if(same>=3){why='Stopped: the same step kept giving the same result';type='warn';break}
+  const shown=clip(result,String(tool.command).startsWith('source')?SRC_LIMIT+500:20000);tell(`Tool result:\n${shown}\n${same?'That is the same result as before. Try something else. ':''}Continue toward the goal. Re-inspect after changes. Say DONE only when validated.`,`$ ${tool.command}\n${clip(result,4000)}`)}}
+ catch(e){if(e.name==='AbortError')why='Stopped';else{why='Failed';addChat('tool','ERROR: '+e.message);fail(e)}type='bad'}
+ finally{agentRunning=false;approveEdits=false;aiController=null;idle(why||'Idle',why==='Stopped'?'bad':type);if(why&&why!=='Failed'&&why!=='Stopped'){addChat('tool','Agent: '+why+'.');toast('Agent: '+why+'.',type==='good'?'good':'')}if($('#persistChat').checked)store.set('appTesterChat',conversation)}}
+function stopAi(){const on=agentRunning||aiController;agentRunning=false;aiController?.abort();aiController=null;if(pendingApproval)answerApproval(false);idle('Stopped','bad');if(on)tlog('AI/agent stopped.','warn')}
+async function bridgeFetch(path,opts={},extra={}){if(!$('#bridgeToken').value)throw Error('Enter the bridge token first. The bridge prints it when it starts.');try{return await fetchJson(bridgeBase()+path,{...opts,headers:{'content-type':'application/json','x-bridge-token':$('#bridgeToken').value}},extra)}catch(e){if(e.status===0&&!/sent nothing/.test(e.message))throw Error('The CLI bridge is not answering at '+bridgeBase()+'. Start it with: node app-tester-cli-bridge.mjs');if(e.status===401)throw Error('The bridge refused the token. Copy the one it printed when it started.');throw e}}
+async function callCliPrompt(prompt,c=currentConfig(),signal=aiController?.signal){const command=$('#cliTemplate').value.replace('{{prompt}}',()=>JSON.stringify(prompt));return bridgeFetch('/run',{method:'POST',body:JSON.stringify({command})},{signal,quiet:600000})}
+async function shell(command,approved){if(!command)throw Error('Usage: shell <command>');if(!approved&&!await requestApproval('shell '+command))return'DENIED';const data=await bridgeFetch('/run',{method:'POST',body:JSON.stringify({command})},{quiet:600000,signal:aiController?.signal});return data.output||data.error||'(no output)'}
+
+/* ============ COMMANDS ============ */
+function decodeSource(arg){if(!arg)throw Error('Usage: replace-source <base64>');if(arg.startsWith('<'))return arg;let bin;try{bin=atob(arg)}catch{throw Error('That is not valid base64.')}return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function setValue(e,v){const w=e.ownerDocument.defaultView,P=e.tagName==='TEXTAREA'?w.HTMLTextAreaElement:e.tagName==='SELECT'?w.HTMLSelectElement:w.HTMLInputElement,set=P&&e instanceof P&&Object.getOwnPropertyDescriptor(P.prototype,'value')?.set;if(set)set.call(e,v);else if(e.isContentEditable)e.textContent=v;else e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}));e.dispatchEvent(new w.Event('change',{bubbles:true}))}
+const one=s=>{const e=doc().querySelector(s);if(!e)throw Error('No match.');return e};
+async function exec(raw,internal=false){raw=String(raw||'').trim();if(!raw)return'';if(!internal)tlog('$ '+raw,'cmd');const[cmd]=raw.split(/\s/,1),arg=raw.slice(cmd.length).trim();let out='';try{switch(cmd){
+case'help':openModal('#helpModal');out='Help opened.';break;
+case'clear':clearTerm();return'';
+case'load':await loadHtml();out='Preview loaded.';break;
+case'url':await openUrl(arg);out='URL opened.';break;
+case'reload':await reload();out='Reloaded.';break;
 case'query':{const es=[...doc().querySelectorAll(arg)];out=`${es.length} match(es)\n`+es.slice(0,30).map((e,i)=>`${i+1}. ${e.tagName.toLowerCase()}#${e.id}.${[...e.classList].join('.')}`).join('\n');break}
-case'inspect':{const e=doc().querySelector(arg);if(!e)throw Error('No match.');out=JSON.stringify({tag:e.tagName,id:e.id,class:[...e.classList],text:(e.innerText||'').slice(0,1000),html:e.outerHTML.slice(0,5000),rect:e.getBoundingClientRect().toJSON()},null,2);$('#inspectOut').textContent=out;selectPane('inspect');break}
-case'click':{const e=doc().querySelector(arg);if(!e)throw Error('No match.');e.click();out='Clicked.';break}
-case'type':{const m=arg.match(/^(\S+)\s+([\s\S]+)$/);if(!m)throw Error('Usage: type <selector> <text>');const e=doc().querySelector(m[1]);if(!e)throw Error('No match.');e.value=m[2];e.dispatchEvent(new Event('input',{bubbles:true}));out='Typed.';break}
-case'text':{const m=arg.match(/^(\S+)(?:\s+([\s\S]+))?$/);const e=doc().querySelector(m[1]);if(!e)throw Error('No match.');if(m[2]!==undefined){e.textContent=m[2];out='Text changed.'}else out=e.textContent;break}
+case'inspect':{const e=one(arg);out=JSON.stringify({tag:e.tagName,id:e.id,class:[...e.classList],text:(e.innerText??e.textContent??'').slice(0,1000),html:e.outerHTML.slice(0,5000),rect:e.getBoundingClientRect().toJSON?.()},null,2);$('#inspectOut').textContent=out;if(!internal)selectPane('inspect');break}
+case'click':one(arg).click();out='Clicked.';await sleep(0);break;
+case'type':{const m=arg.match(/^(\S+)\s+([\s\S]+)$/);if(!m)throw Error('Usage: type <selector> <text>');setValue(one(m[1]),m[2]);out='Typed.';break}
+case'text':{const m=arg.match(/^(\S+)(?:\s+([\s\S]+))?$/);if(!m)throw Error('Usage: text <selector> [new text]');const e=one(m[1]);if(m[2]!==undefined){e.textContent=m[2];out='Text changed.'}else out=e.textContent;break}
 case'js':out=String(win().eval(arg));break;
-case'js-read':out=String(win().eval(arg));break;
-case'source':out=$('#htmlSource').value;break;
+case'js-read':out=show(win().eval(arg));break;
+case'source':{const src=$('#htmlSource').value,at=parseInt(arg,10)||0;out=internal&&(at||src.length>SRC_LIMIT)?`Characters ${at} to ${Math.min(src.length,at+SRC_LIMIT)} of ${src.length}:\n`+src.slice(at,at+SRC_LIMIT):src;break}
 case'dom-summary':out=JSON.stringify(frameSummary(),null,2);break;
-case'replace-source':{takeSnapshot('auto (before replace-source)');const src=atob(arg);$('#htmlSource').value=src;loadHtml(src);out='Source replaced and preview reloaded.';break}
+case'errors':out=appErrors.length?appErrors.map(e=>e.message).join('\n'):'No runtime errors since the last load.';break;
+case'replace-source':out=await changeSource(decodeSource(arg),'replace-source',false);break;
 case'run':case'run-tests':out=await runTests();break;
-case'ai':out=await askModel(arg);break;
+case'check':out=await runTests('check');break;
+case'report':downloadReport(arg||'html');out='Report downloaded.';break;
+case'ai':await askModel(arg);return'';
 case'agent':await startAgent(arg);out='Agent finished or stopped.';break;
 case'ai-stop':stopAi();out='Stop requested.';break;
-case'provider':if(!providers[arg])throw Error('Unknown provider.');loadProvider(arg);out='Provider selected.';break;
-case'model':$('#customModel').value=arg;updateModelBadge();out='Model selected.';break;
-case'models':out=$('#modelSelect').innerText;break;
-case'ollama':if(arg==='models'){loadProvider('ollama');await discoverModels();out=$('#modelSelect').innerText}else throw Error('Usage: ollama models');break;
+case'provider':if(!providers[arg])throw Error('Unknown provider. Use one of: '+Object.keys(providers).join(', '));loadProvider(arg);out='Provider selected.';break;
+case'model':if(!arg)throw Error('Usage: model <id>');pickModel(arg);out='Model selected.';break;
+case'models':out=modelsOf($('#providerSelect').value).join('\n');break;
+case'ollama':if(arg==='models'){loadProvider('ollama');await discoverModels();out=modelsOf('ollama').join('\n')}else throw Error('Usage: ollama models');break;
 case'shell':out=await shell(arg);break;
-case'bridge-test':out=JSON.stringify(await fetchJson($('#bridgeUrl').value.replace(/\/$/,'')+'/health',{headers:{'x-bridge-token':$('#bridgeToken').value}}),null,2);break;
-case'save':localStorage.setItem('appProject:'+$('#projectName').value,JSON.stringify({html:$('#htmlSource').value,tests:$('#testSource').value}));out='Saved locally.';break;
+case'bridge-test':out=JSON.stringify(await bridgeFetch('/health'),null,2);break;
+case'save':out=saveProject();break;
+case'open':if(!arg)throw Error('Usage: open <project name>');out=await openProject(arg);break;
+case'projects':out=savedNames().join('\n')||'No saved projects.';break;
+case'new':await newProject();out='Started from the sample app.';break;
 case'export':download($('#projectName').value+'.json',JSON.stringify({html:$('#htmlSource').value,tests:$('#testSource').value,profiles:Object.keys(profiles)},null,2),'application/json');out='Exported.';break;
 case'download':download($('#projectName').value+'.html',$('#htmlSource').value,'text/html');out='HTML downloaded.';break;
 case'snapshot':takeSnapshot('manual');out='Snapshot saved.';break;
-case'snapshots':out=snapshots.map((s,i)=>`${i+1}. ${s.label} — ${new Date(s.at).toLocaleTimeString()} (${s.html.length} chars)`).join('\n')||'No snapshots.';break;
+case'snapshots':out=snapshots.map((s,i)=>`${i+1}. ${s.label}, ${new Date(s.at).toLocaleTimeString()} (${s.html.length} chars)`).join('\n')||'No snapshots.';break;
 case'restore':{const n=parseInt(arg,10);if(!snapshots[n-1])throw Error('No snapshot '+arg);restoreSnapshot(n-1);out='Snapshot '+n+' restored.';break}
 case'export-log':exportAudit();out='Audit log downloaded.';break;
 case'theme':out=themeCommand(arg);break;
 case'palette':openPalette();out='Palette opened.';break;
 default:throw Error('Unknown command. Type help.')}
-if(out&&!internal)tlog(out,'ok');return out}catch(e){if(!internal)tlog(e.message,'err');throw e}}
-function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function runTests(){testStop=false;const results=[];const tests=[];const test=(name,fn)=>tests.push({name,fn}),sleep=ms=>new Promise(r=>setTimeout(r,ms)),assert=(v,m='Assertion failed')=>{if(!v)throw Error(m)},q=s=>{const e=doc().querySelector(s);if(!e)throw Error('Missing '+s);return e},typeValue=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},clickElement=s=>q(s).click(),assertText=(s,v)=>assert((q(s).textContent||'').includes(v),`${s} does not contain ${v}`);try{new Function('test','sleep','assert','typeValue','clickElement','assertText','doc','win',$('#testSource').value)(test,sleep,assert,typeValue,clickElement,assertText,doc,win);for(const x of tests){if(testStop)break;try{await x.fn();results.push({name:x.name,pass:true})}catch(e){results.push({name:x.name,pass:false,error:e.message})}}}catch(e){results.push({name:'Test script',pass:false,error:e.message})}$('#testResults').innerHTML=results.map(r=>`<div class="bubble ${r.pass?'tool':'assistant'}">${r.pass?'PASS':'FAIL'} — ${esc(r.name)}${r.error?'\n'+esc(r.error):''}</div>`).join('');const summary=`${results.filter(x=>x.pass).length}/${results.length} tests passed`;tlog(summary,results.every(x=>x.pass)?'ok':'err');return summary+'\n'+JSON.stringify(results)}
-function bridgeScript(){const allowed=$('#allowedCommands').value.split(',').map(x=>x.trim()).filter(Boolean);return `import http from 'node:http';\nimport {execFile} from 'node:child_process';\nimport {promisify} from 'node:util';\nconst run=promisify(execFile);\nconst HOST='127.0.0.1',PORT=8787,TOKEN=process.env.APP_TESTER_BRIDGE_TOKEN||'change-me';\nconst ALLOWED=${JSON.stringify(allowed)};\nconst headers={'content-type':'application/json','access-control-allow-origin':'*','access-control-allow-headers':'content-type,x-bridge-token','access-control-allow-methods':'GET,POST,OPTIONS'};\nfunction send(res,status,data){res.writeHead(status,headers);res.end(JSON.stringify(data))}\nhttp.createServer(async(req,res)=>{if(req.method==='OPTIONS')return send(res,200,{ok:true});if(req.headers['x-bridge-token']!==TOKEN)return send(res,401,{error:'Invalid bridge token'});if(req.url==='/health')return send(res,200,{ok:true,allowed:ALLOWED});if(req.url!=='/run'||req.method!=='POST')return send(res,404,{error:'Not found'});let body='';for await(const c of req)body+=c;try{const {command}=JSON.parse(body);const parts=String(command).match(/(?:[^\\s\"]+|\"[^\"]*\")+/g)||[];const bin=(parts.shift()||'').replaceAll('"','');const args=parts.map(x=>x.replace(/^"|"$/g,''));if(!ALLOWED.includes(bin))return send(res,403,{error:'Command not allowed: '+bin});const {stdout,stderr}=await run(bin,args,{timeout:120000,maxBuffer:10_000_000,cwd:process.cwd(),env:process.env});send(res,200,{output:stdout+(stderr?'\\n[stderr]\\n'+stderr:'')})}catch(e){send(res,500,{error:e.message,output:e.stdout||'',stderr:e.stderr||''})}}).listen(PORT,HOST,()=>console.log('App Tester CLI bridge on http://'+HOST+':'+PORT));\n`;}
-function attachFrame(){try{const w=win(),d=doc();runtimeErrors=0;w.addEventListener('error',e=>{runtimeErrors++;$('#errorCount').textContent=runtimeErrors;tlog('[app error] '+e.message,'err')});const ol=w.console.log.bind(w.console),oe=w.console.error.bind(w.console);w.console.log=(...a)=>{ol(...a);tlog('[app] '+a.map(String).join(' '),'muted')};w.console.error=(...a)=>{oe(...a);runtimeErrors++;$('#errorCount').textContent=runtimeErrors;tlog('[app error] '+a.map(String).join(' '),'err')};$('#elementCount').textContent=d.querySelectorAll('*').length;setState('Ready','good')}catch(e){setState('Loaded restricted','warn')}}
+if(out&&!internal)tlog(out,'ok');return out}catch(e){if(!internal&&e.name!=='AbortError')tlog(e.message,'err');throw e}}
+function pickModel(id){const s=$('#modelSelect');if([...s.options].some(o=>o.value===id)){s.value=id;$('#customModel').value=''}else $('#customModel').value=id;updateModelBadge()}
+async function newProject(){keepCurrent('auto (before new)');await setProject(sample);toast('Started from the sample app. Your last version is in History.')}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name.replace(/[\\/:*?"<>|]+/g,'-');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* ============ TESTS ============ */
+let lastRun=null,testId=0;
+/* A wait that outlives its test never returns, so a timed-out or stopped test can't go on changing the app under the next one. */
+const testSleep=ms=>{const id=testId;return new Promise(r=>setTimeout(()=>{if(id===testId)r()},ms))};
+/* Checks any page without AI. Each one only looks, so nothing in the app is pressed or sent. */
+const CHECKS=[
+ ['Loads without errors',()=>{if(appErrors.length)throw Error(appErrors.slice(0,3).map(e=>e.message).join('\n'))}],
+ ['Has a title and language',()=>{const d=doc(),miss=[];if(!d.title.trim())miss.push('<title>');if(!d.documentElement.lang)miss.push('<html lang>');if(miss.length)throw Error('Missing '+miss.join(' and '))}],
+ ['Is set up for phones',()=>{if(!doc().querySelector('meta[name=viewport]'))throw Error('Missing <meta name="viewport">')}],
+ ['Does not scroll sideways',()=>{const d=doc().documentElement,w=win().innerWidth;if(d.scrollWidth>w+1)throw Error(`The page is ${d.scrollWidth}px wide on a ${w}px screen: `+(list([...doc().body.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>w+1),3)||'the body'))}],
+ ['Fields have labels',()=>none('input:not([type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea',e=>!named(e)&&!e.labels?.length,'without a label')],
+ ['Buttons and links have names',()=>none('button,a[href],[role=button]',e=>!named(e)&&!(e.textContent||'').trim()&&!e.querySelector('img[alt]:not([alt=""]),svg title'),'without a name')],
+ ['Images have alt text',()=>none('img',e=>!e.hasAttribute('alt'),'without alt')],
+ ['Images load',()=>none('img',e=>e.complete&&e.src&&!e.naturalWidth,'that did not load')],
+ ['No repeated ids',()=>{const seen=new Map;doc().querySelectorAll('[id]').forEach(e=>seen.set(e.id,(seen.get(e.id)||0)+1));const twice=[...seen].filter(x=>x[1]>1).map(x=>'#'+x[0]);if(twice.length)throw Error('Used more than once: '+twice.slice(0,5).join(', '))}],
+ ['Buttons are big enough to tap',()=>none('button,[role=button],input[type=submit],input[type=button],input[type=checkbox],input[type=radio],select',e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.width<24||r.height<24)&&!(e.labels?.length&&/checkbox|radio/.test(e.type))},'smaller than 24px')]
+];
+const label=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:e.classList.length?'.'+e.classList[0]:'');
+const list=(es,n=5)=>es.slice(0,n).map(label).join(', ')+(es.length>n?` and ${es.length-n} more`:'');
+const named=e=>e.getAttribute('aria-label')?.trim()||e.getAttribute('aria-labelledby')||e.title?.trim();
+function none(sel,bad,what){const es=[...doc().querySelectorAll(sel)].filter(bad);if(es.length)throw Error(`${es.length} ${what}: ${list(es)}`)}
+function testApi(test){const assert=(v,m='Assertion failed')=>{if(!v)throw Error(m)},q=s=>{const e=doc().querySelector(s);if(!e)throw Error('Missing '+s);return e},visible=s=>{const e=q(s),r=e.getBoundingClientRect(),c=win().getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity!==0};
+ return{test,sleep:testSleep,assert,typeValue:(s,v)=>setValue(q(s),v),clickElement:s=>q(s).click(),assertText:(s,v)=>{const t=q(s).textContent||'';assert(t.includes(v),`${s} does not contain ${v}\nIt says: ${t.trim().slice(0,200)||'(nothing)'}`)},doc,win,
+  waitFor:async(what,ms=3000)=>{const until=Date.now()+ms;for(;;){let v;try{v=typeof what==='function'?await what():doc().querySelector(what)}catch{}if(v)return v;if(Date.now()>until)throw Error(`Waited ${ms/1000}s for ${typeof what==='function'?'a condition':what} and it did not come`);await testSleep(30)}},
+  assertVisible:s=>assert(visible(s),s+' is not visible'),assertCount:(s,n)=>{const c=doc().querySelectorAll(s).length;assert(c===n,`${s} matches ${c}, expected ${n}`)},assertNoErrors:()=>assert(!appErrors.length,'The app reported: '+appErrors.slice(-3).map(e=>e.message).join('; ')),
+  pressKey:(s,key)=>{const e=q(s),W=win();e.focus?.();for(const t of['keydown','keyup'])e.dispatchEvent(new W.KeyboardEvent(t,{key,bubbles:true,cancelable:true}))}}}
+async function runTests(kind='suite'){if(testStop)throw Error('Tests are already running.');let stopped=false,stopNow;const halt=new Promise(r=>stopNow=r);testStop=()=>{stopped=true;stopNow()};
+ const results=[],tests=[],began=performance.now(),test=(name,fn,opts={})=>tests.push({name:String(name),fn,opts}),fresh=kind==='suite'&&$('#freshEach').checked;$('#stopTestsBtn').disabled=false;$('#runTestsBtn').disabled=$('#checkBtn').disabled=true;
+ const finish=(t,ms,error)=>results.push({name:t.name,pass:!error,...(error?{error}:{}),ms:Math.round(ms)});
+ try{$('#testResults').innerHTML='<div class="hint">Running…</div>';
+  try{if(mode==='html'&&lastHtml!==$('#htmlSource').value&&!agentRunning)await loadHtml();if(kind==='check')CHECKS.forEach(c=>test(...c));else{const api=testApi(test);/* The braces let a script declare its own helpers with the same names. */new Function(...Object.keys(api),'{'+$('#testSource').value+'\n}')(...Object.values(api))}if(!tests.length)finish({name:'Test script'},0,"No tests found. Add one with test('name', async () => { … }).")}catch(e){finish({name:'Test script'},0,e.message)}
+  for(const t of tests){if(stopped)break;if(fresh&&mode==='html')await loadHtml(lastHtml);$('#testProgress').textContent=`${results.length+1} of ${tests.length}: ${t.name}`;const at=performance.now(),limit=t.opts?.timeout||10000,errs=runtimeErrors;let timer;
+   try{await Promise.race([Promise.resolve().then(t.fn),new Promise((_,no)=>timer=setTimeout(()=>no(Error(`Took longer than ${limit/1000}s`)),limit)),halt.then(()=>{throw Error('Stopped by you')})]);finish(t,performance.now()-at)}catch(e){finish(t,performance.now()-at,e?.message||String(e))}finally{clearTimeout(timer);testId++}
+   if(runtimeErrors>errs)results[results.length-1].appErrors=appErrors.slice(-(runtimeErrors-errs)).slice(0,5).map(e=>e.message)}}
+ finally{testStop=null;$('#testProgress').textContent='';$('#stopTestsBtn').disabled=true;$('#runTestsBtn').disabled=$('#checkBtn').disabled=false}
+ const passed=results.filter(x=>x.pass).length,name=$('#projectName').value,key=name+'|'+kind,runs=store.get('appTesterRuns',{}),before=runs[key];
+ lastRun={kind,project:name,at:Date.now(),ms:Math.round(performance.now()-began),passed,total:results.length,notRun:Math.max(0,tests.length-results.length),screen:(()=>{try{return win().innerWidth+'x'+win().innerHeight}catch{return''}})(),results,before:before?{passed:before.passed,total:before.total,at:before.at}:null};
+ if(before)for(const r of results){const was=before.names?.[r.name];if(was===1&&!r.pass)r.change='new';else if(was===0&&r.pass)r.change='fixed'}
+ delete runs[key];runs[key]={at:lastRun.at,passed,total:results.length,names:Object.fromEntries(results.map(r=>[r.name,r.pass?1:0]))};store.set('appTesterRuns',Object.fromEntries(Object.entries(runs).slice(-20)));
+ renderResults();if(!agentRunning)$('#reportRow').scrollIntoView?.({block:'start'});const summary=`${passed}/${results.length} tests passed`;tlog(summary,passed===results.length?'ok':'err');return summary+'\n'+JSON.stringify(results.map(({name,pass,error,ms,appErrors})=>({name,pass,error,ms,appErrors})))}
+function renderResults(){const box=$('#testResults'),r=lastRun;box.textContent='';$('#reportRow').hidden=!r;if(!r)return;const ok=r.passed===r.total,failed=r.total-r.passed;$('#fixTestsBtn').hidden=ok;
+ const head=el('div','card runsum '+(ok?'good':'bad'));head.append(el('b','',ok?`All ${r.total} passed`:`${failed} of ${r.total} failed`),el('span','hint',`${(r.ms/1000).toFixed(1)}s`+(r.screen?' · '+r.screen:'')+(r.notRun?` · ${r.notRun} not run`:'')+(r.before?` · last time ${r.before.passed}/${r.before.total}`:'')));const bar=el('div','runbar');bar.append(el('i'));bar.firstChild.style.width=(r.total?r.passed/r.total*100:0)+'%';head.append(bar);box.append(head);
+ for(const t of[...r.results].sort((a,b)=>a.pass-b.pass)){const d=el('div','bubble result '+(t.pass?'pass':'fail')),h=el('div','row');h.append(el('span','badge '+(t.pass?'good':'bad'),t.pass?'PASS':'FAIL'),el('b','grow',t.name));if(t.change)h.append(el('span','badge '+(t.change==='fixed'?'good':'warn'),t.change==='fixed'?'fixed':'new failure'));h.append(el('span','hint',t.ms+' ms'));d.append(h);if(t.error)d.append(el('pre','',t.error));if(t.appErrors)d.append(el('pre','','App errors:\n'+t.appErrors.join('\n')));box.append(d)}}
+function needRun(){if(!lastRun)throw Error('Run the tests first.');return lastRun}
+function reportText(){const r=needRun();return`# ${r.project}: ${r.passed}/${r.total} ${r.kind==='check'?'checks':'tests'} passed\n${new Date(r.at).toLocaleString()}, ${(r.ms/1000).toFixed(1)}s${r.screen?', screen '+r.screen:''}\n\n`+r.results.map(t=>`- ${t.pass?'PASS':'FAIL'} ${t.name} (${t.ms} ms)${t.error?'\n  '+t.error.replace(/\n/g,'\n  '):''}`).join('\n')+'\n'}
+function reportHtml(){const r=needRun(),ok=r.passed===r.total;return`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(r.project)} test report</title><style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 18px}h1{margin:0;font-size:24px}p{margin:4px 0 20px;opacity:.75}li{list-style:none;border-top:1px solid #8884;padding:12px 0}ul{padding:0}b.p{color:#15803d}b.f{color:#dc2626}pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;padding:10px;background:#8881;border-radius:8px;font-size:13px}@media(prefers-color-scheme:dark){b.p{color:#4ade80}b.f{color:#fb7185}}</style></head><body><h1>${esc(r.project)}: ${ok?`all ${r.total} passed`:`${r.total-r.passed} of ${r.total} failed`}</h1><p>${esc(new Date(r.at).toLocaleString())}, ${(r.ms/1000).toFixed(1)}s${r.screen?', screen '+esc(r.screen):''}</p><ul>${r.results.map(t=>`<li><b class="${t.pass?'p':'f'}">${t.pass?'PASS':'FAIL'}</b> ${esc(t.name)} <small>${t.ms} ms</small>${t.error?`<pre>${esc(t.error)}</pre>`:''}</li>`).join('')}</ul></body></html>`}
+function downloadReport(type){const r=needRun(),name=r.project+'-report';if(type==='json')download(name+'.json',JSON.stringify(r,null,2),'application/json');else if(type==='html')download(name+'.html',reportHtml(),'text/html');else throw Error('Usage: report [html|json]')}
+function askForFix(){const r=needRun();$('#aiPrompt').value=`Fix what makes these ${r.kind==='check'?'checks':'tests'} fail, then run ${r.kind==='check'?'check':'run-tests'} again to confirm.\n\n`+r.results.filter(t=>!t.pass).map(t=>`- ${t.name}: ${t.error}`).join('\n');selectPane('ai');showView('studio');$('#aiPrompt').focus();toast('The failures are in the prompt. Start the agent when you are ready.')}
+
+/* ============ CLI BRIDGE (version 2: strong token, model proxy, correct quoting) ============ */
+function bridgeScript(){const allowed=$('#allowedCommands').value.split(',').map(x=>x.trim()).filter(Boolean);return String.raw`// App Tester CLI bridge, version 2. Needs Node 18 or newer.
+// Start:  node app-tester-cli-bridge.mjs
+// It prints a token. Paste that into the studio's CLI Bridge tab.
+// To keep one token, set APP_TESTER_BRIDGE_TOKEN (16 characters or more) before starting.
+// To keep API keys out of the browser, set OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY,
+// XAI_API_KEY or ZAI_API_KEY here and leave the key empty in the studio.
+import http from 'node:http';
+import {spawn} from 'node:child_process';
+import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {Readable} from 'node:stream';
+const env=process.env,HOST='127.0.0.1',PORT=+env.APP_TESTER_BRIDGE_PORT||8787;
+const given=env.APP_TESTER_BRIDGE_TOKEN||'';
+const TOKEN=given.length>=16?given:randomBytes(18).toString('base64url');
+const ALLOWED=`+JSON.stringify(allowed)+String.raw`;
+const OPENAI_LIKE={'https://api.openai.com/v1':'OPENAI_API_KEY','https://api.x.ai/v1':'XAI_API_KEY','https://api.z.ai/api/paas/v4':'ZAI_API_KEY'};
+const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*,authorization,content-type,x-bridge-token,x-upstream-base,x-api-key,x-goog-api-key,anthropic-version,anthropic-dangerous-direct-browser-access,openai-organization','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-private-network':'true','access-control-expose-headers':'retry-after'};
+const hash=s=>createHash('sha256').update(String(s)).digest();
+const same=t=>timingSafeEqual(hash(t||''),hash(TOKEN));
+function send(res,status,data){if(res.headersSent)return res.end();res.writeHead(status,{...CORS,'content-type':'application/json'});res.end(JSON.stringify(data))}
+async function read(req){const parts=[];let n=0;for await(const c of req){n+=c.length;if(n>20e6)throw Error('Request too large');parts.push(c)}return Buffer.concat(parts).toString('utf8')}
+function words(line){return(line.match(/(?:[^\s"']+|"(?:\\.|[^"\\])*"|'[^']*')+/g)||[]).map(w=>w.replace(/"(?:\\.|[^"\\])*"|'[^']*'/g,q=>{if(q[0]==="'")return q.slice(1,-1);try{return JSON.parse(q)}catch{return q.slice(1,-1)}}))}
+function run(res,bin,args){const child=spawn(bin,args,{cwd:process.cwd(),env,stdio:['ignore','pipe','pipe']});let out='',err='',done=false;const kill=()=>child.kill();const timer=setTimeout(()=>{err+='\nStopped after 10 minutes.';kill()},600000);
+  const add=(s,c)=>(s+c).slice(-10e6);child.stdout.on('data',c=>out=add(out,c));child.stderr.on('data',c=>err=add(err,c));res.on('close',()=>{if(!done)kill()});
+  const end=(code,error)=>{if(done)return;done=true;clearTimeout(timer);send(res,200,{output:out+(err?'\n[stderr]\n'+err:'')+(code?'\n[exit code '+code+']':''),code,...(error?{error}:{})})};
+  child.on('error',e=>end(1,e.code==='ENOENT'?bin+' is not installed on this computer':e.message));child.on('close',code=>end(code??1))}
+async function proxy(req,res,path){let base,rest,auth={};const h=req.headers,key=String(h.authorization||'').replace(/^Bearer\s*/i,'')||h['x-api-key']||h['x-goog-api-key']||'';
+  if(path.startsWith('/anthropic/v1/')){base='https://api.anthropic.com/v1';rest=path.slice(13);auth={'x-api-key':key||env.ANTHROPIC_API_KEY||'','anthropic-version':h['anthropic-version']||'2023-06-01'}}
+  else if(path.startsWith('/gemini/')){base='https://generativelanguage.googleapis.com/v1beta';rest=path.slice(7);auth={'x-goog-api-key':key||env.GEMINI_API_KEY||''}}
+  else{base=h['x-upstream-base']||'https://api.openai.com/v1';if(!OPENAI_LIKE[base])return send(res,403,{error:'This bridge does not forward to '+base});rest=path.slice(3);auth={authorization:'Bearer '+(key||env[OPENAI_LIKE[base]]||'')};if(h['openai-organization'])auth['openai-organization']=h['openai-organization']}
+  if(rest.includes('..'))return send(res,400,{error:'Bad path'});
+  const stop=new AbortController();res.on('close',()=>stop.abort());const body=req.method==='POST'?await read(req):undefined;
+  const up=await fetch(base+rest,{method:req.method,headers:{...auth,...(body?{'content-type':'application/json'}:{})},body,signal:stop.signal});
+  const wait=up.headers.get('retry-after');res.writeHead(up.status,{...CORS,'content-type':up.headers.get('content-type')||'application/json',...(wait?{'retry-after':wait}:{})});
+  if(up.body)Readable.fromWeb(up.body).on('error',()=>res.destroy()).pipe(res);else res.end()}
+http.createServer(async(req,res)=>{try{
+  if(req.method==='OPTIONS'){res.writeHead(204,CORS);return res.end()}
+  if(!same(req.headers['x-bridge-token']))return send(res,401,{error:'Invalid bridge token'});
+  const path=req.url;
+  if(path==='/health')return send(res,200,{ok:true,version:2,allowed:ALLOWED,proxy:true});
+  if(/^\/(v1|anthropic\/v1|gemini)\//.test(path))return await proxy(req,res,path);
+  if(path!=='/run'||req.method!=='POST')return send(res,404,{error:'Not found'});
+  const [bin,...args]=words(String(JSON.parse(await read(req)).command||''));
+  if(!ALLOWED.includes(bin))return send(res,403,{error:'Command not allowed: '+bin});
+  run(res,bin,args)}catch(e){if(e.name!=='AbortError')send(res,500,{error:e.message})}
+}).listen(PORT,HOST,()=>{console.log('App Tester CLI bridge on http://'+HOST+':'+PORT);if(given&&given.length<16)console.log('Your APP_TESTER_BRIDGE_TOKEN is too short to be safe, so a new one was made.');console.log(given.length>=16?'Using your APP_TESTER_BRIDGE_TOKEN.':'Token: '+TOKEN)});
+`}
 
 /* ============ SNAPSHOTS & AUDIT LOG ============ */
-let snapshots=[];try{snapshots=JSON.parse(localStorage.getItem('appTesterSnapshots')||'[]')}catch{}
+let snapshots=store.get('appTesterSnapshots',[]);if(!Array.isArray(snapshots))snapshots=[];
 let auditLog=[];
-function audit(command,result){auditLog.push({at:Date.now(),command,result});renderAudit()}
+function audit(command,result){auditLog.push({at:Date.now(),command,result});if(auditLog.length>500)auditLog.shift();renderAudit()}
 function renderAudit(){$('#auditOut').textContent=auditLog.length?auditLog.map(x=>`[${new Date(x.at).toLocaleTimeString()}] $ ${x.command}\n  → ${x.result}`).join('\n'):'No tool activity yet.'}
 function exportAudit(){download('agent-audit-log.json',JSON.stringify(auditLog,null,2),'application/json')}
-function takeSnapshot(label='manual'){snapshots.unshift({at:Date.now(),label,html:$('#htmlSource').value,tests:$('#testSource').value});snapshots=snapshots.slice(0,25);localStorage.setItem('appTesterSnapshots',JSON.stringify(snapshots));renderSnapshots();tlog('Snapshot saved ('+label+').','ok')}
-function restoreSnapshot(i){const s=snapshots[i];if(!s)return;$('#htmlSource').value=s.html;if(s.tests)$('#testSource').value=s.tests;loadHtml(s.html);tlog('Restored snapshot from '+new Date(s.at).toLocaleTimeString(),'ok')}
-function renderSnapshots(){const el=$('#snapshotList');el.innerHTML=snapshots.length?'':'<div class="hint">No snapshots yet.</div>';snapshots.forEach((s,i)=>{const d=document.createElement('div');d.className='bubble tool';d.innerHTML=`<div class="row"><b style="color:var(--text)">#${i+1} ${esc(s.label)}</b><span class="hint">${new Date(s.at).toLocaleString()} · ${s.html.length} chars</span><div class="spacer"></div></div>`;const btn=document.createElement('button');btn.className='btn small primary';btn.textContent='Restore';btn.onclick=()=>restoreSnapshot(i);const del=document.createElement('button');del.className='btn small bad';del.textContent='Delete';del.onclick=()=>{snapshots.splice(i,1);localStorage.setItem('appTesterSnapshots',JSON.stringify(snapshots));renderSnapshots()};d.querySelector('.row').append(btn,del);el.appendChild(d)})}
+/* When the browser is full, the oldest automatic snapshots go first; the newest always stays usable until the page closes. */
+function keepSnapshots(){while(!store.set('appTesterSnapshots',snapshots)){let i=snapshots.length-1;while(i>0&&!String(snapshots[i].label).startsWith('auto'))i--;if(i<=0)i=snapshots.length-1;if(i<=0){toast('This browser is out of room. This snapshot lasts until you close the page.','bad');return}snapshots.splice(i,1)}}
+function takeSnapshot(label='manual'){snapshots.unshift({at:Date.now(),label,html:$('#htmlSource').value,tests:$('#testSource').value});snapshots=snapshots.slice(0,25);keepSnapshots();renderSnapshots();tlog('Snapshot saved ('+label+').','ok')}
+function restoreSnapshot(i){const s=snapshots[i];if(!s)return;const was=project();setProject({html:s.html,tests:s.tests||undefined});tlog('Restored snapshot from '+new Date(s.at).toLocaleTimeString(),'ok');if(was.html!==s.html)toast('Snapshot restored.','good',{label:'Undo',run:()=>setProject(was)})}
+function renderSnapshots(){const box=$('#snapshotList');box.innerHTML=snapshots.length?'':'<div class="hint">No snapshots yet.</div>';snapshots.forEach((s,i)=>{const d=document.createElement('div');d.className='bubble tool';d.innerHTML=`<div class="row"><b style="color:var(--text)">#${i+1} ${esc(s.label)}</b><span class="hint">${new Date(s.at).toLocaleString()} · ${s.html.length} chars</span><div class="spacer"></div></div>`;const btn=el('button','btn small primary','Restore');btn.onclick=()=>restoreSnapshot(i);const cmp=el('button','btn small','Compare');cmp.onclick=()=>{const old=d.querySelector('.diff');if(old){old.remove();return}const v=el('div','diff');v.append(s.html===$('#htmlSource').value?'Same as the current source.':diffView(lineDiff(s.html,$('#htmlSource').value)));d.append(v)};const del=el('button','btn small bad','Delete');del.onclick=()=>{const was=[...snapshots];snapshots.splice(i,1);keepSnapshots();renderSnapshots();toast('Snapshot deleted.','',{label:'Undo',run:()=>{snapshots=was;keepSnapshots();renderSnapshots()}})};d.querySelector('.row').append(btn,cmp,del);box.appendChild(d)})}
 
 /* ============ THEME ENGINE ============ */
 const themeDefaults={mode:'dark',accent:'#38e1c8',glass:55,bg:'aurora',speed:100,motion:true,radius:16,font:100,density:1};
-let theme={...themeDefaults};try{theme={...themeDefaults,...JSON.parse(localStorage.getItem('appTesterTheme')||'{}')}}catch{}
+let theme={...themeDefaults,...store.get('appTesterTheme',{motion:!matchMedia('(prefers-reduced-motion:reduce)').matches})};
 function accentInk(hex){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>140?'#04211c':'#f4fffc'}
 function applyTheme(){
   const r=document.documentElement;
@@ -614,7 +1035,7 @@ function applyTheme(){
   r.style.setProperty('--font-scale',String(theme.font/100));
   r.style.setProperty('--anim-speed',String(theme.speed/100));
   r.style.setProperty('--density',String(theme.density));
-  localStorage.setItem('appTesterTheme',JSON.stringify(theme));
+  store.set('appTesterTheme',theme);
   syncThemeUI();
 }
 function syncThemeUI(){
@@ -641,8 +1062,9 @@ function themeCommand(arg){const [k,...v]=arg.split(' ');const val=v.join(' ').t
   case'':case undefined:return 'theme <accent|glass|bg|mode|speed|reset> <value>\nCurrent: '+JSON.stringify(theme);
   default:throw Error('Unknown theme key: '+k)}
  applyTheme();return 'Theme updated: '+k+(val?' → '+val:'')}
-$('#themeBtn').onclick=()=>$('#themePanel').classList.toggle('open');
-$('#themeCloseBtn').onclick=()=>$('#themePanel').classList.remove('open');
+function themePanel(on){const p=$('#themePanel');on??=!p.classList.contains('open');p.classList.toggle('open',on);$('#themeBtn').setAttribute('aria-expanded',String(on));(on?$('#themeCloseBtn'):$('#themeBtn')).focus()}
+$('#themeBtn').onclick=()=>themePanel();
+$('#themeCloseBtn').onclick=()=>themePanel(false);
 $('#themeResetBtn').onclick=()=>{theme={...themeDefaults};applyTheme();tlog('Theme reset to defaults.','ok')};
 $$('#modeSeg button').forEach(b=>b.onclick=()=>{theme.mode=b.dataset.mode;applyTheme()});
 $$('#bgSeg button').forEach(b=>b.onclick=()=>{theme.bg=b.dataset.bg;applyTheme()});
@@ -657,99 +1079,140 @@ $('#motionOff').onchange=e=>{theme.motion=!e.target.checked;applyTheme()};
 
 /* ============ COMMAND PALETTE ============ */
 const actions=[
- {label:'Load preview',run:()=>exec('load'),k:'load'},
- {label:'Run test suite',run:()=>exec('run'),k:'run'},
- {label:'Start autonomous agent',run:()=>startAgent().catch(e=>tlog(e.message,'err')),k:'agent'},
- {label:'Ask model (current prompt)',run:()=>askModel().catch(e=>tlog(e.message,'err')),k:'ai'},
+ {label:'Load preview',run:ui(()=>exec('load'),1),k:'load'},
+ {label:'Run test suite',run:ui(()=>exec('run'),1),k:'run'},
+ {label:'Quick check (no AI)',run:ui(()=>{selectPane('tests');showView('studio');return exec('check')},1),k:'check'},
+ {label:'Start autonomous agent',run:ui(()=>startAgent()),k:'agent'},
+ {label:'Ask model (current prompt)',run:ui(()=>askModel()),k:'ai'},
  {label:'Stop AI / agent',run:stopAi,k:'ai-stop'},
  {label:'Take source snapshot',run:()=>takeSnapshot('palette'),k:'snapshot'},
- {label:'Reload preview',run:()=>exec('reload'),k:'reload'},
- {label:'Open Theme panel',run:()=>$('#themePanel').classList.add('open'),k:'theme'},
+ {label:'Reload preview',run:ui(()=>exec('reload'),1),k:'reload'},
+ {label:'Open Theme panel',run:()=>themePanel(true),k:'theme'},
  {label:'Toggle light / dark mode',run:()=>{theme.mode=theme.mode==='dark'?'light':'dark';applyTheme()},k:'mode'},
  {label:'Background: Aurora',run:()=>{theme.bg='aurora';applyTheme()},k:'bg'},
  {label:'Background: Nebula',run:()=>{theme.bg='nebula';applyTheme()},k:'bg'},
  {label:'Background: Grid',run:()=>{theme.bg='grid';applyTheme()},k:'bg'},
  {label:'Background: Off',run:()=>{theme.bg='off';applyTheme()},k:'bg'},
+ {label:'Copy test report',run:ui(()=>copyText(reportText(),'Report copied.'))},
+ {label:'Download test report (HTML)',run:ui(()=>exec('report html'),1),k:'report'},
  {label:'Export audit log',run:exportAudit,k:'export-log'},
- {label:'Export project JSON',run:()=>exec('export'),k:'export'},
- {label:'Download HTML',run:()=>exec('download'),k:'download'},
- {label:'Save project locally',run:()=>exec('save'),k:'save'},
- {label:'Discover models',run:()=>discoverModels().catch(e=>tlog(e.message,'err')),k:'models'},
- {label:'Test CLI bridge',run:()=>exec('bridge-test').catch(()=>{}),k:'bridge-test'},
- {label:'Go to: Source',run:()=>selectPane('source')},
- {label:'Go to: AI Agent',run:()=>selectPane('ai')},
- {label:'Go to: Providers',run:()=>selectPane('providers')},
- {label:'Go to: Tests',run:()=>selectPane('tests')},
- {label:'Go to: Inspect',run:()=>selectPane('inspect')},
- {label:'Go to: CLI Bridge',run:()=>selectPane('bridge')},
- {label:'Go to: History',run:()=>selectPane('history')},
- {label:'Open Roadmap',run:()=>$('#roadmapModal').classList.add('show')},
- {label:'Open Help',run:()=>$('#helpModal').classList.add('show'),k:'help'},
- {label:'Clear terminal',run:()=>term.innerHTML='',k:'clear'},
+ {label:'Export project JSON',run:ui(()=>exec('export'),1),k:'export'},
+ {label:'Download HTML',run:ui(()=>exec('download'),1),k:'download'},
+ {label:'Save project locally',run:ui(async()=>{await exec('save');toast('Saved locally.','good')},1),k:'save'},
+ {label:'New project from the sample',run:ui(()=>exec('new'),1),k:'new'},
+ {label:'Discover models',run:ui(()=>discoverModels()),k:'models'},
+ {label:'Test CLI bridge',run:ui(()=>exec('bridge-test'),1),k:'bridge-test'},
+ ...[['source','Source'],['ai','AI Agent'],['providers','Providers'],['tests','Tests'],['inspect','Inspect'],['bridge','CLI Bridge'],['history','History']].map(([id,name])=>({label:'Go to: '+name,run:()=>{selectPane(id);showView('studio')}})),
+ {label:'Go to: Preview',run:()=>showView('preview')},
+ {label:'Go to: Terminal',run:()=>{showView('terminal');termInput.focus()}},
+ {label:'Open Goal',run:()=>openModal('#goalModal')},
+ {label:'Open Roadmap',run:()=>openModal('#roadmapModal')},
+ {label:'Open Help',run:()=>openModal('#helpModal'),k:'help'},
+ {label:'Clear terminal',run:clearTerm,k:'clear'},
 ];
 let palSel=0,palItems=[];
 function openPalette(){$('#palette').classList.add('show');$('#paletteInput').value='';renderPalette('');$('#paletteInput').focus()}
 function closePalette(){$('#palette').classList.remove('show')}
-function renderPalette(q){palItems=actions.filter(a=>a.label.toLowerCase().includes(q.toLowerCase()));palSel=0;$('#paletteList').innerHTML='';palItems.forEach((a,i)=>{const b=document.createElement('button');b.className='palitem'+(i===0?' sel':'');b.innerHTML=`<span>${esc(a.label)}</span>`+(a.k?`<span class="k">${esc(a.k)}</span>`:'');b.onclick=()=>{closePalette();a.run()};$('#paletteList').appendChild(b)})}
+function renderPalette(q){const ws=q.toLowerCase().split(/\s+/).filter(Boolean);palItems=actions.filter(a=>ws.every(w=>(a.label+' '+(a.k||'')).toLowerCase().includes(w)));palSel=0;$('#paletteList').innerHTML=palItems.length?'':'<div class="hint" style="padding:12px">Nothing matches.</div>';palItems.forEach((a,i)=>{const b=document.createElement('button');b.className='palitem'+(i===0?' sel':'');b.innerHTML=`<span>${esc(a.label)}</span>`+(a.k?`<span class="k">${esc(a.k)}</span>`:'');b.onclick=()=>{closePalette();a.run()};$('#paletteList').appendChild(b)})}
 $('#paletteBtn').onclick=openPalette;
 $('#paletteInput').addEventListener('input',e=>renderPalette(e.target.value));
 $('#paletteInput').addEventListener('keydown',e=>{
- if(e.key==='Escape')closePalette();
- else if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palItems.length-1,palSel+1);updatePalSel()}
+ if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palItems.length-1,palSel+1);updatePalSel()}
  else if(e.key==='ArrowUp'){e.preventDefault();palSel=Math.max(0,palSel-1);updatePalSel()}
- else if(e.key==='Enter'&&!(e.nativeEvent?e.nativeEvent.isComposing:e.isComposing)){const a=palItems[palSel];if(a){closePalette();a.run()}}});
+ else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const a=palItems[palSel];if(a){closePalette();a.run()}}});
 function updatePalSel(){$$('#paletteList .palitem').forEach((b,i)=>b.classList.toggle('sel',i===palSel));$$('#paletteList .palitem')[palSel]?.scrollIntoView({block:'nearest'})}
 $('#palette').addEventListener('click',e=>{if(e.target.id==='palette')closePalette()});
-window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.contains('show')?closePalette():openPalette()}});
+window.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.contains('show')?closePalette():openPalette()}
+ else if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&e.target.id==='aiPrompt'){e.preventDefault();ui(()=>askModel())()}
+ else if(e.key==='Escape'){const m=$('.modal.show');if($('#palette').classList.contains('show'))closePalette();else if(m)closeModal(m);else if($('#themePanel').classList.contains('open'))themePanel(false)}
+ else if(e.key==='Tab'){const box=$('#palette.show')||$('.modal.show');if(!box)return;const f=[...box.querySelectorAll('button:not([hidden]),input')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0]?.focus()}}});
+
+/* ============ SETTINGS THAT COME BACK AFTER A RELOAD (never tokens or keys) ============ */
+const PREFS=['temperature','maxTokens','maxTurns','systemPrompt','includeSource','includeDom','autoSafe','persistChat','freshEach','backupProvider','bridgeUrl','allowedCommands','cliTemplate','deviceSelect','zoomSelect'];
+function savePrefs(){store.set('appTesterPrefs',Object.fromEntries(PREFS.map(id=>{const e=$('#'+id);return[id,e.type==='checkbox'?e.checked:e.value]})))}
+function loadPrefs(){const p=store.get('appTesterPrefs',{});for(const id of PREFS){if(!(id in p))continue;const e=$('#'+id);if(e.type==='checkbox')e.checked=!!p[id];else{const was=e.value;e.value=p[id];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=was}}PREFS.forEach(id=>$('#'+id).addEventListener('change',savePrefs))}
 
 /* ============ WIRING ============ */
-$$('.tab').forEach(b=>b.onclick=()=>selectPane(b.dataset.pane));
-$('#loadBtn').onclick=()=>loadHtml();
-$('#openUrlBtn').onclick=()=>openUrl();
+const tabs=$$('.tab');
+tabs.forEach((b,i)=>{b.id='tab-'+b.dataset.pane;b.setAttribute('role','tab');b.setAttribute('aria-controls','pane-'+b.dataset.pane);const p=$('#pane-'+b.dataset.pane);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.onclick=()=>selectPane(b.dataset.pane);b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();const n=tabs[(i+step+tabs.length)%tabs.length];selectPane(n.dataset.pane);n.focus()}});
+$$('.field').forEach(f=>{const l=f.querySelector('label'),c=f.querySelector('input,select,textarea');if(l&&c?.id)l.htmlFor=c.id});
+$$('#mnav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('#mStop').onclick=stopAi;
+$('#loadBtn').onclick=ui(()=>{showView('preview');return loadHtml()});
+$('#openUrlBtn').onclick=ui(()=>{const p=openUrl();showView('preview');return p});
 $('#loadMode').onchange=e=>{$('#htmlMode').classList.toggle('hidden',e.target.value!=='html');$('#urlMode').classList.toggle('hidden',e.target.value!=='url')};
-$('#filePicker').onchange=async e=>{const f=e.target.files[0];if(f){$('#htmlSource').value=await f.text();$('#projectName').value=f.name.replace(/\.html?$/i,'');loadHtml()}};
-$('#reloadBtn').onclick=()=>exec('reload');
-$('#runTestsBtn').onclick=runTests;
-$('#stopTestsBtn').onclick=()=>testStop=true;
-$('#clearTestsBtn').onclick=()=>$('#testResults').innerHTML='';
-$('#inspectBtn').onclick=()=>exec('inspect '+$('#selector').value);
+$('#filePicker').onchange=ui(async e=>{const f=e.target.files[0];if(!f)return;await openFile(f);e.target.value='';toast('Opened '+f.name+'.','good')});
+$('#saveProjectBtn').onclick=ui(async()=>{await exec('save');toast('Saved locally.','good')},1);
+$('#newProjectBtn').onclick=ui(()=>exec('new'),1);
+$('#savedProjects').onchange=ui(async e=>{const n=e.target.value;if(n){await exec('open '+n);toast('Opened '+n+'.','good');e.target.value=n}},1);
+$('#deleteProjectBtn').onclick=ui(()=>deleteProject($('#savedProjects').value));
+['#htmlSource','#testSource','#projectName'].forEach(s=>$(s).addEventListener('input',saveDraft));
+window.addEventListener('pagehide',()=>{if(draftTimer)flushDraft()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&draftTimer)flushDraft()});
+$('#reloadBtn').onclick=ui(()=>exec('reload'),1);
+$('#runTestsBtn').onclick=ui(()=>runTests());
+$('#checkBtn').onclick=ui(()=>runTests('check'));
+$('#stopTestsBtn').onclick=()=>testStop?.();
+$('#clearTestsBtn').onclick=()=>{lastRun=null;renderResults()};
+$('#copyReportBtn').onclick=ui(()=>copyText(reportText(),'Report copied.'));
+$('#htmlReportBtn').onclick=ui(()=>downloadReport('html'));
+$('#jsonReportBtn').onclick=ui(()=>downloadReport('json'));
+$('#fixTestsBtn').onclick=ui(askForFix);
+$('#inspectBtn').onclick=ui(()=>exec('inspect '+$('#selector').value),1);
+$('#selector').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('#inspectBtn').click()});
 $('#providerSelect').onchange=e=>loadProvider(e.target.value);
 $('#profileSelect').onchange=e=>loadProvider(e.target.value);
-$('#modelSelect').onchange=updateModelBadge;
-$('#saveProfileBtn').onclick=saveProfile;
-$('#testProviderBtn').onclick=async()=>{try{const out=await callModel([{role:'user',content:'Reply with exactly: CONNECTION_OK'}]);$('#providerStatus').textContent=out;tlog('Provider connection succeeded.','ok')}catch(e){$('#providerStatus').textContent=e.message;tlog(e.message,'err')}};
-$('#refreshModelsBtn').onclick=()=>discoverModels().catch(e=>tlog(e.message,'err'));
-$('#sendAiBtn').onclick=()=>askModel().catch(e=>tlog(e.message,'err'));
-$('#startAgentBtn').onclick=()=>startAgent().catch(e=>tlog(e.message,'err'));
+$('#modelSelect').onchange=()=>{$('#customModel').value='';updateModelBadge();const id=$('#providerSelect').value;if(profiles[id]){profiles[id].model=$('#modelSelect').value;store.set('appTesterProfiles',profiles)}};
+$('#customModel').oninput=updateModelBadge;
+/* Picking a route fills in the address that goes with it. */
+$('#transport').onchange=e=>{const id=$('#profileSelect').value,own=providers[id].base,b=$('#baseUrl');if(e.target.value==='proxy'&&trimUrl(b.value)===own)b.value=bridgeBase();else if(e.target.value==='direct'&&trimUrl(b.value)===bridgeBase())b.value=own};
+$('#saveProfileBtn').onclick=ui(saveProfile);
+$('#testProviderBtn').onclick=ui(async()=>{if(aiController||agentRunning)throw Error('The model is still working. Stop it first.');const st=$('#providerStatus'),at=performance.now();st.textContent='Testing…';try{const out=await callModel([{role:'user',content:'Reply with exactly: CONNECTION_OK'}]);st.textContent=`${out.trim().slice(0,300)} (${((performance.now()-at)/1000).toFixed(1)}s)`;tlog('Provider connection succeeded.','ok')}catch(e){st.textContent=e.name==='AbortError'?'Stopped.':e.message;throw e}});
+$('#refreshModelsBtn').onclick=ui(()=>discoverModels());
+$('#sendAiBtn').onclick=ui(()=>askModel());
+$('#startAgentBtn').onclick=ui(()=>startAgent());
 $('#stopAiBtn').onclick=stopAi;
-$('#clearChatBtn').onclick=()=>{conversation=[];$('#chat').innerHTML='';localStorage.removeItem('appTesterChat')};
-$('#clearTerminalBtn').onclick=()=>term.innerHTML='';
+$('#clearChatBtn').onclick=()=>{const was=conversation,nodes=[...$('#chat').childNodes];if(agentRunning||aiController)return toast('Stop the model first.','bad');conversation=[];$('#chat').innerHTML='';store.del('appTesterChat');if(was.length)toast('Chat cleared.','',{label:'Undo',run:()=>{conversation=was.concat(conversation);$('#chat').prepend(...nodes);if($('#persistChat').checked)store.set('appTesterChat',conversation)}})};
+$('#clearTerminalBtn').onclick=clearTerm;
 $('#downloadBridgeBtn').onclick=()=>download('app-tester-cli-bridge.mjs',bridgeScript(),'text/javascript');
-$('#testBridgeBtn').onclick=()=>exec('bridge-test');
-$('#deviceSelect').onchange=e=>{$('#device').className='device '+e.target.value;$('#viewportStatus').textContent=e.target.value};
-$('#zoomSelect').onchange=e=>{$('#device').style.transform=`scale(${e.target.value})`;$('#device').style.transformOrigin='top center'};
-$('#goalBtn').onclick=()=>$('#goalModal').classList.add('show');
-$('#helpBtn').onclick=()=>$('#helpModal').classList.add('show');
-$('#roadmapBtn').onclick=()=>$('#roadmapModal').classList.add('show');
-$('#snapshotBtn').onclick=()=>takeSnapshot('manual');
+$('#testBridgeBtn').onclick=ui(async()=>{const d=JSON.parse(await exec('bridge-test'));toast(d.version>=2?'Bridge connected.':'Bridge connected, but it is the old version. Download it again for the safer token and the model proxy.','good')},1);
+$('#bridgeToken').value=secret.get('bridgeToken');
+$('#bridgeToken').onchange=e=>secret.set('bridgeToken',e.target.value);
+$('#deviceSelect').addEventListener('change',fitDevice);
+$('#zoomSelect').addEventListener('change',fitDevice);
+if(window.ResizeObserver)new ResizeObserver(fitDevice).observe($('.viewport'));
+$('#goalBtn').onclick=()=>openModal('#goalModal');
+$('#helpBtn').onclick=()=>openModal('#helpModal');
+$('#roadmapBtn').onclick=()=>openModal('#roadmapModal');
+$('#snapshotBtn').onclick=()=>{takeSnapshot('manual');toast('Snapshot saved.','good')};
 $('#takeSnapshotBtn').onclick=()=>takeSnapshot('manual');
 $('#exportLogBtn').onclick=exportAudit;
-$('#clearSnapshotsBtn').onclick=()=>{snapshots=[];localStorage.setItem('appTesterSnapshots','[]');renderSnapshots()};
+$('#clearSnapshotsBtn').onclick=()=>{const was=snapshots;snapshots=[];store.set('appTesterSnapshots',[]);renderSnapshots();if(was.length)toast('Snapshots cleared.','',{label:'Undo',run:()=>{snapshots=was;keepSnapshots();renderSnapshots()}})};
 $$('[data-preset]').forEach(b=>b.onclick=()=>{$('#aiPrompt').value=b.dataset.preset});
-$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('show'));
-$('#approveBtn').onclick=()=>{pendingApproval?.resolve(true);pendingApproval=null;$('#approvalModal').classList.remove('show')};
-$('#denyBtn').onclick=()=>{pendingApproval?.resolve(false);pendingApproval=null;$('#approvalModal').classList.remove('show')};
+$$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.closest('.modal')));
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='approvalModal')closeModal(m)}));
+$('#approveBtn').onclick=()=>answerApproval(true);
+$('#approveAllBtn').onclick=()=>answerApproval(true,true);
+$('#denyBtn').onclick=()=>answerApproval(false);
 termInput.addEventListener('keydown',async e=>{
- if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;const v=termInput.value;history.push(v);historyIndex=history.length;termInput.value='';try{await exec(v)}catch{}}
+ if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;const v=termInput.value;if(v.trim()&&history[history.length-1]!==v)history.push(v);historyIndex=history.length;termInput.value='';try{await exec(v)}catch{}}
  else if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);termInput.value=history[historyIndex]||''}
  else if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);termInput.value=history[historyIndex]||''}});
 frame.addEventListener('load',attachFrame);
-setInterval(()=>{$('#clockStatus').textContent=new Date().toLocaleTimeString()},1000);
+setInterval(()=>{if(!document.hidden)$('#clockStatus').textContent=new Date().toLocaleTimeString()},1000);
 fillProviders();
+loadPrefs();
 applyTheme();
 renderSnapshots();
 renderAudit();
-if(localStorage.getItem('appTesterChat')){try{conversation=JSON.parse(localStorage.getItem('appTesterChat'));conversation.forEach(m=>addChat(m.role==='assistant'?'assistant':'user',m.content))}catch{}}
+renderProjects();
+renderResults();
+selectPane('source');
+$('#agentSettings').open=!small.matches;
+fitDevice();
+{const old=store.get('appTesterChat',null);if(Array.isArray(old)){conversation=old.filter(m=>m&&typeof m.content==='string');$('#persistChat').checked=true;conversation.forEach(m=>{const t=m.show??bare(m.content);if(t)addChat(m.role==='assistant'?'assistant':/^\$ /.test(t)?'tool':'user',t)})}}
+{const d=store.get('appTesterDraft',null);if(d&&typeof d.html==='string'&&(d.html!==sample.html||d.tests!==sample.tests||d.name!==sample.name)){$('#htmlSource').value=d.html;if(typeof d.tests==='string')$('#testSource').value=d.tests;if(d.name)$('#projectName').value=d.name;tlog('Picked up where you left off. Type new to start from the sample.','muted')}}
 tlog('App Tester AI Agent Studio ready. Type help. Press Ctrl+K for the command palette.','ok');
 loadHtml();
 })();
