@@ -909,7 +909,9 @@ async function newProject(){keepCurrent('auto (before new)');await setProject(sa
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name.replace(/[\\/:*?"<>|]+/g,'-');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 /* ============ TESTS ============ */
-let lastRun=null;
+let lastRun=null,testId=0;
+/* A wait that outlives its test never returns, so a timed-out or stopped test can't go on changing the app under the next one. */
+const testSleep=ms=>{const id=testId;return new Promise(r=>setTimeout(()=>{if(id===testId)r()},ms))};
 /* Checks any page without AI. Each one only looks, so nothing in the app is pressed or sent. */
 const CHECKS=[
  ['Loads without errors',()=>{if(appErrors.length)throw Error(appErrors.slice(0,3).map(e=>e.message).join('\n'))}],
@@ -928,8 +930,8 @@ const list=(es,n=5)=>es.slice(0,n).map(label).join(', ')+(es.length>n?` and ${es
 const named=e=>e.getAttribute('aria-label')?.trim()||e.getAttribute('aria-labelledby')||e.title?.trim();
 function none(sel,bad,what){const es=[...doc().querySelectorAll(sel)].filter(bad);if(es.length)throw Error(`${es.length} ${what}: ${list(es)}`)}
 function testApi(test){const assert=(v,m='Assertion failed')=>{if(!v)throw Error(m)},q=s=>{const e=doc().querySelector(s);if(!e)throw Error('Missing '+s);return e},visible=s=>{const e=q(s),r=e.getBoundingClientRect(),c=win().getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity!==0};
- return{test,sleep,assert,typeValue:(s,v)=>setValue(q(s),v),clickElement:s=>q(s).click(),assertText:(s,v)=>{const t=q(s).textContent||'';assert(t.includes(v),`${s} does not contain ${v}\nIt says: ${t.trim().slice(0,200)||'(nothing)'}`)},doc,win,
-  waitFor:async(what,ms=3000)=>{const until=Date.now()+ms;for(;;){let v;try{v=typeof what==='function'?await what():doc().querySelector(what)}catch{}if(v)return v;if(Date.now()>until)throw Error(`Waited ${ms/1000}s for ${typeof what==='function'?'a condition':what} and it did not come`);await sleep(30)}},
+ return{test,sleep:testSleep,assert,typeValue:(s,v)=>setValue(q(s),v),clickElement:s=>q(s).click(),assertText:(s,v)=>{const t=q(s).textContent||'';assert(t.includes(v),`${s} does not contain ${v}\nIt says: ${t.trim().slice(0,200)||'(nothing)'}`)},doc,win,
+  waitFor:async(what,ms=3000)=>{const until=Date.now()+ms;for(;;){let v;try{v=typeof what==='function'?await what():doc().querySelector(what)}catch{}if(v)return v;if(Date.now()>until)throw Error(`Waited ${ms/1000}s for ${typeof what==='function'?'a condition':what} and it did not come`);await testSleep(30)}},
   assertVisible:s=>assert(visible(s),s+' is not visible'),assertCount:(s,n)=>{const c=doc().querySelectorAll(s).length;assert(c===n,`${s} matches ${c}, expected ${n}`)},assertNoErrors:()=>assert(!appErrors.length,'The app reported: '+appErrors.slice(-3).map(e=>e.message).join('; ')),
   pressKey:(s,key)=>{const e=q(s),W=win();e.focus?.();for(const t of['keydown','keyup'])e.dispatchEvent(new W.KeyboardEvent(t,{key,bubbles:true,cancelable:true}))}}}
 async function runTests(kind='suite'){if(testStop)throw Error('Tests are already running.');let stopped=false,stopNow;const halt=new Promise(r=>stopNow=r);testStop=()=>{stopped=true;stopNow()};
@@ -938,7 +940,7 @@ async function runTests(kind='suite'){if(testStop)throw Error('Tests are already
  try{$('#testResults').innerHTML='<div class="hint">Running…</div>';
   try{if(mode==='html'&&lastHtml!==$('#htmlSource').value&&!agentRunning)await loadHtml();if(kind==='check')CHECKS.forEach(c=>test(...c));else{const api=testApi(test);/* The braces let a script declare its own helpers with the same names. */new Function(...Object.keys(api),'{'+$('#testSource').value+'\n}')(...Object.values(api))}if(!tests.length)finish({name:'Test script'},0,"No tests found. Add one with test('name', async () => { … }).")}catch(e){finish({name:'Test script'},0,e.message)}
   for(const t of tests){if(stopped)break;if(fresh&&mode==='html')await loadHtml(lastHtml);$('#testProgress').textContent=`${results.length+1} of ${tests.length}: ${t.name}`;const at=performance.now(),limit=t.opts?.timeout||10000,errs=runtimeErrors;let timer;
-   try{await Promise.race([Promise.resolve().then(t.fn),new Promise((_,no)=>timer=setTimeout(()=>no(Error(`Took longer than ${limit/1000}s`)),limit)),halt.then(()=>{throw Error('Stopped by you')})]);finish(t,performance.now()-at)}catch(e){finish(t,performance.now()-at,e?.message||String(e))}finally{clearTimeout(timer)}
+   try{await Promise.race([Promise.resolve().then(t.fn),new Promise((_,no)=>timer=setTimeout(()=>no(Error(`Took longer than ${limit/1000}s`)),limit)),halt.then(()=>{throw Error('Stopped by you')})]);finish(t,performance.now()-at)}catch(e){finish(t,performance.now()-at,e?.message||String(e))}finally{clearTimeout(timer);testId++}
    if(runtimeErrors>errs)results[results.length-1].appErrors=appErrors.slice(-(runtimeErrors-errs)).slice(0,5).map(e=>e.message)}}
  finally{testStop=null;$('#testProgress').textContent='';$('#stopTestsBtn').disabled=true;$('#runTestsBtn').disabled=$('#checkBtn').disabled=false}
  const passed=results.filter(x=>x.pass).length,name=$('#projectName').value,key=name+'|'+kind,runs=store.get('appTesterRuns',{}),before=runs[key];
